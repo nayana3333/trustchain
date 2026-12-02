@@ -189,6 +189,7 @@ class Scenario:
     base_bad_share: float = 0.22
     shock_bad_share: float = 0.40
     seed: int = 7
+    fault_rates: dict = None         # override the document fault rates (stress tests)
 
 
 def split_loans(loans, seed=7):
@@ -219,7 +220,7 @@ def replay(pool, scenario=Scenario()):
         for _, row in rows.iterrows():
             n += 1
             truth = row.to_dict()
-            sources, faults = make_sources(truth, rng, bureau_stale_rate=stale)
+            sources, faults = make_sources(truth, rng, bureau_stale_rate=stale, fault_rates=scenario.fault_rates)
             aid = f"A{n:05d}"
             out.append(Applicant(aid, month, sources, render_documents(aid, sources),
                                  {k: v for k, v in truth.items() if k not in {"default", "loan_id"}},

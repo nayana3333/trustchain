@@ -1,0 +1,198 @@
+{
+  "seeds": 3,
+  "scenarios": {
+    "heavier_fraud": {
+      "title": "Twice as much fraud",
+      "settings": {
+        "fault_rates": {
+          "inflated_income": 0.24,
+          "hidden_debt": 0.2,
+          "forged_statement": 0.1,
+          "hidden_record": 0.6,
+          "employer_silent": 0.25
+        }
+      },
+      "aggregate": {
+        "fixed": {
+          "approved_default_rate": {
+            "mean": 0.1215,
+            "sd": 0.0067
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.1736,
+            "sd": 0.0123
+          },
+          "months_over_target": {
+            "mean": 8.3333,
+            "sd": 2.0548
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.3529,
+            "sd": 0.0073
+          },
+          "profit": {
+            "mean": 66283.4,
+            "sd": 5541.1418
+          },
+          "refer_rate": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "trustchain": {
+          "approved_default_rate": {
+            "mean": 0.0829,
+            "sd": 0.0092
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.1117,
+            "sd": 0.0247
+          },
+          "months_over_target": {
+            "mean": 4,
+            "sd": 2.1602
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.6719,
+            "sd": 0.0139
+          },
+          "profit": {
+            "mean": 71662.7333,
+            "sd": 7615.5929
+          },
+          "refer_rate": {
+            "mean": 0.0624,
+            "sd": 0.0131
+          }
+        }
+      }
+    },
+    "forgery_wave": {
+      "title": "Fraudsters switch to forging two documents that agree",
+      "settings": {
+        "fault_rates": {
+          "forged_statement": 0.25,
+          "inflated_income": 0.04
+        }
+      },
+      "aggregate": {
+        "fixed": {
+          "approved_default_rate": {
+            "mean": 0.1144,
+            "sd": 0.0167
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.1643,
+            "sd": 0.0254
+          },
+          "months_over_target": {
+            "mean": 8.3333,
+            "sd": 0.9428
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.3243,
+            "sd": 0.0121
+          },
+          "profit": {
+            "mean": 64990.9,
+            "sd": 9474.1696
+          },
+          "refer_rate": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "trustchain": {
+          "approved_default_rate": {
+            "mean": 0.0822,
+            "sd": 0.0114
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.0956,
+            "sd": 0.0197
+          },
+          "months_over_target": {
+            "mean": 2.3333,
+            "sd": 1.8856
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.6243,
+            "sd": 0.0129
+          },
+          "profit": {
+            "mean": 68002.9,
+            "sd": 10953.0709
+          },
+          "refer_rate": {
+            "mean": 0.0618,
+            "sd": 0.0109
+          }
+        }
+      }
+    },
+    "bureau_breaks": {
+      "title": "The credit bureau breaks earlier and worse",
+      "settings": {
+        "bureau_stale_from": 3,
+        "bureau_stale_rate": 0.7,
+        "fault_rates": {
+          "outdated_bureau_debt": 0.2
+        }
+      },
+      "aggregate": {
+        "fixed": {
+          "approved_default_rate": {
+            "mean": 0.129,
+            "sd": 0.0169
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.18,
+            "sd": 0.0228
+          },
+          "months_over_target": {
+            "mean": 10,
+            "sd": 1.633
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.5557,
+            "sd": 0.0069
+          },
+          "profit": {
+            "mean": 62313.3,
+            "sd": 8470.4798
+          },
+          "refer_rate": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "trustchain": {
+          "approved_default_rate": {
+            "mean": 0.0759,
+            "sd": 0.0152
+          },
+          "auto_approved_default_rate_after_shock": {
+            "mean": 0.0948,
+            "sd": 0.0223
+          },
+          "months_over_target": {
+            "mean": 2.6667,
+            "sd": 2.0548
+          },
+          "fault_values_corrected_overall": {
+            "mean": 0.7427,
+            "sd": 0.0051
+          },
+          "profit": {
+            "mean": 75515.8333,
+            "sd": 7673.8065
+          },
+          "refer_rate": {
+            "mean": 0.0712,
+            "sd": 0.0023
+          }
+        }
+      }
+    }
+  }
+}
