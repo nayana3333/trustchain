@@ -7,6 +7,8 @@ accounting and a record/replay cache.
 """
 
 import hashlib
+import contextlib
+import contextvars
 import json
 import os
 import threading
@@ -62,6 +64,20 @@ def mode():
     return "live" if os.getenv("GROQ_API_KEY") else "replay"
 
 
+_budget = contextvars.ContextVar("llm_wait_budget", default=None)
+
+
+@contextlib.contextmanager
+def interactive(max_wait_s=12):
+    """Inside this block, give up on rate limits after about max_wait_s seconds of waiting
+    (used for requests a person is waiting on; evaluation scripts wait as long as needed)."""
+    tok = _budget.set(max_wait_s)
+    try:
+        yield
+    finally:
+        _budget.reset(tok)
+
+
 def chat(messages, model=None, json_mode=False, temperature=0.0, max_tokens=1200, reasoning_effort="low", tools=None):
     """Return {'text', 'tool_calls', 'usage', 'latency_ms', 'model', 'cost_usd', 'origin'}."""
     model = model or READER_MODEL
@@ -75,23 +91,25 @@ def chat(messages, model=None, json_mode=False, temperature=0.0, max_tokens=1200
         body["reasoning_effort"] = reasoning_effort
     k = _key(body)
     cache = _load()
+    if k in cache:   # deterministic (temperature 0): an identical earlier call is replayed, live or not
+        return {**cache[k]["result"], "origin": "replay"}
     if mode() == "replay":
-        if k not in cache:
-            raise LLMUnavailable("No recorded answer for this request, and no GROQ_API_KEY is set.")
-        e = cache[k]
-        return {**e["result"], "origin": "replay"}
+        raise LLMUnavailable("No recorded answer for this request, and no GROQ_API_KEY is set.")
     key = os.getenv("GROQ_API_KEY")
     if not key:
         raise LLMUnavailable("GROQ_API_KEY is not set.")
-    last = None
+    last, waited, budget = None, 0.0, _budget.get()
     for attempt in range(10):
         t0 = time.perf_counter()
         try:
             r = httpx.post(ENDPOINT, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=60)
             if r.status_code == 429:   # free-tier rate limit: wait as long as Groq asks, then retry
                 wait = float(r.headers.get("retry-after") or (3 + 4 * attempt))
+                if budget is not None and waited + wait > budget:   # a person is waiting: give up quickly
+                    raise LLMUnavailable("The LLM provider is rate-limiting requests right now.")
                 print(f"  rate limited, waiting {wait:.0f}s", flush=True)
                 time.sleep(min(wait, 65) + 0.5)
+                waited += min(wait, 65) + 0.5
                 last = "rate limited"
                 continue
             r.raise_for_status()

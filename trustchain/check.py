@@ -10,10 +10,12 @@ by the rule-based parser instead and the result says so.
 """
 
 import base64
+import contextvars
 import hashlib
 import io
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from . import store
 from .demo import TRICKS, _naive, case
@@ -108,19 +110,25 @@ def check(form, documents, applicant_id=None):
     facts, notes = extract({"application_form": clean.get("application_form", [])}, store.config())
     facts = list(facts)
     logs, readers = [], {}
-    for s in DOCS:
+
+    def read_one(s):
         lines = clean.get(s)
-        if not lines:
-            continue
         try:
             fs, log = llm_read(s, lines)
-            readers[s] = "llm"
+            return s, lines, fs, log, "llm"
         except LLMUnavailable:
             vals = rule_read(s, lines)
             fs = [Fact(k, s, v, 1, lines[0]) for k, v in vals.items()]
             log = {"source": s, "reader": "rules", "accepted": [{"field": k, "value": v, "check": "rule-based parser"}
                                                                for k, v in vals.items()], "rejected": []}
-            readers[s] = "rules"
+            return s, lines, fs, log, "rules"
+
+    # the three documents are read in parallel (the LLM calls are network-bound)
+    todo = [s for s in DOCS if clean.get(s)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda s: contextvars.copy_context().run(read_one, s), todo))
+    for s, lines, fs, log, kind in results:
+        readers[s] = kind
         if not fs and s == "employer" and any("auto-reply" in l.lower() for l in lines):
             notes[s] = "Employer did not answer the verification request (auto-reply)."
         facts += fs
@@ -129,9 +137,10 @@ def check(form, documents, applicant_id=None):
         if s not in docs:
             notes.setdefault(s, "Not provided.")
 
-    state = store.live_state()
-    trace = decide({"applicant_id": aid, "facts": facts, "notes": notes, "extraction_log": logs,
-                    "security": security}, state, month=store.state()["month"] + 1)
+    from .review import session_state
+    state = session_state()
+    app_in = {"applicant_id": aid, "facts": facts, "notes": notes, "extraction_log": logs, "security": security}
+    trace = decide(app_in, state, month=store.state()["month"] + 1)
     bureau_records = next((f.value for f in facts if f.source == "credit_bureau" and f.field == "records"), None)
     typical = None
     if all(k in clean_form for k in ("amount", "time", "income", "expenses", "age")):
@@ -139,7 +148,7 @@ def check(form, documents, applicant_id=None):
 
     from .review import _s, _lock, remember_live
     trace["live"] = True
-    remember_live(trace)
+    remember_live(trace, app_in)
     with _lock:
         led = _s()["ledger"]
         digest = hashlib.sha256(json.dumps(trace, sort_keys=True, default=str).encode()).hexdigest()
@@ -152,6 +161,8 @@ def check(form, documents, applicant_id=None):
              "llm_ms": round(sum(l.get("latency_ms") or 0 for l in logs), 1),
              "origin": sorted({l.get("origin") for l in logs if l.get("origin")})}
     trace["ledger_index"] = entry["index"]
-    return {"applicant_id": aid, "documents": docs, "readers": readers, "trace": trace, "typical": typical,
+    from .recourse import suggest
+    recourse = suggest(app_in, trace, state, month=trace["month"])
+    return {"applicant_id": aid, "documents": docs, "readers": readers, "trace": trace, "typical": typical, "recourse": recourse,
             "ledger_entry": {k: entry[k] for k in ("index", "hash", "prev_hash")}, "ledger_valid": verify["valid"],
             "usage": usage, "end_to_end_ms": round((time.perf_counter() - t0) * 1000, 1)}
