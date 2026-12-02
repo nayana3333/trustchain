@@ -342,3 +342,33 @@ class Check(unittest.TestCase):
         r = check(form, docs)
         self.assertEqual(r["trace"]["security"]["quarantined"], ["bank_statement"])
         self.assertNotEqual(r["trace"]["decision"], "APPROVE")
+
+
+class Outcome(unittest.TestCase):
+    def test_reported_outcome_attributes_learns_and_rechecks(self):
+        from trustchain import review
+        from trustchain.check import check, samples
+        from trustchain.outcome import report
+        review.reset()
+        s = next(x for x in samples() if x["id"] == "forged_statement")
+        r = check(s["form"], s["documents"], s["applicant_id"])
+        before = r["trace"]["conflicts"][0]["confidence"]
+        o = report(s["applicant_id"], "default", {"income": "employer"})
+        self.assertEqual(o["verdict"], "correct_rejection")
+        self.assertEqual({c["source"] for c in o["causes"]}, {"application_form", "bank_statement"})
+        self.assertGreater(o["after"]["confidence"]["income"], before)
+        self.assertTrue(o["ledger_valid"])
+        review.reset()
+
+
+class Recourse(unittest.TestCase):
+    def test_recourse_finds_a_change_that_really_approves(self):
+        from trustchain import review
+        from trustchain.check import check, samples
+        review.reset()
+        s = next(x for x in samples() if x["id"] == "inflated_income")
+        r = check(s["form"], s["documents"], s["applicant_id"])
+        opts = r["recourse"]["options"]
+        self.assertTrue(opts)
+        self.assertLess(opts[0]["p_default"], r["trace"]["confidence"]["approve_below"] + 1e-9)
+        review.reset()

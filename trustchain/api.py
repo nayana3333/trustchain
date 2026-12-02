@@ -52,6 +52,10 @@ def summary():
     c = _json("copilot_eval.json")
     if c:
         s["copilot_eval"] = c["summary"]
+    for name in ("stress", "benchmark", "fairness", "loadtest"):
+        d = _json(f"{name}.json")
+        if d:
+            s[name] = d
     cfg = store.config()
     s["config"] = {"policy": cfg["policy"], "sources": cfg["sources"], "fields": cfg["fields"]}
     return s
@@ -151,8 +155,10 @@ class AskRequest(BaseModel):
 @app.post("/api/copilot")
 def copilot_ask(req: AskRequest):
     from .copilot import ask
+    from .llm import interactive
     try:
-        return ask(req.question[:500])
+        with interactive(20):
+            return ask(req.question[:500])
     except LLMUnavailable as exc:
         raise HTTPException(503, f"The copilot needs GROQ_API_KEY on the server for new questions ({exc}). "
                                  "Recorded questions can be replayed.")
@@ -294,7 +300,9 @@ def check_application(req: CheckRequest):
     from .check import check
     if not any(str(v).strip() for v in req.form.values()):
         raise HTTPException(400, "Fill in the application form first.")
-    out = check(req.form, {k: str(v)[:20000] for k, v in req.documents.items()}, req.applicant_id)
+    from .llm import interactive
+    with interactive(12):
+        out = check(req.form, {k: str(v)[:20000] for k, v in req.documents.items()}, req.applicant_id)
     out["trace"]["narrative"] = explain(out["trace"], use_llm=False)
     return out
 
@@ -315,3 +323,20 @@ def pdf_to_text(req: PdfRequest):
     if not text:
         raise HTTPException(422, "This PDF has no text layer (it may be a scanned image). Paste the text instead.")
     return {"text": text}
+
+
+class OutcomeRequest(BaseModel):
+    outcome: str
+    right: dict = {}
+
+
+@app.post("/api/outcome/{aid}")
+def report_outcome(aid: str, req: OutcomeRequest):
+    """Report the real outcome of an application checked in this session."""
+    from .outcome import report
+    try:
+        return report(aid, req.outcome, req.right)
+    except KeyError:
+        raise HTTPException(404, "Check this application first; outcomes can be reported for applications checked in this session.")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
