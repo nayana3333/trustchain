@@ -1,0 +1,511 @@
+[
+ {
+  "id": "clean",
+  "title": "Clean application",
+  "blurb": "All four sources agree.",
+  "applicant_id": "A02518",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02518",
+    "Amount requested: 500",
+    "Term in months: 48",
+    "Price of goods: 1,111",
+    "Monthly income: 306",
+    "Monthly expenses: 90",
+    "Existing debt: 3,500",
+    "Assets: 10,000",
+    "Job type: fixed",
+    "Years with employer: 23",
+    "Home: owner",
+    "Marital status: married",
+    "Age: 45",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02518",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 287",
+    "Average monthly debits: 85"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02518",
+    "Outstanding debt: 3,500",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: fixed",
+    "Years employed: 23",
+    "Monthly salary: 295"
+   ]
+  },
+  "truth": {
+   "income": 298.0,
+   "expenses": 90.0,
+   "debt": 3500.0,
+   "assets": 10000.0,
+   "seniority": 23.0,
+   "job": "fixed",
+   "records": "no",
+   "home": "owner",
+   "marital": "married",
+   "age": 45.0,
+   "amount": 500.0,
+   "price": 1111.0,
+   "time": 48.0
+  },
+  "faults": [],
+  "outcome": 0
+ },
+ {
+  "id": "inflated_income",
+  "title": "Inflated income",
+  "blurb": "The form overstates income; bank statement and employer disagree.",
+  "applicant_id": "A02488",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02488",
+    "Amount requested: 1,300",
+    "Term in months: 48",
+    "Price of goods: 1,440",
+    "Monthly income: 284",
+    "Monthly expenses: 35",
+    "Existing debt: 0",
+    "Assets: 0",
+    "Job type: fixed",
+    "Years with employer: 1",
+    "Home: parents",
+    "Marital status: single",
+    "Age: 23",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02488",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 160",
+    "Average monthly debits: 35"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02488",
+    "Outstanding debt: 0",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: fixed",
+    "Years employed: 1",
+    "Monthly salary: 170"
+   ]
+  },
+  "truth": {
+   "income": 165.0,
+   "expenses": 35.0,
+   "debt": 0.0,
+   "assets": 0.0,
+   "seniority": 1.0,
+   "job": "fixed",
+   "records": "no",
+   "home": "parents",
+   "marital": "single",
+   "age": 23.0,
+   "amount": 1300.0,
+   "price": 1440.0,
+   "time": 48.0
+  },
+  "faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   }
+  ],
+  "outcome": 1
+ },
+ {
+  "id": "forged_statement",
+  "title": "Forged bank statement",
+  "blurb": "Form and bank statement agree on a high income. Only the employer disagrees.",
+  "applicant_id": "A02517",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02517",
+    "Amount requested: 1,200",
+    "Term in months: 60",
+    "Price of goods: 1,571",
+    "Monthly income: 0",
+    "Monthly expenses: 35",
+    "Existing debt: 0",
+    "Assets: 0",
+    "Job type: other",
+    "Years with employer: 0",
+    "Home: other",
+    "Marital status: single",
+    "Age: 26",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02517",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 0",
+    "Average monthly debits: 33"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02517",
+    "Outstanding debt: 0",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: other",
+    "Years employed: 0",
+    "Monthly salary: not provided"
+   ]
+  },
+  "truth": {
+   "income": 0.0,
+   "expenses": 35.0,
+   "debt": 0.0,
+   "assets": 0.0,
+   "seniority": 0.0,
+   "job": "other",
+   "records": "no",
+   "home": "other",
+   "marital": "single",
+   "age": 26.0,
+   "amount": 1200.0,
+   "price": 1571.0,
+   "time": 60.0
+  },
+  "faults": [
+   {
+    "type": "forged_statement",
+    "source": "bank_statement",
+    "field": "income"
+   },
+   {
+    "type": "forged_statement",
+    "source": "application_form",
+    "field": "income"
+   }
+  ],
+  "outcome": 1
+ },
+ {
+  "id": "hidden_debt",
+  "title": "Hidden debt",
+  "blurb": "The form says no debt; the credit bureau shows debt.",
+  "applicant_id": "A02365",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02365",
+    "Amount requested: 1,250",
+    "Term in months: 60",
+    "Price of goods: 1,315",
+    "Monthly income: 208",
+    "Monthly expenses: 75",
+    "Existing debt: 0",
+    "Assets: 7,000",
+    "Job type: part-time",
+    "Years with employer: 0",
+    "Home: owner",
+    "Marital status: married",
+    "Age: 27",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02365",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 217",
+    "Average monthly debits: 75"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02365",
+    "Outstanding debt: 4,800",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: part-time",
+    "Years employed: 0",
+    "Monthly salary: 215"
+   ]
+  },
+  "truth": {
+   "income": 210.0,
+   "expenses": 75.0,
+   "debt": 4800.0,
+   "assets": 7000.0,
+   "seniority": 0.0,
+   "job": "part-time",
+   "records": "no",
+   "home": "owner",
+   "marital": "married",
+   "age": 27.0,
+   "amount": 1250.0,
+   "price": 1315.0,
+   "time": 60.0
+  },
+  "faults": [
+   {
+    "type": "hidden_debt",
+    "source": "application_form",
+    "field": "debt"
+   }
+  ],
+  "outcome": 1
+ },
+ {
+  "id": "stale_bureau",
+  "title": "Stale credit bureau",
+  "blurb": "The bureau returns an out-of-date record (zero debt / no prior default).",
+  "applicant_id": "A02511",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02511",
+    "Amount requested: 775",
+    "Term in months: 48",
+    "Price of goods: 950",
+    "Monthly income: 117",
+    "Monthly expenses: 72",
+    "Existing debt: 0",
+    "Assets: 100,000",
+    "Job type: freelance",
+    "Years with employer: 5",
+    "Home: rent",
+    "Marital status: married",
+    "Age: 36",
+    "Previous loan default: yes"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02511",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 119",
+    "Average monthly debits: 76"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02511",
+    "Outstanding debt: 0",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: freelance",
+    "Years employed: 5",
+    "Monthly salary: not provided"
+   ]
+  },
+  "truth": {
+   "income": 120.0,
+   "expenses": 72.0,
+   "debt": 0.0,
+   "assets": 100000.0,
+   "seniority": 5.0,
+   "job": "freelance",
+   "records": "yes",
+   "home": "rent",
+   "marital": "married",
+   "age": 36.0,
+   "amount": 775.0,
+   "price": 950.0,
+   "time": 48.0
+  },
+  "faults": [
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "records"
+   }
+  ],
+  "outcome": 0
+ },
+ {
+  "id": "outdated_bureau_debt",
+  "title": "Bureau error against the applicant",
+  "blurb": "The bureau still lists a loan that was repaid.",
+  "applicant_id": "A02505",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02505",
+    "Amount requested: 1,250",
+    "Term in months: 60",
+    "Price of goods: 1,399",
+    "Monthly income: 110",
+    "Monthly expenses: 56",
+    "Existing debt: 0",
+    "Assets: 0",
+    "Job type: fixed",
+    "Years with employer: 4",
+    "Home: rent",
+    "Marital status: married",
+    "Age: 25",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02505",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 114",
+    "Average monthly debits: 58"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02505",
+    "Outstanding debt: 1,050",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: fixed",
+    "Years employed: 4",
+    "Monthly salary: 110"
+   ]
+  },
+  "truth": {
+   "income": 112.0,
+   "expenses": 56.0,
+   "debt": 0.0,
+   "assets": 0.0,
+   "seniority": 4.0,
+   "job": "fixed",
+   "records": "no",
+   "home": "rent",
+   "marital": "married",
+   "age": 25.0,
+   "amount": 1250.0,
+   "price": 1399.0,
+   "time": 60.0
+  },
+  "faults": [
+   {
+    "type": "outdated_bureau_debt",
+    "source": "credit_bureau",
+    "field": "debt"
+   }
+  ],
+  "outcome": 0
+ },
+ {
+  "id": "hidden_record",
+  "title": "Denied prior default",
+  "blurb": "The form says no prior default; the bureau has one.",
+  "applicant_id": "A02453",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02453",
+    "Amount requested: 1,500",
+    "Term in months: 48",
+    "Price of goods: 2,977",
+    "Monthly income: 298",
+    "Monthly expenses: 120",
+    "Existing debt: 2,000",
+    "Assets: 8,000",
+    "Job type: part-time",
+    "Years with employer: 0",
+    "Home: rent",
+    "Marital status: married",
+    "Age: 37",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02453",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 309",
+    "Average monthly debits: 118"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02453",
+    "Outstanding debt: 2,000",
+    "Previous default on record: yes"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "Employment type: part-time",
+    "Years employed: 0",
+    "Monthly salary: 290"
+   ]
+  },
+  "truth": {
+   "income": 300.0,
+   "expenses": 120.0,
+   "debt": 2000.0,
+   "assets": 8000.0,
+   "seniority": 0.0,
+   "job": "part-time",
+   "records": "yes",
+   "home": "rent",
+   "marital": "married",
+   "age": 37.0,
+   "amount": 1500.0,
+   "price": 2977.0,
+   "time": 48.0
+  },
+  "faults": [
+   {
+    "type": "hidden_record",
+    "source": "application_form",
+    "field": "records"
+   }
+  ],
+  "outcome": 1
+ },
+ {
+  "id": "employer_silent",
+  "title": "Employer did not reply",
+  "blurb": "One verification source is missing.",
+  "applicant_id": "A02520",
+  "documents": {
+   "application_form": [
+    "LOAN APPLICATION FORM  A02520",
+    "Amount requested: 1,100",
+    "Term in months: 60",
+    "Price of goods: 1,258",
+    "Monthly income: 206",
+    "Monthly expenses: 35",
+    "Existing debt: 0",
+    "Assets: 0",
+    "Job type: part-time",
+    "Years with employer: 0",
+    "Home: parents",
+    "Marital status: single",
+    "Age: 23",
+    "Previous loan default: no"
+   ],
+   "bank_statement": [
+    "BANK STATEMENT  account holder A02520",
+    "Period: last 3 months",
+    "Average monthly credits (salary): 211",
+    "Average monthly debits: 36"
+   ],
+   "credit_bureau": [
+    "CREDIT BUREAU REPORT  A02520",
+    "Outstanding debt: 0",
+    "Previous default on record: no"
+   ],
+   "employer": [
+    "EMPLOYER VERIFICATION LETTER",
+    "No reply received within 5 working days."
+   ]
+  },
+  "truth": {
+   "income": 205.0,
+   "expenses": 35.0,
+   "debt": 0.0,
+   "assets": 0.0,
+   "seniority": 0.0,
+   "job": "part-time",
+   "records": "no",
+   "home": "parents",
+   "marital": "single",
+   "age": 23.0,
+   "amount": 1100.0,
+   "price": 1258.0,
+   "time": 60.0
+  },
+  "faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ],
+  "outcome": 0
+ }
+]

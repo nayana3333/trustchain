@@ -1,0 +1,1813 @@
+[
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00022",
+  "decision_month": 1,
+  "audit_month": 4,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00147",
+  "decision_month": 2,
+  "audit_month": 4,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00073",
+  "decision_month": 1,
+  "audit_month": 5,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 800.0,
+    "true": 0.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00089",
+  "decision_month": 1,
+  "audit_month": 5,
+  "injected_faults": [
+   {
+    "type": "outdated_bureau_debt",
+    "source": "credit_bureau",
+    "field": "debt"
+   },
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00183",
+  "decision_month": 2,
+  "audit_month": 6,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00237",
+  "decision_month": 2,
+  "audit_month": 6,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "income",
+    "reported": 156.0,
+    "true": 88.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00240",
+  "decision_month": 2,
+  "audit_month": 6,
+  "injected_faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00356",
+  "decision_month": 3,
+  "audit_month": 6,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 2400.0,
+    "true": 0.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00415",
+  "decision_month": 3,
+  "audit_month": 6,
+  "injected_faults": [
+   {
+    "type": "outdated_bureau_debt",
+    "source": "credit_bureau",
+    "field": "debt"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00309",
+  "decision_month": 3,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00325",
+  "decision_month": 3,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "combined_errors",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "REJECT",
+  "applicant_id": "A00391",
+  "decision_month": 3,
+  "audit_month": 7,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00458",
+  "decision_month": 4,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00460",
+  "decision_month": 4,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00537",
+  "decision_month": 4,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00577",
+  "decision_month": 5,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00608",
+  "decision_month": 5,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00690",
+  "decision_month": 5,
+  "audit_month": 7,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "combined_errors",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [],
+  "decision_with_true_evidence": "REJECT",
+  "applicant_id": "A00536",
+  "decision_month": 4,
+  "audit_month": 8,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00642",
+  "decision_month": 5,
+  "audit_month": 8,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00809",
+  "decision_month": 6,
+  "audit_month": 8,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00569",
+  "decision_month": 5,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00729",
+  "decision_month": 6,
+  "audit_month": 9,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00824",
+  "decision_month": 6,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00837",
+  "decision_month": 6,
+  "audit_month": 9,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00843",
+  "decision_month": 7,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00855",
+  "decision_month": 7,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00927",
+  "decision_month": 7,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00947",
+  "decision_month": 7,
+  "audit_month": 9,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 600.0,
+    "true": 0.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00811",
+  "decision_month": 6,
+  "audit_month": 10,
+  "injected_faults": [
+   {
+    "type": "outdated_bureau_debt",
+    "source": "credit_bureau",
+    "field": "debt"
+   },
+   {
+    "type": "understated_salary",
+    "source": "employer",
+    "field": "income"
+   },
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00829",
+  "decision_month": 6,
+  "audit_month": 10,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00863",
+  "decision_month": 7,
+  "audit_month": 10,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01017",
+  "decision_month": 8,
+  "audit_month": 10,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "income",
+    "reported": 493.0,
+    "true": 318.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00848",
+  "decision_month": 7,
+  "audit_month": 11,
+  "injected_faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "income",
+    "reported": 340.0,
+    "true": 240.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00911",
+  "decision_month": 7,
+  "audit_month": 11,
+  "injected_faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "income",
+    "reported": 204.0,
+    "true": 136.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 0.0,
+    "true": 2500.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A00946",
+  "decision_month": 7,
+  "audit_month": 11,
+  "injected_faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "debt"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "evidence_error",
+   "source": "application_form",
+   "field": "records",
+   "reported": "no",
+   "true": "yes",
+   "flips_decision": true,
+   "counterfactual_decision": "REFER"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REFER"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "REJECT",
+  "applicant_id": "A00993",
+  "decision_month": 8,
+  "audit_month": 11,
+  "injected_faults": [
+   {
+    "type": "hidden_record",
+    "source": "application_form",
+    "field": "records"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "records"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01018",
+  "decision_month": 8,
+  "audit_month": 11,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01126",
+  "decision_month": 9,
+  "audit_month": 11,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 0.0,
+    "true": 4000.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01185",
+  "decision_month": 9,
+  "audit_month": 11,
+  "injected_faults": [
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "debt"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "evidence_error",
+   "source": "application_form",
+   "field": "records",
+   "reported": "no",
+   "true": "yes",
+   "flips_decision": true,
+   "counterfactual_decision": "REFER"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REFER"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "REJECT",
+  "applicant_id": "A01069",
+  "decision_month": 8,
+  "audit_month": 12,
+  "injected_faults": [
+   {
+    "type": "hidden_record",
+    "source": "application_form",
+    "field": "records"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "records"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "income",
+    "reported": 280.0,
+    "true": 156.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01158",
+  "decision_month": 9,
+  "audit_month": 12,
+  "injected_faults": [
+   {
+    "type": "inflated_income",
+    "source": "application_form",
+    "field": "income"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01162",
+  "decision_month": 9,
+  "audit_month": 12,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01196",
+  "decision_month": 9,
+  "audit_month": 12,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01358",
+  "decision_month": 10,
+  "audit_month": 12,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 0.0,
+    "true": 1500.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01130",
+  "decision_month": 9,
+  "audit_month": 13,
+  "injected_faults": [
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "debt"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "evidence_error",
+   "source": "application_form",
+   "field": "records",
+   "reported": "no",
+   "true": "yes",
+   "flips_decision": true,
+   "counterfactual_decision": "REFER"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REFER"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REFER"
+   }
+  ],
+  "decision_with_true_evidence": "REFER",
+  "applicant_id": "A01152",
+  "decision_month": 9,
+  "audit_month": 13,
+  "injected_faults": [
+   {
+    "type": "outdated_bureau_debt",
+    "source": "credit_bureau",
+    "field": "debt"
+   },
+   {
+    "type": "hidden_record",
+    "source": "application_form",
+    "field": "records"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "debt"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "records"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "evidence_error",
+   "source": "application_form",
+   "field": "records",
+   "reported": "no",
+   "true": "yes",
+   "flips_decision": true,
+   "counterfactual_decision": "REFER"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "application_form",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REFER"
+   },
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "records",
+    "reported": "no",
+    "true": "yes",
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   }
+  ],
+  "decision_with_true_evidence": "REJECT",
+  "applicant_id": "A01188",
+  "decision_month": 9,
+  "audit_month": 13,
+  "injected_faults": [
+   {
+    "type": "hidden_record",
+    "source": "application_form",
+    "field": "records"
+   },
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "records"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "calibration_drift",
+   "source": null,
+   "field": null,
+   "flips_decision": true,
+   "counterfactual_decision": "REJECT"
+  },
+  "causes": [
+   {
+    "cause": "calibration_drift",
+    "source": null,
+    "field": null,
+    "flips_decision": true,
+    "counterfactual_decision": "REJECT"
+   },
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01296",
+  "decision_month": 10,
+  "audit_month": 13,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01535",
+  "decision_month": 11,
+  "audit_month": 13,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01500",
+  "decision_month": 11,
+  "audit_month": 14,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01574",
+  "decision_month": 12,
+  "audit_month": 14,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01744",
+  "decision_month": 13,
+  "audit_month": 15,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01571",
+  "decision_month": 12,
+  "audit_month": 16,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01737",
+  "decision_month": 13,
+  "audit_month": 16,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01928",
+  "decision_month": 14,
+  "audit_month": 16,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "evidence_error",
+    "source": "credit_bureau",
+    "field": "debt",
+    "reported": 0.0,
+    "true": 2500.0,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01865",
+  "decision_month": 14,
+  "audit_month": 17,
+  "injected_faults": [
+   {
+    "type": "stale_bureau",
+    "source": "credit_bureau",
+    "field": "debt"
+   },
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A01976",
+  "decision_month": 15,
+  "audit_month": 17,
+  "injected_faults": []
+ },
+ {
+  "primary": {
+   "cause": "accepted_risk",
+   "source": null,
+   "field": null,
+   "flips_decision": false,
+   "counterfactual_decision": "APPROVE"
+  },
+  "causes": [
+   {
+    "cause": "missing_evidence",
+    "source": "employer",
+    "field": "*",
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   },
+   {
+    "cause": "accepted_risk",
+    "source": null,
+    "field": null,
+    "flips_decision": false,
+    "counterfactual_decision": "APPROVE"
+   }
+  ],
+  "decision_with_true_evidence": "APPROVE",
+  "applicant_id": "A02007",
+  "decision_month": 15,
+  "audit_month": 18,
+  "injected_faults": [
+   {
+    "type": "employer_silent",
+    "source": "employer",
+    "field": "*"
+   }
+  ]
+ }
+]
