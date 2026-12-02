@@ -41,8 +41,22 @@ def live_trace(applicant_id):
     return _s()["live"].get(applicant_id)
 
 
-def remember_live(trace):
+def remember_live(trace, app_in=None):
     _s()["live"][trace["applicant_id"]] = trace
+    if app_in is not None:
+        _s().setdefault("inputs", {})[trace["applicant_id"]] = app_in
+
+
+def live_input(applicant_id):
+    return _s().get("inputs", {}).get(applicant_id)
+
+
+def session_state():
+    """The engine as it stands in this session: the learned model and thresholds, plus every
+    source-reliability update made by reviews and reported outcomes since the session started."""
+    from .engine import EngineSettings, EngineState
+    st = store.state()
+    return EngineState(store.config(), st["model"], _s()["reliability"], st["thresholds"], EngineSettings())
 
 
 def lookup(applicant_id):
