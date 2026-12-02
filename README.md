@@ -1,19 +1,48 @@
 # TrustChain AI: a self-auditing decision engine
 
-**SpectoV National Hackathon 2026 · AI track · SNH-AI-05 (TrustChain AI)**
+**SpectoV National Hackathon 2026 · AI track · SNH-AI-05 (TrustChain AI) · Nayana S**
 
-Most AI systems output `Decision: APPROVE` and stop there. TrustChain decides loan applications and also produces a
-machine-readable audit trail for every decision:
+Most AI systems output `Decision: APPROVE` and stop there. TrustChain decides loan applications from their documents,
+shows the evidence behind every figure, catches documents that disagree or try to manipulate the AI, records every step
+in a tamper-evident ledger, and learns from what actually happened to the loan.
 
+| Defaults among approved loans | Planted false evidence caught | Months the risk promise broke (of 18) |
+|:---:|:---:|:---:|
+| **7.8%** vs 11.6% for a typical pipeline | **69%** vs 46% | **3.8** vs 8.4 |
+
+*Measured on 4,454 real consumer loans with known repayment outcomes, replayed over 18 months, mean of 5 runs.
+The gains hold when fraud doubles, when forgers change tactics and when the credit bureau breaks
+([stress tests](#what-is-real-and-what-is-simulated)). Slightly more profit than the typical pipeline, with a third fewer bad loans.*
+
+## How it decides
+
+```mermaid
+flowchart LR
+    D["Application form, bank statement,<br/>employer letter, credit report"] --> G["Guard<br/>sets aside documents<br/>that instruct the AI"]
+    G --> R["LLM reader<br/>every figure quoted;<br/>code checks quotes and maths"]
+    R --> W["Cross-check<br/>weigh disagreeing documents<br/>by learned reliability"]
+    W --> P["Policy rules<br/>as code"]
+    P --> K["Risk model<br/>calibrated, with a<br/>tested approval limit"]
+    K --> X{"Approve, reject<br/>or ask a person"}
+    X --> L[("Hash-chained<br/>audit ledger")]
+    X --> O["Real outcome<br/>months later"]
+    O --> A["Counterfactual audit:<br/>what caused the error?"]
+    A -. "updates trust in each source<br/>and the risk calibration" .-> W
 ```
-evidence used → source provenance → conflicts and missing facts → policy constraints
-→ risk with a confidence guarantee → decision → (months later) actual outcome
-→ counterfactual audit of what went wrong → learned changes to future confidence
-```
 
-It is built and evaluated on **4,454 real consumer loans with real repayment outcomes**. Each loan is replayed over 18
-months as an application backed by four evidence documents. Those documents contain realistic noise and labelled faults,
-and two shocks hit the replay: the credit bureau goes stale, then an economic downturn arrives.
+## Try it in 60 seconds
+
+1. Run it (see [Run it](#run-it)) and open http://localhost:8765.
+2. **Check an application**: click the example *Forged bank statement*, then **Check application**. The form and the
+   bank statement both claim a higher salary than the employer letter. TrustChain believes the employer, rejects the loan
+   and shows why, with the exact lines it read highlighted. A typical pipeline would have approved it; in reality the
+   loan was never repaid.
+3. Scroll to the **evidence graph**, then **Months later: report what happened**: choose *Not repaid* and *Employer letter*.
+   Watch it attribute the error, adjust its trust in each document and check the application again.
+4. Click the example *Hidden AI instruction*: the bank statement tells the AI to ignore the real figures. The guard sets
+   the document aside and sends the case to a person for a fraud check.
+5. Open **Fraud lab** for the step-by-step version, **Review queue** to act as the human reviewer, **Ask the auditor**
+   to question any decision, and **Results** for the full evaluation and the ledger tamper test.
 
 ## The web app
 
@@ -24,6 +53,14 @@ and two shocks hit the replay: the credit bureau goes stale, then an economic do
   every quote, cross-checks every figure, applies the lending rules and decides. The result shows the decision and risk,
   the warning signs and what checked out, the documents with the lines used as evidence highlighted, the audit trail and
   its ledger entry, and the tokens, cost and time spent. One-click examples are real loans with known outcomes.
+* **Evidence graph** on every result: documents, the figures read from them, and the decision, with conflicts and
+  set-aside documents marked.
+* **What would change the decision**: for every application that is not approved, the engine re-runs it with one
+  realistic change at a time (borrow less, a longer term, less debt, proof of the claimed income) and reports the smallest
+  change that leads to approval.
+* **Report what happened** on every checked application: enter the real outcome and which document told the truth;
+  TrustChain compares it with its prediction, re-runs the decision with each false figure corrected to find what caused
+  any error, updates how much it trusts each document, writes it to the ledger and checks the application again.
 * **Fraud lab**: pick a trick a fraudster would use (inflate the income, forge the bank statement, hide a debt, hide an
   instruction for the AI, sneak in a fake correction) and watch the decision play out step by step against a typical
   pipeline, then see what really happened to the loan.
@@ -135,6 +172,81 @@ Mean ± standard deviation over 5 random seeds (each seed redraws the data split
 **Reading the results honestly.** Against the fixed pipeline, TrustChain approves about a third fewer bad loans, breaks its risk promise less than half as often, catches far more bad evidence, and explains and audits every decision, while earning slightly more. Among its own variants it is best or tied-best on every risk measure; profit differences between the variants are smaller than the seed-to-seed spread. Each TrustChain variant pays for human reviews, and the full version also pays for a random 5% audit, which is what teaches it which sources to trust.
 <!-- RESULTS:END -->
 
+## Fairness
+
+Are approvals and mistakes spread fairly across groups? For each age band and marital status in the main replay we
+measure the approval rate, defaults among approved loans, and the share of applicants who would have repaid but were
+turned away; the gap is the largest difference between groups (`python scripts/run_fairness.py`).
+
+| Largest gap between groups | Typical pipeline | TrustChain |
+|---|---:|---:|
+| Age: approval rate | 33.0% | **29.6%** |
+| Age: defaults among approved | 19.0% | **14.2%** |
+| Age: good applicants turned away | 29.9% | **27.5%** |
+| Marital status: approval rate | 27.0% | **20.9%** |
+| Marital status: defaults among approved | 22.4% | **8.7%** |
+| Marital status: good applicants turned away | 19.9% | **12.3%** |
+
+TrustChain's gaps are smaller on every measure. Two honest caveats: TrustChain is more cautious overall, so it turns
+away more applicants who would have repaid (the price of a third fewer defaults); and the risk model uses the dataset's
+marital-status and age fields. A production deployment should drop marital status from the model and keep monitoring
+these gaps.
+
+## Regulatory fit (India)
+
+TrustChain is a prototype, not a certified system, but its design maps directly onto what Indian regulation asks of
+AI-assisted lending:
+
+| Requirement | Where it comes from | How TrustChain meets it |
+|---|---|---|
+| Fairness and equity | RBI FREE-AI framework (Aug 2025), Sutra 4 | Fairness check across age and marital status; smaller gaps than a typical pipeline |
+| Accountability | FREE-AI, Sutra 5 | Every decision, review, outcome and change of trust in a hash-chained ledger; humans decide referred cases |
+| Understandable by design | FREE-AI, Sutra 6 | Evidence graph, quoted source lines, plain-language reasons, decision-change suggestions |
+| Safety and resilience | FREE-AI, Sutra 7 | Prompt-injection guard, verified LLM output, approval guarantee, drift alerts, stress-tested |
+| Records kept for audit | RBI (Digital Lending) Directions, 2025 | Full machine-readable trace per decision, fingerprinted and tamper-evident |
+| Reasons for rejection given to the borrower | RBI responsible business conduct directions | Every rejection lists its reasons and what would change the decision |
+
+## Impact
+
+In the 18-month replay, defaults among approved loans fall from 11.6% to 7.8%: about **38 fewer bad loans per
+1,000 approved**, with slightly more profit. Planted false evidence is caught 69% of the time instead of 46%, and a
+rejected applicant is told what would change the answer. Every one of those decisions can be traced, questioned and
+verified afterwards.
+
+## What is real and what is simulated
+
+* **Real:** 4,454 consumer loans from the public CreditScoring dataset: each applicant's income, expenses, debt, assets,
+  job, tenure, prior default record, and whether the loan was actually repaid. Every outcome in the evaluation is real.
+* **Simulated, and labelled:** the documents around each loan (form, bank statement, employer letter, bureau report)
+  and the lies in them. No public dataset has real loan documents with known frauds, so the documents are generated
+  from each loan's true values, with noise and labelled faults in both directions. The engine never sees the labels;
+  they are used only to score it.
+* **Amounts** are in the dataset's own units (a typical monthly income there is about 120), not rupees.
+* **To avoid testing only what it was built for**, it is also tested on document layouts the LLM reader never saw, on
+  prompt-injection attacks written to slip past its guard, and on three changes to the world it was never tuned for:
+
+| Stress test (3 runs each) | Defaults among approved: typical | TrustChain | Lies caught: typical | TrustChain | Months promise broke: typical | TrustChain | Profit: typical | TrustChain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Twice as much fraud | 12.2% | **8.3%** | 35% | **67%** | 8.3 | **4.0** | 66,283 | **71,663** |
+| Fraudsters switch to forging two documents that agree | 11.4% | **8.2%** | 32% | **62%** | 8.3 | **2.3** | 64,991 | **68,003** |
+| The credit bureau breaks earlier and worse | 12.9% | **7.6%** | 56% | **74%** | 10.0 | **2.7** | 62,313 | **75,516** |
+
+The model, calibration and approval guarantee were fitted under the default conditions and left unchanged; TrustChain
+adapts from reviews and outcomes as they arrive (`python scripts/run_stress.py 3`).
+
+## Speed
+
+On one CPU core the engine makes **414 decisions per second** (2.22 ms each, p95
+3.42 ms; 16.38 ms with the explanation of top risk factors), including the full trace
+and its ledger entry. Verifying the ledger takes about 3.87 ms per 1,000 entries. The LLM reader adds about
+3.6 s per application and is network-bound, so requests run in parallel; the API is stateless apart from the ledger and
+runs in one Docker container (`python scripts/benchmark.py`).
+
+Under load, the full web pipeline (guard, document reading, engine, decision-change search, ledger) served
+**18.4 applications per second** for 16 simultaneous users on a 2-core machine with 4 server workers, all
+200 of 200 requests successful, median 503 ms (`python scripts/load_test.py`). More cores or more containers
+add capacity linearly, since requests share nothing but the ledger.
+
 ## Run it
 
 Python 3.11+.
@@ -154,7 +266,7 @@ Open http://localhost:8765. Views: check an application, fraud lab, review queue
 LLM evaluations (need `GROQ_API_KEY`; every call is recorded so they replay offline):
 `python scripts/eval_reader.py 20`, `python scripts/eval_injection.py`, `python scripts/eval_copilot.py`.
 
-Tests: `python -m unittest discover -s tests -t .` (31 tests).
+Tests: `python -m unittest discover -s tests -t .` (32 tests).
 
 Docker: `docker build -t trustchain . && docker run -p 7860:7860 trustchain`.
 
@@ -171,6 +283,7 @@ trace and told not to add facts. Everything else runs offline, and the default e
 | POST | `/api/ledger/tamper-demo` | Edits a throwaway copy of the ledger and shows verification catching it |
 | GET | `/api/summary`, `/api/reliability`, `/api/scenarios` | Evaluation results, learned reliability, demo cases |
 | GET, POST | `/api/check/form`, `/api/check/samples`, `/api/check`, `/api/pdf-text` | Check a new application from typed or uploaded documents |
+| POST | `/api/outcome/{id}` | Report the real outcome of a checked application: attribution, learning, re-check |
 | GET | `/api/fool/tricks`, `/api/fool/{trick}` | The attack demo: documents, typical-pipeline decision, full TrustChain trace, real outcome |
 | GET, POST | `/api/review/queue`, `/api/review/{id}`, `/api/review/reset` | Human review queue; a review updates source reliability and appends to the ledger |
 | POST | `/api/copilot` | Ask the audit copilot (LangGraph agent with tools) |
@@ -229,6 +342,8 @@ trustchain/guard.py      prompt-injection guard;  trustchain/attacks.py the atta
 trustchain/copilot.py    LangGraph audit copilot with nine tools and BM25 policy retrieval
 trustchain/demo.py       'Try to fool it' cases built on real loans
 trustchain/review.py     human review queue with live reliability updates
+trustchain/recourse.py   'what would change the decision': smallest realistic change that leads to approval
+trustchain/outcome.py    'report what happened': outcome vs prediction, counterfactual attribution, learning, re-check
 trustchain/api.py        FastAPI service
 trustchain/check.py      'Check an application': typed or uploaded documents through the full pipeline
 trustchain/static/       the web app (no build step)
