@@ -1,0 +1,129 @@
+{
+  "seed": 7,
+  "attributes": {
+    "age": {
+      "fixed": {
+        "groups": {
+          "30 to 44": {
+            "applicants": 1170,
+            "approval_rate": 0.6034,
+            "default_rate_approved": 0.1374,
+            "good_applicants_rejected": 0.2311
+          },
+          "under 30": {
+            "applicants": 719,
+            "approval_rate": 0.5035,
+            "default_rate_approved": 0.221,
+            "good_applicants_rejected": 0.3591
+          },
+          "45 to 59": {
+            "applicants": 553,
+            "approval_rate": 0.689,
+            "default_rate_approved": 0.1312,
+            "good_applicants_rejected": 0.2005
+          },
+          "60 and over": {
+            "applicants": 78,
+            "approval_rate": 0.8333,
+            "default_rate_approved": 0.0308,
+            "good_applicants_rejected": 0.0597
+          }
+        },
+        "gaps": {
+          "approval_rate": 0.3298,
+          "default_rate_approved": 0.1902,
+          "good_applicants_rejected": 0.2994
+        }
+      },
+      "trustchain": {
+        "groups": {
+          "30 to 44": {
+            "applicants": 1170,
+            "approval_rate": 0.4222,
+            "default_rate_approved": 0.0992,
+            "good_applicants_rejected": 0.4381
+          },
+          "under 30": {
+            "applicants": 719,
+            "approval_rate": 0.2935,
+            "default_rate_approved": 0.1422,
+            "good_applicants_rejected": 0.5886
+          },
+          "45 to 59": {
+            "applicants": 553,
+            "approval_rate": 0.4611,
+            "default_rate_approved": 0.0471,
+            "good_applicants_rejected": 0.413
+          },
+          "60 and over": {
+            "applicants": 78,
+            "approval_rate": 0.5897,
+            "default_rate_approved": 0.0,
+            "good_applicants_rejected": 0.3134
+          }
+        },
+        "gaps": {
+          "approval_rate": 0.2962,
+          "default_rate_approved": 0.1422,
+          "good_applicants_rejected": 0.2752
+        }
+      }
+    },
+    "marital": {
+      "fixed": {
+        "groups": {
+          "married": {
+            "applicants": 1854,
+            "approval_rate": 0.6375,
+            "default_rate_approved": 0.121,
+            "good_applicants_rejected": 0.2252
+          },
+          "single": {
+            "applicants": 541,
+            "approval_rate": 0.5065,
+            "default_rate_approved": 0.2591,
+            "good_applicants_rejected": 0.3409
+          },
+          "separated": {
+            "applicants": 79,
+            "approval_rate": 0.3671,
+            "default_rate_approved": 0.3448,
+            "good_applicants_rejected": 0.4242
+          }
+        },
+        "gaps": {
+          "approval_rate": 0.2704,
+          "default_rate_approved": 0.2238,
+          "good_applicants_rejected": 0.199
+        }
+      },
+      "trustchain": {
+        "groups": {
+          "married": {
+            "applicants": 1854,
+            "approval_rate": 0.4369,
+            "default_rate_approved": 0.0753,
+            "good_applicants_rejected": 0.4415
+          },
+          "single": {
+            "applicants": 541,
+            "approval_rate": 0.2957,
+            "default_rate_approved": 0.1625,
+            "good_applicants_rejected": 0.5649
+          },
+          "separated": {
+            "applicants": 79,
+            "approval_rate": 0.2278,
+            "default_rate_approved": 0.1111,
+            "good_applicants_rejected": 0.5152
+          }
+        },
+        "gaps": {
+          "approval_rate": 0.2091,
+          "default_rate_approved": 0.0872,
+          "good_applicants_rejected": 0.1234
+        }
+      }
+    }
+  }
+}
