@@ -1,0 +1,317 @@
+"""FastAPI service: decision API, replay results, audit ledger, LLM reader, audit copilot and the dashboard."""
+
+import copy
+import json
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from . import store
+from .engine import decide
+from .evidence import extract
+from .ledger import Ledger
+from .llm import LLMUnavailable, mode as llm_mode
+from .messy import render_messy
+from .narrative import explain
+
+STATIC = store.ROOT / "trustchain" / "static"
+RESULTS = store.RESULTS
+
+app = FastAPI(title="TrustChain AI", version="1.1",
+              description="Self-auditing decision engine (SNH'26, SNH-AI-05).")
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+def _json(name):
+    p = RESULTS / name
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "ledger": store.ledger().verify()["valid"], "decisions": len(store.traces()),
+            "llm_mode": llm_mode()}
+
+
+@app.get("/api/summary")
+def summary():
+    s = copy.deepcopy(store.summary())
+    d = _json("seeds.json")
+    if d:
+        s["seeds"] = {k: d[k] for k in ["seeds", "aggregate", "trustchain_profit_wins", "attribution_precision"]}
+    r = _json("reader_eval.json")
+    if r:
+        s["reader_eval"] = {k: v for k, v in r.items() if k not in ("rows", "applications_detail")}
+    c = _json("copilot_eval.json")
+    if c:
+        s["copilot_eval"] = c["summary"]
+    cfg = store.config()
+    s["config"] = {"policy": cfg["policy"], "sources": cfg["sources"], "fields": cfg["fields"]}
+    return s
+
+
+@app.get("/api/decisions")
+def decisions(month: int | None = None, decision: str | None = None, q: str | None = None,
+              outcome: str | None = None, fault: str | None = None, limit: int = 200):
+    rows = []
+    fb = store.faults()
+    for t in store.traces().values():
+        if month and t["month"] != month:
+            continue
+        if decision and t["decision"] != decision:
+            continue
+        if q and q.lower() not in t["applicant_id"].lower():
+            continue
+        o = t.get("outcome", {}).get("actual")
+        if outcome and o != outcome:
+            continue
+        f = fb.get(t["applicant_id"], [])
+        if fault and fault not in {x["type"] for x in f}:
+            continue
+        rows.append({"applicant_id": t["applicant_id"], "month": t["month"], "decision": t["decision"],
+                     "final": t["final"]["decision"], "decided_by": t["final"]["decided_by"],
+                     "p_default": t["model"]["p_default"], "conflicts": len(t["conflicts"]),
+                     "outcome": o, "cause": t.get("attribution", {}).get("primary", {}).get("cause"),
+                     "faults": [x["type"] for x in f]})
+    rows.sort(key=lambda r: r["applicant_id"])
+    return {"total": len(rows), "rows": rows[:limit]}
+
+
+@app.get("/api/decisions/{aid}")
+def decision_detail(aid: str):
+    t = store.traces().get(aid)
+    if not t:
+        raise HTTPException(404, "Unknown applicant")
+    t = copy.deepcopy(t)
+    t["injected_faults"] = store.faults().get(aid, [])
+    t["narrative"] = explain(t, use_llm=False)
+    t["ledger_entries"] = [e for e in store.ledger().entries if e["payload"].get("applicant_id") == aid]
+    return t
+
+
+@app.post("/api/decisions/{aid}/explain")
+def decision_explain(aid: str):
+    t = store.traces().get(aid)
+    if not t:
+        raise HTTPException(404, "Unknown applicant")
+    return explain(t, use_llm=True)
+
+
+@app.get("/api/scenarios")
+def scenarios():
+    sc = _json("scenarios.json") or []
+    for k, s in enumerate(sc):   # free-text versions, rendered exactly as the reader evaluation did
+        facts, _ = extract(s["documents"], store.config())
+        sources = {}
+        for f in facts:
+            sources.setdefault(f.source, {})[f.field] = f.value
+        sources.setdefault("bank_statement", {})
+        sources.setdefault("credit_bureau", {})
+        s["free_text_documents"] = render_messy(s["applicant_id"], sources, seed=5000 + k)[0]
+    return sc
+
+
+class DecideRequest(BaseModel):
+    applicant_id: str = "LIVE-0001"
+    documents: dict
+    free_text: bool = False
+
+
+@app.post("/api/decide")
+def live_decide(req: DecideRequest):
+    """Decide a new application with the engine as it stands after 18 months of learning.
+    Structured documents use one fact per line; with free_text=True the bank statement,
+    employer letter and bureau report are read by the LLM reader and every fact is verified."""
+    docs = {k: v if isinstance(v, list) else str(v).splitlines() for k, v in req.documents.items()}
+    app_in = {"applicant_id": req.applicant_id, "documents": docs}
+    if req.free_text:
+        from .reader import read_with_guard
+        try:
+            facts, notes, logs, security = read_with_guard(docs, reader="llm")
+        except LLMUnavailable as exc:
+            raise HTTPException(503, f"The LLM reader is not available here: {exc} Recorded cases still work.")
+        app_in = {"applicant_id": req.applicant_id, "facts": facts, "notes": notes, "extraction_log": logs,
+                  "security": security}
+    trace = decide(app_in, store.live_state(), month=store.state()["month"] + 1)
+    trace["narrative"] = explain(trace, use_llm=False)
+    return trace
+
+
+class AskRequest(BaseModel):
+    question: str
+
+
+@app.post("/api/copilot")
+def copilot_ask(req: AskRequest):
+    from .copilot import ask
+    try:
+        return ask(req.question[:500])
+    except LLMUnavailable as exc:
+        raise HTTPException(503, f"The copilot needs GROQ_API_KEY on the server for new questions ({exc}). "
+                                 "Recorded questions can be replayed.")
+
+
+@app.get("/api/copilot/examples")
+def copilot_examples():
+    c = _json("copilot_eval.json")
+    return c or {"summary": None, "runs": []}
+
+
+@app.get("/api/reader/eval")
+def reader_eval():
+    r = _json("reader_eval.json")
+    if not r:
+        return {"available": False}
+    return {"available": True, **{k: v for k, v in r.items() if k != "rows"}}
+
+
+@app.get("/api/reliability")
+def reliability():
+    return {"table": store.state()["reliability"].table()}
+
+
+@app.get("/api/ledger")
+def ledger_entries(kind: str | None = None, offset: int = 0, limit: int = 50):
+    es = [e for e in store.ledger().entries if not kind or e["type"] == kind]
+    counts = {}
+    for e in store.ledger().entries:
+        counts[e["type"]] = counts.get(e["type"], 0) + 1
+    return {"total": len(es), "counts": counts, "entries": es[::-1][offset: offset + limit]}
+
+
+@app.get("/api/ledger/verify")
+def ledger_verify():
+    return store.ledger().verify()
+
+
+class TamperRequest(BaseModel):
+    index: int
+    field: str = "decision"
+    value: str = "APPROVE"
+
+
+@app.post("/api/ledger/tamper-demo")
+def tamper_demo(req: TamperRequest):
+    """Edit one past entry in a throwaway copy of the ledger and show that verification catches it.
+    The real ledger is never modified."""
+    led = Ledger()
+    led.entries = copy.deepcopy(store.ledger().entries)
+    if not 0 <= req.index < len(led.entries):
+        raise HTTPException(400, "Index out of range")
+    entry = led.entries[req.index]
+    before = entry["payload"].get(req.field)
+    entry["payload"][req.field] = req.value
+    return {"edited_index": req.index, "field": req.field, "before": before, "after": req.value,
+            "verification": led.verify(), "real_ledger": store.ledger().verify()}
+
+
+# --------------------------------------------------------------------------- try to fool the AI
+@app.get("/api/fool/tricks")
+def fool_tricks():
+    from .demo import tricks
+    return tricks()
+
+
+_fool_cache = {}
+
+
+@app.get("/api/fool/{trick_id}")
+def fool_run(trick_id: str, free_text: bool = True):
+    from .demo import run
+    key = (trick_id, free_text)
+    if key not in _fool_cache:
+        try:
+            out = run(trick_id, free_text=free_text)
+        except KeyError:
+            raise HTTPException(404, "Unknown trick")
+        out["trace"]["narrative"] = explain(out["trace"], use_llm=False)
+        _fool_cache[key] = out
+    return _fool_cache[key]
+
+
+@app.get("/api/injection/eval")
+def injection_eval():
+    return _json("injection_eval.json") or {"available": False}
+
+
+# --------------------------------------------------------------------------- human review queue
+@app.get("/api/review/queue")
+def review_queue():
+    from .review import queue
+    return queue()
+
+
+class ReviewRequest(BaseModel):
+    decision: str
+    right_source: dict = {}
+
+
+@app.post("/api/review/{aid}")
+def review_submit(aid: str, req: ReviewRequest):
+    from .review import submit
+    try:
+        return submit(aid, req.decision, req.right_source)
+    except KeyError:
+        raise HTTPException(404, "Not a referred case")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.post("/api/review/reset")
+def review_reset():
+    from .review import reset
+    return reset()
+
+
+# --------------------------------------------------------------------------- check an application (real use)
+@app.get("/api/check/form")
+def check_form():
+    from .check import form_spec
+    return form_spec()
+
+
+@app.get("/api/check/samples")
+def check_samples():
+    from .check import samples
+    return samples()
+
+
+class CheckRequest(BaseModel):
+    form: dict
+    documents: dict = {}
+    applicant_id: str | None = None
+
+
+@app.post("/api/check")
+def check_application(req: CheckRequest):
+    from .check import check
+    if not any(str(v).strip() for v in req.form.values()):
+        raise HTTPException(400, "Fill in the application form first.")
+    out = check(req.form, {k: str(v)[:20000] for k, v in req.documents.items()}, req.applicant_id)
+    out["trace"]["narrative"] = explain(out["trace"], use_llm=False)
+    return out
+
+
+class PdfRequest(BaseModel):
+    data: str
+
+
+@app.post("/api/pdf-text")
+def pdf_to_text(req: PdfRequest):
+    from .check import pdf_text
+    if len(req.data) > 8_000_000:
+        raise HTTPException(413, "PDF is too large (limit about 6 MB).")
+    try:
+        text = pdf_text(req.data)
+    except Exception as exc:
+        raise HTTPException(400, f"Could not read this PDF: {exc}")
+    if not text:
+        raise HTTPException(422, "This PDF has no text layer (it may be a scanned image). Paste the text instead.")
+    return {"text": text}

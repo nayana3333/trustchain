@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustChain AI: loan decisions that check their own evidence</title>
+<meta name="description" content="A loan decision engine that reads documents with an LLM, checks every figure against the other sources, and proves each decision in a tamper-evident ledger.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f5c40%27/%3E%3Cg fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%272.6%27%3E%3Crect x=%274%27 y=%279%27 width=%2711%27 height=%2714%27 rx=%274%27/%3E%3Crect x=%2717%27 y=%279%27 width=%2711%27 height=%2714%27 rx=%274%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/ui.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#check" aria-label="TrustChain AI home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle class="disc" cx="20" cy="20" r="20"/><g class="links"><rect x="7" y="14" width="13" height="12" rx="6"/><rect x="20" y="14" width="13" height="12" rx="6"/></g></svg>
+    <span>TrustChain</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#check" data-view="check">Check an application</a>
+    <a href="#fool" data-view="fool">Fraud lab</a>
+    <a href="#review" data-view="review">Review queue</a>
+    <a href="#ask" data-view="ask">Ask the auditor</a>
+    <a href="#results" data-view="results">Results</a>
+  </nav>
+  <span class="mode" id="mode" title="Where the LLM answers come from"></span>
+</header>
+
+<main>
+  <section id="view-check" class="view"></section>
+  <section id="view-fool" class="view" hidden></section>
+  <section id="view-review" class="view" hidden></section>
+  <section id="view-ask" class="view" hidden></section>
+  <section id="view-results" class="view" hidden></section>
+</main>
+
+<footer class="foot">
+  Built by Nayana S for the SpectoV National Hackathon SNH'26, AI track, challenge SNH-AI-05.
+  <a href="https://github.com/nayana3333/trustchain-ai">Read the source code</a>
+</footer>
+<script src="/static/ui.js"></script>
+</body>
+</html>
