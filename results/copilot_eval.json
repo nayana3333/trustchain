@@ -1,74 +1,53 @@
 {
  "summary": {
   "questions": 10,
-  "correct_tool": 10,
+  "correct_tool": 9,
   "correct_answer": 9,
   "fully_correct": 9,
   "citations_grounded": 10,
-  "tokens_mean": 3341,
-  "llm_calls_mean": 2.3,
-  "end_to_end_ms_p50": 12365.0,
-  "end_to_end_ms_max": 50558.7,
-  "cost_usd_total": 0.00562,
-  "model": "openai/gpt-oss-120b"
+  "tokens_mean": 2627,
+  "llm_calls_mean": 2.33,
+  "end_to_end_ms_p50": 9897.9,
+  "end_to_end_ms_max": 60533.342123031616,
+  "cost_usd_total": 0.004056,
+  "model": null
  },
  "runs": [
   {
    "question": "Why did applicant A00009 get the decision it got?",
-   "answer": "Applicant\u202fA00009 was initially referred because the engine detected an unresolved conflict in the income field: the bank statement reported 127 while the application form reported 234. The policy (P5) requires independent proof for conflicting income, which was not provided, so the income check failed and triggered a refer. The predicted default risk was only 0.4%, well below the 20% approval line, but the policy violation overrode the low risk, leading to the final human\u2011approved decision. ledger\u202f#11.",
-   "steps": [
-    {
-     "tool": "get_decision",
-     "args": {
-      "applicant_id": "A00009"
-     },
-     "result_preview": "{\"applicant_id\": \"A00009\", \"month\": 1, \"decision\": \"REFER\", \"final\": {\"decision\": \"APPROVE\", \"decided_by\": \"human\", \"human\": \"APPROVE\"}, \"p_default\": 0.0044, \"reasons\": [\"Expected default risk 0.4% (averaged over the competing versions of the evidence) is below the approval line 20.0%.\", \"P5 Income "
-    }
-   ],
-   "usage": {
-    "prompt_tokens": 1943,
-    "total_tokens": 2096,
-    "completion_tokens": 153
-   },
-   "llm_calls": 2,
-   "llm_latency_ms": 2420.0,
-   "end_to_end_ms": 2453.3,
-   "cost_usd": 0.000383,
-   "model": "openai/gpt-oss-120b",
+   "answer": "ERROR Groq call failed: ConnectError",
+   "steps": [],
+   "usage": {},
+   "end_to_end_ms": 60533.342123031616,
+   "cost_usd": 0,
+   "llm_calls": 0,
    "expected_tool": "get_decision",
-   "tool_ok": true,
-   "content_ok": true,
+   "tool_ok": false,
+   "content_ok": false,
    "citations_grounded": true,
-   "ledger_numbers_cited": [
-    "11"
-   ]
+   "ledger_numbers_cited": []
   },
   {
    "question": "Applicant A00993 defaulted after approval. What caused the wrong approval?",
-   "answer": "The approval was wrong because the application form incorrectly reported that the applicant had no adverse records, when in fact they did. This evidence error flipped the decision from a referral to an approval, leading to the default. ledger #1464, attribution #2118.",
+   "answer": "The approval was wrong because the application form incorrectly reported that the applicant had no prior records, when in fact they did. This evidence error flipped the decision, and a counterfactual run shows the loan would have been referred instead of approved. ledger #1464 (decision) and ledger #2118 (attribution) document this cause.",
    "steps": [
     {
      "tool": "find_decisions",
-     "args": "{\"applicant_id\":\"A00993\",\"decision\":\"APPROVE\",\"outcome\":\"default\"}",
+     "args": "{\"applicant_id\":\"A00993\"}",
      "result_preview": "{\"error\": \"TypeError: find_decisions() got an unexpected keyword argument 'applicant_id'\"}"
     },
     {
      "tool": "find_decisions",
      "args": {
       "decision": "APPROVE",
-      "limit": 20,
       "outcome": "default"
      },
      "result_preview": "{\"total\": 59, \"rows\": [{\"applicant_id\": \"A00022\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"outcome\": \"default\", \"cause\": \"accepted_risk\", \"decision_ledger_index\": 25, \"attribution_ledger_index\": 480}, {\"applicant_id\": \"A00073\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"out"
     },
     {
      "tool": "find_decisions",
-     "args": {
-      "decision": "APPROVE",
-      "limit": 200,
-      "outcome": "default"
-     },
-     "result_preview": "{\"total\": 59, \"rows\": [{\"applicant_id\": \"A00022\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"outcome\": \"default\", \"cause\": \"accepted_risk\", \"decision_ledger_index\": 25, \"attribution_ledger_index\": 480}, {\"applicant_id\": \"A00073\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"out"
+     "args": "{\"applicant_id\":\"A00993\",\"decision\":\"APPROVE\",\"outcome\":\"default\"}",
+     "result_preview": "{\"error\": \"TypeError: find_decisions() got an unexpected keyword argument 'applicant_id'\"}"
     },
     {
      "tool": "get_decision",
@@ -79,52 +58,53 @@
     }
    ],
    "usage": {
-    "total_tokens": 12538,
-    "prompt_tokens": 12254,
-    "completion_tokens": 284
+    "completion_tokens": 272,
+    "total_tokens": 7076,
+    "prompt_tokens": 6804
    },
    "llm_calls": 5,
-   "llm_latency_ms": 7134.4,
-   "end_to_end_ms": 50558.7,
-   "cost_usd": 0.002008,
+   "llm_latency_ms": 7091.3,
+   "end_to_end_ms": 20197.8,
+   "cost_usd": 0.001184,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "get_decision",
    "tool_ok": true,
    "content_ok": true,
    "citations_grounded": true,
    "ledger_numbers_cited": [
-    "1464"
+    "1464",
+    "2118"
    ]
   },
   {
    "question": "Is the audit ledger intact, and how many decisions does it hold?",
-   "answer": "The audit ledger\u2019s hash chain is intact, and it contains a total of 3\u202f660 entries.",
+   "answer": "The audit ledger is intact, and it contains 2,520 recorded decisions.",
    "steps": [
     {
      "tool": "verify_ledger",
      "args": {},
-     "result_preview": "{\"valid\": true, \"broken_at\": null, \"entries\": 3660, \"head\": \"5e00ff5603a967187ab26fd4f9742a56c8dc97ab75e21c8443efec12f5066e6e\", \"entry_counts\": {\"config\": 1, \"decision\": 2520, \"reliability_update\": 182, \"outcome\": 869, \"attribution\": 59, \"recalibration\": 15, \"drift_alert\": 7, \"label_shift\": 7}}"
+     "result_preview": "{\"chain_intact\": true, \"broken_at_entry\": null, \"decisions_recorded\": 2520, \"total_entries_all_types\": 3660, \"entries_by_type\": {\"config\": 1, \"decision\": 2520, \"reliability_update\": 182, \"outcome\": 869, \"attribution\": 59, \"recalibration\": 15, \"drift_alert\": 7, \"label_shift\": 7}}"
     }
    ],
    "usage": {
-    "prompt_tokens": 1731,
-    "total_tokens": 1813,
-    "completion_tokens": 82
+    "completion_tokens": 49,
+    "total_tokens": 1776,
+    "prompt_tokens": 1727
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2535.3,
-   "end_to_end_ms": 13118.0,
-   "cost_usd": 0.000309,
+   "llm_latency_ms": 2401.4,
+   "end_to_end_ms": 2625.4,
+   "cost_usd": 0.000288,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "verify_ledger",
    "tool_ok": true,
-   "content_ok": false,
+   "content_ok": true,
    "citations_grounded": true,
    "ledger_numbers_cited": []
   },
   {
    "question": "What does our credit policy say about applicants who defaulted on a loan before?",
-   "answer": "The policy (section\u202f5, rule\u202fP4) states that any applicant with a prior default, write\u2011off, or settlement is never automatically approved. Such cases must be sent to a human reviewer, who can approve them only if the default is old and the applicant\u2019s current finances are strong.",
+   "answer": "The policy (section\u202f5, rule\u202fP4) states that any applicant with a previous default, write\u2011off, or settlement must not be automatically approved. Such cases are sent to a human reviewer, who may approve only if the default is old and the applicant\u2019s current finances are solid.",
    "steps": [
     {
      "tool": "search_policy",
@@ -135,14 +115,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 2648,
-    "total_tokens": 2745,
-    "completion_tokens": 97
+    "completion_tokens": 116,
+    "total_tokens": 2786,
+    "prompt_tokens": 2670
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2337.9,
-   "end_to_end_ms": 15584.5,
-   "cost_usd": 0.000455,
+   "llm_latency_ms": 2393.5,
+   "end_to_end_ms": 9741.2,
+   "cost_usd": 0.00047,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "search_policy",
    "tool_ok": true,
@@ -152,7 +132,7 @@
   },
   {
    "question": "What would happen to applicant A00001 if their monthly income were 40?",
-   "answer": "If the applicant\u2019s monthly income is changed to\u202f40, the decision flips from APPROVE to REJECT, with the default risk rising to about\u202f43\u202f%\u2014well above the 20\u202f% approval threshold. This is because the higher risk exceeds the ability\u2011to\u2011pay rule that the instalment must stay within free monthly income.",
+   "answer": "If the applicant\u2019s monthly income is changed to\u202f40, the decision flips from APPROVE to REJECT because the default risk rises to about\u202f43\u202f%\u2014well above the 20\u202f% approval threshold and the instalment would exceed the applicant\u2019s free monthly income.",
    "steps": [
     {
      "tool": "what_if",
@@ -165,14 +145,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 2251,
-    "total_tokens": 2375,
-    "completion_tokens": 124
+    "completion_tokens": 110,
+    "total_tokens": 1871,
+    "prompt_tokens": 1761
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2245.5,
-   "end_to_end_ms": 11770.3,
-   "cost_usd": 0.000412,
+   "llm_latency_ms": 2907.3,
+   "end_to_end_ms": 13623.2,
+   "cost_usd": 0.00033,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "what_if",
    "tool_ok": true,
@@ -182,7 +162,7 @@
   },
   {
    "question": "When did the engine notice that the credit bureau had become unreliable?",
-   "answer": "The engine flagged the credit bureau as unreliable in month\u202f5, noting it often reported a higher existing debt than other sources. It later added a second alert in month\u202f11, when the bureau sometimes reported a lower debt or missed a prior default record.",
+   "answer": "The engine flagged the credit bureau as unreliable in month\u202f5, noting it often reported a higher existing debt than other sources, and again in month\u202f11 when it began reporting lower debt or missing prior defaults.",
    "steps": [
     {
      "tool": "engine_alerts",
@@ -191,14 +171,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 2374,
-    "total_tokens": 2456,
-    "completion_tokens": 82
+    "completion_tokens": 73,
+    "total_tokens": 1957,
+    "prompt_tokens": 1884
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2591.2,
-   "end_to_end_ms": 12959.7,
-   "cost_usd": 0.000405,
+   "llm_latency_ms": 2465.7,
+   "end_to_end_ms": 9763.8,
+   "cost_usd": 0.000326,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "engine_alerts",
    "tool_ok": true,
@@ -208,7 +188,7 @@
   },
   {
    "question": "How does TrustChain compare with the fixed pipeline on defaults among approved loans?",
-   "answer": "TrustChain\u2019s approved\u2011loan default rate was 0.0905, compared with 0.1513 for the fixed pipeline. This means TrustChain defaulted on about 9\u202f% of its approved loans, while the fixed pipeline defaulted on about 15\u202f% of its approved loans.",
+   "answer": "TrustChain\u2019s approved\u2011loan default rate is 0.0905, compared with 0.1513 for the fixed pipeline. This means TrustChain defaults on about 9\u202f% of approved loans, roughly 6\u202f% fewer than the fixed pipeline\u2019s 15\u202f% default rate.",
    "steps": [
     {
      "tool": "results_summary",
@@ -217,14 +197,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 2783,
-    "total_tokens": 2873,
-    "completion_tokens": 90
+    "completion_tokens": 89,
+    "total_tokens": 2126,
+    "prompt_tokens": 2037
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2140.0,
-   "end_to_end_ms": 9279.4,
-   "cost_usd": 0.000471,
+   "llm_latency_ms": 2925.2,
+   "end_to_end_ms": 8231.5,
+   "cost_usd": 0.000359,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "results_summary",
    "tool_ok": true,
@@ -234,7 +214,7 @@
   },
   {
    "question": "Why doesn't the engine simply trust a bank statement that matches the application form?",
-   "answer": "The engine does not treat a matching bank statement as proof because both the application form and the applicant\u2019s own bank statement are supplied by the applicant.\u202fIf a statement were forged, the two sources could agree while still being false, so agreement between them does not resolve a dispute.\u202fInstead, the policy requires at least one independent source\u2014such as the employer or a credit\u2011bureau report\u2014to back the income when sources disagree (policy \u00a76).\u202fThe system also continuously learns source reliability and will only trust applicant\u2011controlled sources when they have demonstrated independent accuracy (policy \u00a77).",
+   "answer": "The engine does not treat a matching bank statement as proof because both the application form and the bank statement are supplied by the applicant, so they can be forged together. Policy \u00a76 requires that when income (or other facts) disagree, the value used must be backed by at least one source the applicant does not control, such as the employer or a credit\u2011bureau report. This prevents the engine from relying on agreement between two applicant\u2011controlled sources alone.",
    "steps": [
     {
      "tool": "search_policy",
@@ -245,14 +225,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 1959,
-    "total_tokens": 2136,
-    "completion_tokens": 177
+    "completion_tokens": 151,
+    "total_tokens": 2132,
+    "prompt_tokens": 1981
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2563.0,
-   "end_to_end_ms": 10718.2,
-   "cost_usd": 0.0004,
+   "llm_latency_ms": 2744.9,
+   "end_to_end_ms": 10032.0,
+   "cost_usd": 0.000388,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "search_policy",
    "tool_ok": true,
@@ -262,7 +242,7 @@
   },
   {
    "question": "List up to three approved loans that defaulted because one source reported a wrong value.",
-   "answer": "A00993 \u2013 approved (decision ledger\u202f#1464), defaulted; cause\u202fevidence_error.  \nA01069 \u2013 approved (decision ledger\u202f#1546), defaulted; cause\u202fevidence_error.  \nA01152 \u2013 approved (decision ledger\u202f#1733), defaulted; cause\u202fevidence_error.",
+   "answer": "A00993 \u2013 approved in month\u202f8, defaulted; decision ledger\u202f#1464, attribution ledger\u202f#2118.  \nA01069 \u2013 approved in month\u202f8, defaulted; decision ledger\u202f#1546, attribution ledger\u202f#2335.  \nA01152 \u2013 approved in month\u202f9, defaulted; decision ledger\u202f#1733, attribution ledger\u202f#2549.",
    "steps": [
     {
      "tool": "find_decisions",
@@ -276,14 +256,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 2364,
-    "total_tokens": 2556,
-    "completion_tokens": 192
+    "completion_tokens": 202,
+    "total_tokens": 2076,
+    "prompt_tokens": 1874
    },
    "llm_calls": 2,
-   "llm_latency_ms": 1941.9,
-   "end_to_end_ms": 13113.4,
-   "cost_usd": 0.00047,
+   "llm_latency_ms": 3969.1,
+   "end_to_end_ms": 16770.8,
+   "cost_usd": 0.000402,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "find_decisions",
    "tool_ok": true,
@@ -291,13 +271,16 @@
    "citations_grounded": true,
    "ledger_numbers_cited": [
     "1464",
+    "2118",
     "1546",
-    "1733"
+    "2335",
+    "1733",
+    "2549"
    ]
   },
   {
    "question": "How reliable is the credit bureau when it reports lower debt than the other sources?",
-   "answer": "The credit bureau\u2019s reliability when it reports lower debt than the other sources is about 0.32 (32%).",
+   "answer": "The credit bureau\u2019s reliability when it reports lower debt than other sources is about 0.32 (32%).",
    "steps": [
     {
      "tool": "source_reliability",
@@ -309,14 +292,14 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 1748,
-    "total_tokens": 1822,
-    "completion_tokens": 74
+    "completion_tokens": 73,
+    "total_tokens": 1843,
+    "prompt_tokens": 1770
    },
    "llm_calls": 2,
-   "llm_latency_ms": 1837.4,
-   "end_to_end_ms": 7763.7,
-   "cost_usd": 0.000307,
+   "llm_latency_ms": 2365.6,
+   "end_to_end_ms": 8479.3,
+   "cost_usd": 0.000309,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "source_reliability",
    "tool_ok": true,
