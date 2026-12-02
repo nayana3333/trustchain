@@ -1,0 +1,11 @@
+{
+  "decisions": 2000,
+  "cpu_cores": 1,
+  "decisions_per_second": 414.5,
+  "ms_per_decision_p50": 2.22,
+  "ms_per_decision_p95": 3.42,
+  "ms_per_decision_with_explanation_p50": 16.38,
+  "ledger_verify_ms_per_1000_entries": 3.87,
+  "ledger_valid": true,
+  "note": "Engine only (structured documents, full trace and ledger entry per decision; the explanation of top risk factors is timed separately). The LLM reader adds about 3.6 s per application on Groq; it is I/O-bound and runs in parallel across requests."
+}

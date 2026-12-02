@@ -1,0 +1,11 @@
+{
+  "requests": 200,
+  "concurrent_users": 16,
+  "ok": 200,
+  "requests_per_second": 18.4,
+  "latency_ms_p50": 503.3,
+  "latency_ms_p95": 4135.2,
+  "endpoint": "POST /api/check (full pipeline: guard, recorded LLM reading, engine, recourse search, ledger)",
+  "cpu_cores": 2,
+  "server_workers": 4
+}
