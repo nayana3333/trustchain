@@ -190,6 +190,43 @@ textarea { width: 100%; min-height: 160px; resize: vertical; padding: 10px 12px;
 .metrics { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: var(--text-2); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .metrics b { color: var(--text); }
 
+/* ---------- recourse ---------- */
+.recourse { margin-top: 14px; }
+.recourse h3 { margin: 0 0 4px; font-size: 15.5px; }
+
+/* ---------- outcome report ---------- */
+.outcome { margin-top: 14px; }
+.oc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.oc-q { font-size: 14.5px; font-weight: 500; min-width: 260px; }
+.pillopt { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line-2); border-radius: 99px; cursor: pointer; font-size: 14px; }
+.pillopt:has(input:checked) { border-color: var(--brand-2); background: var(--brand-bg); color: var(--brand); font-weight: 600; }
+.pillopt input { accent-color: var(--brand); }
+.oc-out { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.oc-out h4 { margin: 14px 0 6px; font-size: 14.5px; }
+.oc-out .rt td, .oc-out .rt th { text-align: left; }
+
+/* ---------- evidence graph ---------- */
+.egwrap { overflow-x: auto; }
+.egraph { width: 100%; min-width: 640px; height: auto; display: block; }
+.egraph .col { font-size: 12px; font-weight: 600; fill: var(--muted); }
+.egraph path { fill: none; stroke-width: 2; }
+.egraph .e-ok { stroke: #7fcba6; } .egraph .e-plain { stroke: var(--line-2); stroke-width: 1.5; }
+.egraph .e-warn { stroke: #e0a100; stroke-width: 2.5; } .egraph .e-bad { stroke: var(--bad); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.egraph path:hover { stroke-width: 4; }
+.egraph .n rect { fill: var(--surface); stroke: var(--line-2); }
+.egraph .t1 { font-size: 12.5px; font-weight: 600; fill: var(--text); }
+.egraph .t2 { font-size: 11px; fill: var(--muted); }
+.egraph .t3 { font-size: 18px; font-weight: 700; }
+.egraph .n-ok rect { fill: var(--ok-bg); stroke: #a9dcc0; }
+.egraph .n-warn rect { fill: var(--warn-bg); stroke: #f0cf86; }
+.egraph .n-bad rect { fill: var(--bad-bg); stroke: #f1b3a8; }
+.egraph .n-miss rect { stroke-dasharray: 4 3; }
+.egraph .n-q rect { fill: #f1f2f3; stroke-dasharray: 5 4; } .egraph .n-q .t1 { fill: var(--muted); text-decoration: line-through; }
+.egraph .n-dec rect { stroke-width: 2; }
+.egraph .n-dec.APPROVE rect { stroke: var(--ok); } .egraph .n-dec.APPROVE .t3 { fill: var(--ok); }
+.egraph .n-dec.REJECT rect { stroke: var(--bad); } .egraph .n-dec.REJECT .t3 { fill: var(--bad); }
+.egraph .n-dec.REFER rect { stroke: var(--refer); } .egraph .n-dec.REFER .t3 { fill: var(--refer); }
+
 /* ---------- document lines (check + fraud lab) ---------- */
 .lines { list-style: none; margin: 0; padding: 0; font: 400 12.2px/1.62 var(--doc); color: #1d2733; }
 .lines li { position: relative; padding: 0 8px 0 32px; white-space: pre-wrap; word-break: break-word; border-radius: 2px; }

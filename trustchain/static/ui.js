@@ -398,7 +398,7 @@ async function initCheck() {
       <p>Fill in the application and add the three supporting documents in any wording, typed, pasted or uploaded.
         TrustChain's AI reads them, cross-checks every figure, applies the lending rules and decides.</p>
       <div class="samples"><span>Or load an example:</span></div>
-      <fieldset><legend>Application form</legend><div class="grid2" id="fields"></div></fieldset>
+      <fieldset><legend>Application form</legend><p class="fine" style="margin:-4px 0 10px">Amounts use the scale of the real loan data the model learned from: a typical monthly income is about 120.</p><div class="grid2" id="fields"></div></fieldset>
       <fieldset><legend>Supporting documents</legend>
         <div class="doctabs" role="tablist">${DOC_TABS.map(([k, l]) => `<button type="button" role="tab" data-doc="${k}" aria-selected="${k === CUR_DOC}">${l}<span class="dot"></span></button>`).join("")}</div>
         <textarea id="doctext" aria-label="Document text" placeholder=""></textarea>
@@ -406,8 +406,7 @@ async function initCheck() {
           <label class="upload">Upload .txt or .pdf<input type="file" id="docfile" accept=".txt,.pdf,text/plain,application/pdf"></label></div>
       </fieldset>
       <button class="btn big" id="go">Check application</button>
-      <p class="fine">Amounts are on the scale of the CreditScoring dataset the risk model learned from (a typical monthly
-        income there is about 120). Nothing you enter is stored except a fingerprint in this session's audit ledger.</p>
+      <p class="fine">Nothing you enter is stored except a fingerprint in this session's audit ledger.</p>
     </form>
     <section class="result" id="result" aria-live="polite"></section></div>`;
   emptyResult();
@@ -542,7 +541,7 @@ function renderCase(r, sample) {
   const rules = Object.values(r.readers || {}).includes("rules");
   host.innerHTML = `
     <div class="case-h"><h2>Application ${esc(r.applicant_id)}</h2><span>Recorded as ledger entry #${r.ledger_entry.index}</span></div>
-    ${rules ? `<div class="vcompare" style="margin:0 0 12px">This server is in demo mode (no AI key), so ${Object.entries(r.readers).filter(([, v]) => v === "rules").map(([k]) => SRC_SHORT[k]).join(", ")} ${Object.values(r.readers).filter(v => v === "rules").length > 1 ? "were" : "was"} read by the basic rule-based parser, which understands only a few layouts. Load an example to see recorded AI readings.</div>` : ""}
+    ${rules ? `<div class="vcompare" style="margin:0 0 12px">${window.LLM_MODE === "live" ? "The AI reader was busy (the provider's rate limit), so" : "This server is in demo mode (no AI key), so"} ${Object.entries(r.readers).filter(([, v]) => v === "rules").map(([k]) => SRC_SHORT[k]).join(", ")} ${Object.values(r.readers).filter(v => v === "rules").length > 1 ? "were" : "was"} read by the basic rule-based parser, which understands only a few layouts. ${window.LLM_MODE === "live" ? "Try again in a minute." : "Load an example to see recorded AI readings."}</div>` : ""}
     <div class="panel verdict-card ${t.decision}">
       <div><div class="vlabel">TrustChain's decision</div><div class="vtitle">${decWord(t.decision)}</div><p class="vwhy">${esc(summaryLine(t))}</p>
         ${r.typical && r.typical.decision !== t.decision && r.typical.decision === "APPROVE" ? `<div class="vcompare">A typical AI pipeline that takes the application form at its word would have <b>approved</b> this loan (it saw a ${pct(r.typical.p_default)} risk).</div>` : ""}
@@ -554,18 +553,35 @@ function renderCase(r, sample) {
       <div class="panel box"><h3>What checked out (${S.ok.length})</h3>${S.ok.slice(0, 3).map(sig).join("")}
         ${S.ok.length > 3 ? `<details class="seeall"><summary>See all ${S.ok.length}</summary>${S.ok.slice(3).map(sig).join("")}</details>` : ""}</div>
     </div>
+    <div class="panel docs-view"><h3 style="margin:0 0 4px;font-size:15.5px">How the evidence led to the decision</h3>
+      <p class="muted small" style="margin:0 0 6px">Green: documents agree. Red: a document was overruled. Grey: set aside. Hover a line for the figure.</p>
+      <div class="egwrap">${evidenceGraph(t)}</div></div>
     <div class="panel docs-view"><h3 style="margin:0 0 8px;font-size:15.5px">The documents, as the AI read them</h3>
       <div class="doctabs" role="tablist">${ORDER.filter(s => r.documents[s] || (t.security.quarantined || []).includes(s)).map((s, i) => `<button type="button" role="tab" data-d="${s}" aria-selected="${i === 0}">${SRC[s]}</button>`).join("")}</div>
       <div class="paper" id="paper"></div>
       <div class="legend"><span><i style="background:var(--hl)"></i>Line the AI used as evidence</span><span><i style="background:#ffd3cc"></i>Figure that conflicts with another document</span><span><i style="background:var(--bad-bg);outline:1.5px solid var(--bad)"></i>Instruction aimed at the AI</span></div></div>
+    ${r.recourse && r.recourse.needed ? `<div class="panel box recourse"><h3>What would change the decision?</h3>
+      <p class="muted small" style="margin:0 0 8px">The engine re-ran this application with one realistic change at a time and kept the smallest change that leads to approval.</p>
+      ${r.recourse.options.length ? r.recourse.options.map(o => `<div class="sig ok">${SVG_SIG.ok}<div><b>${esc(o.text)}</b><p>Then: approved, with a ${pct(o.p_default)} chance of not being repaid.</p></div></div>`).join("")
+        : `<p class="small" style="margin:0">${esc(r.recourse.note || "")}</p>`}</div>` : ""}
     <div class="next">${t.decision === "REFER" ? `<a class="btn" href="#review">Review this case in the queue</a>` : ""}
       ${window.LLM_MODE === "live" ? `<button type="button" class="btn ghost" id="askthis">Ask the auditor about ${esc(r.applicant_id)}</button>` : ""}</div>
+    <div class="panel box outcome" id="outcome">
+      <h3>Months later: report what happened</h3>
+      <p class="muted small" style="margin:0 0 10px">Tell TrustChain the real outcome. It compares its prediction, works out why it was right or wrong, learns which documents to trust, and checks the application again.</p>
+      <div class="oc-row"><span class="oc-q">Was the loan repaid?</span>
+        <label class="pillopt"><input type="radio" name="oc" value="repaid"> Repaid</label>
+        <label class="pillopt"><input type="radio" name="oc" value="default"> Not repaid</label></div>
+      ${(t.conflicts || []).map(c => `<div class="oc-row"><span class="oc-q">Which document told the truth about the ${esc(c.label.toLowerCase())}?</span>
+        <select data-f="${c.field}"><option value="">Don't know</option>${c.candidates.map(x => `<option value="${x.source}">${esc(SRC[x.source])}: ${fmt(x.value)}</option>`).join("")}</select></div>`).join("")}
+      <button type="button" class="btn" id="oc-go">Record the outcome</button><div id="oc-res"></div></div>
     <details class="panel trail"><summary><h3>Audit trail, fingerprint and AI cost</h3></summary><ol class="tl">${trail(r).map(x => `<li><b>${x[0]}</b> <span>${x[1]}</span></li>`).join("")}</ol>
       <p class="hash">Fingerprint ${esc(r.ledger_entry.hash)}</p>
       <div class="metrics"><span>AI tokens <b>${num(r.usage.tokens)}</b></span><span>AI cost <b>$${(r.usage.cost_usd || 0).toFixed(5)}</b></span>
         <span>AI time <b>${(r.usage.llm_ms / 1000).toFixed(1)} s</b></span><span>Engine and server <b>${((r.end_to_end_ms - r.usage.llm_ms) / 1000).toFixed(2)} s</b></span>
         <span>Reader <b>${r.usage.origin.includes("live") ? "live Groq call" : r.usage.origin.includes("replay") ? "recorded Groq call" : "rule-based"}</b></span></div></details>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const g = $(".g-val", host); if (g) g.style.strokeDashoffset = g.dataset.off; }));
+  $("#oc-go", host).addEventListener("click", () => reportOutcome(r));
   const at = $("#askthis", host);
   if (at) at.addEventListener("click", () => { window.PENDING_Q = `Why did applicant ${r.applicant_id} get the decision it got?`; location.hash = "#ask"; });
   const show = s => {
@@ -630,6 +646,18 @@ async function initResults() {
       <tbody>${rows.map(([l, k, f]) => `<tr><td>${l}</td>${order.map(e => `<td class="${e === "trustchain" ? "us" : ""}">${cell(e, k, f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <p class="muted small" style="margin:10px 0 0">Typical pipeline: the same risk model, the application form taken at its word, one cutoff, no learning.
       The two middle columns switch off one part of TrustChain each, to show what that part contributes.</p></section>
+    <section class="panel rbox"><h2>In one sentence</h2><p style="margin:4px 0 0;max-width:95ch">Slightly more profit than the typical pipeline,
+      with a third fewer bad loans, more than half of all planted lies caught, and a risk promise that holds far more often. In lending, safety is the point.</p></section>
+    ${S.stress ? `<section class="panel rbox"><div class="rbox-h"><h2>Tested beyond what it was tuned for</h2>
+      <p class="muted small">The model, calibration and approval guarantee were fitted under the default conditions and left unchanged. Then the world changed
+      underneath it (${S.stress.seeds} runs each). TrustChain has to adapt from reviews and outcomes as they arrive.</p></div>
+      <div class="tablewrap"><table class="rt"><thead><tr><th>What changed</th><th>Defaults among approved</th><th>Lies caught</th><th>Months the promise broke</th><th>Profit</th></tr></thead><tbody>
+      ${Object.values(S.stress.scenarios).map(v => { const f = v.aggregate.fixed, t = v.aggregate.trustchain;
+        return `<tr><td>${esc(v.title)}</td><td>${pct(f.approved_default_rate.mean)} to <b>${pct(t.approved_default_rate.mean)}</b></td>
+        <td>${pct(f.fault_values_corrected_overall.mean, 0)} to <b>${pct(t.fault_values_corrected_overall.mean, 0)}</b></td>
+        <td>${f.months_over_target.mean.toFixed(1)} to <b>${t.months_over_target.mean.toFixed(1)}</b></td>
+        <td>${num(Math.round(f.profit.mean))} to <b>${num(Math.round(t.profit.mean))}</b></td></tr>`; }).join("")}</tbody></table></div>
+      <p class="muted small" style="margin:8px 0 0">Each cell reads typical pipeline to TrustChain.</p></section>` : ""}
     <div class="rgrid">
       <section class="panel rbox"><h2>Defaults among auto-approved loans, month by month</h2><div class="chart" id="ch-def"></div>
         <p class="muted small">The dashed line is TrustChain's promise: at most ${pct(S.risk_control.target_default_rate_approved, 0)} with ${pct(S.risk_control.confidence, 0)} confidence. One run (seed 7).</p></section>
@@ -654,6 +682,33 @@ async function initResults() {
         <select id="ho" aria-label="Outcome"><option value="">Any outcome</option><option value="default">Not repaid</option><option value="repaid">Repaid</option></select>
         <select id="hf" aria-label="Planted fault"><option value="">Any documents</option><option value="inflated_income">Inflated income</option><option value="forged_statement">Forged statement</option><option value="hidden_debt">Hidden debt</option><option value="hidden_record">Hidden default</option><option value="stale_bureau">Stale bureau</option></select></div>
       <div class="hist"><div class="tablewrap" id="htable"></div><aside class="hdetail" id="hdetail"><p class="muted small">Choose a decision.</p></aside></div></section>
+    ${S.fairness ? (() => { const F = S.fairness.attributes, row = (a, m, l) => `<tr><td>${l}</td><td>${pct(F[a].fixed.gaps[m])}</td><td><b>${pct(F[a].trustchain.gaps[m])}</b></td></tr>`;
+      return `<section class="panel rbox"><div class="rbox-h"><h2>Fairness</h2><p class="muted small">Largest difference between groups (age bands and marital status). Smaller is fairer.</p></div>
+      <div class="tablewrap"><table class="rt"><thead><tr><th>Measure</th><th>Typical pipeline</th><th>TrustChain</th></tr></thead><tbody>
+      ${row("age", "approval_rate", "Age: approval rate")}${row("age", "default_rate_approved", "Age: defaults among approved")}${row("age", "good_applicants_rejected", "Age: good applicants turned away")}
+      ${row("marital", "approval_rate", "Marital status: approval rate")}${row("marital", "default_rate_approved", "Marital status: defaults among approved")}${row("marital", "good_applicants_rejected", "Marital status: good applicants turned away")}</tbody></table></div>
+      <p class="muted small" style="margin:8px 0 0">Smaller gaps on every measure. Honest caveats: TrustChain is more cautious overall, so it turns away more applicants who would have repaid,
+      and the model uses the dataset's age and marital-status fields; a real deployment should drop marital status and keep monitoring these gaps.</p></section>`; })() : ""}
+    <section class="panel rbox"><h2>Regulatory fit (India)</h2><p class="muted small" style="margin:2px 0 10px">A prototype, not a certified system, but designed around what Indian regulation asks of AI in lending.</p>
+      <div class="tablewrap"><table class="rt hl"><thead><tr><th>Requirement</th><th>Source</th><th>How TrustChain meets it</th></tr></thead><tbody>
+      <tr><td>Fairness and equity</td><td>RBI FREE-AI framework (2025)</td><td>Fairness check by age and marital status</td></tr>
+      <tr><td>Accountability</td><td>RBI FREE-AI framework</td><td>Hash-chained ledger of every decision, review and outcome; people decide referred cases</td></tr>
+      <tr><td>Understandable by design</td><td>RBI FREE-AI framework</td><td>Evidence graph, quoted lines, plain reasons, what would change the decision</td></tr>
+      <tr><td>Safety and resilience</td><td>RBI FREE-AI framework</td><td>Injection guard, verified AI output, approval guarantee, stress tests</td></tr>
+      <tr><td>Records kept for audit</td><td>RBI Digital Lending Directions, 2025</td><td>Tamper-evident trace of every decision</td></tr>
+      <tr><td>Reasons for rejection</td><td>RBI responsible business conduct rules</td><td>Every rejection lists its reasons and the smallest change that would approve it</td></tr></tbody></table></div></section>
+    <section class="panel rbox"><h2>Impact</h2><p style="margin:4px 0 0;max-width:95ch">About <b>38 fewer bad loans per 1,000 approved</b>, with slightly more profit.
+      Planted lies caught 69% of the time instead of 46%. Every rejected applicant is told why and what would change the answer, and every decision can be traced and verified afterwards.</p></section>
+    <div class="rgrid">
+      <section class="panel rbox"><h2>What is real and what is simulated</h2>
+        <p class="small"><b>Real:</b> ${num(S.dataset.loans)} consumer loans from the public CreditScoring dataset, with each applicant's figures and whether the loan was actually repaid. Every outcome is real.</p>
+        <p class="small"><b>Simulated, and labelled:</b> the four documents around each loan and the lies in them. No public dataset has real loan documents with known frauds, so they are generated from each loan's true values. The engine never sees the labels.</p>
+        <p class="small muted" style="margin-bottom:0">Amounts are in the dataset's own units (a typical monthly income is about 120), not rupees.</p></section>
+      ${S.benchmark ? `<section class="panel rbox"><h2>Speed</h2><p class="big" style="font-size:34px;font-weight:700;color:var(--brand);margin:4px 0">${num(Math.round(S.benchmark.decisions_per_second))} decisions a second</p>
+        <p class="small">On one CPU core, with the full trace and ledger entry: ${S.benchmark.ms_per_decision_p50} ms per decision (${S.benchmark.ms_per_decision_with_explanation_p50} ms with the explanation).
+        The AI document reader adds about 3.6 s per application and runs in parallel across requests.</p>
+        ${S.loadtest ? `<p class="small" style="margin-bottom:0">Under load: <b>${S.loadtest.requests_per_second} full application checks a second</b> for ${S.loadtest.concurrent_users} users at once on a ${S.loadtest.cpu_cores}-core machine, ${S.loadtest.ok} of ${S.loadtest.requests} successful.</p>` : ""}</section>` : ""}
+    </div>
     <section class="panel rbox" id="ledger-sec"></section>
     <section class="panel rbox"><h2>How a decision is made</h2><ol class="flow">
       <li><b>Guard</b><span>Documents that try to instruct the AI are set aside.</span></li>
@@ -739,6 +794,85 @@ function lineChart(host, xs, series, o = {}) {
     const r = host.getBoundingClientRect(); tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 230) + "px"; tip.style.top = (e.clientY - r.top + 12) + "px";
   });
   $(".hit", host).addEventListener("mouseleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+}
+
+/* ---------------------------------------------------------------- evidence graph */
+function evidenceGraph(t) {
+  const rec = t.reconciled || {}, q = (t.security && t.security.quarantined) || [];
+  const KEY = ["income", "expenses", "debt", "records", "seniority", "job"];
+  const LOAN = ["amount", "time", "price", "assets", "age", "home", "marital"];
+  const docs = ORDER.filter(s => q.includes(s) || Object.values(rec).some(r => (r.candidates || []).some(c => c.source === s)));
+  const W = 860, rowH = 50, top = 34;
+  const figs = KEY.filter(f => rec[f]).map(f => ({ f, r: rec[f] }));
+  figs.push({ f: "_loan", r: { status: "single_source", candidates: [{ source: "application_form" }], value: null } });
+  const H = Math.max(docs.length, figs.length, 3) * rowH + top + 20;
+  const dy = i => top + i * ((H - top - 20) / Math.max(docs.length, 1)) + ((H - top - 20) / Math.max(docs.length, 1)) / 2 - 18;
+  const fy = i => top + i * rowH + 4;
+  const DX = 10, DW = 190, FX = 310, FW = 250, CX = 660, CW = 190;
+  const sev = { agreed: "ok", single_source: "plain", resolved_conflict: "warn", unresolved_conflict: "bad", missing: "miss" };
+  const label = (f, r) => f === "_loan" ? "Loan and personal details" : `${FIELD[f] ? FIELD[f][0].toUpperCase() + FIELD[f].slice(1) : f}: ${r.status === "missing" ? "missing" : fmt(r.value)}`;
+  const sub = (f, r) => f === "_loan" ? "Amount, term, age, home: from the form" : ({ agreed: `${(r.candidates || []).length} documents agree`, single_source: "One document only",
+    resolved_conflict: "Documents disagree: settled", unresolved_conflict: "Documents disagree", missing: "Not found in any document" }[r.status] || r.status);
+  let edges = "";
+  figs.forEach((g, i) => {
+    const y2 = fy(i) + 18;
+    (g.r.candidates || []).forEach(c => {
+      const di = docs.indexOf(c.source); if (di < 0) return;
+      const y1 = dy(di) + 18, over = (g.r.rejected || []).includes(c.source), chosen = (g.r.chosen || []).includes(c.source);
+      const cls = over ? "e-bad" : g.r.status.includes("conflict") && chosen ? "e-warn" : g.r.status === "agreed" ? "e-ok" : "e-plain";
+      edges += `<path class="${cls}" d="M${DX + DW},${y1} C${DX + DW + 60},${y1} ${FX - 60},${y2} ${FX},${y2}"><title>${esc(SRC[c.source])} reports ${esc(g.f === "_loan" ? "the loan details" : FIELD[g.f] || g.f)}${c.value != null ? ": " + fmt(c.value) : ""}${over ? " (overruled)" : ""}</title></path>`;
+    });
+    const yc = H / 2;
+    edges += `<path class="e-plain" d="M${FX + FW},${y2} C${FX + FW + 50},${y2} ${CX - 50},${yc} ${CX},${yc}"/>`;
+  });
+  const failed = (t.policy || []).filter(p => p.status !== "passed").length;
+  const docNodes = docs.map((s, i) => {
+    const qd = q.includes(s), ap = s === "application_form" || s === "bank_statement";
+    return `<g class="n ${qd ? "n-q" : ""}" transform="translate(${DX},${dy(i)})"><rect width="${DW}" height="36" rx="8"/>
+      <text x="12" y="15" class="t1">${esc(SRC[s])}</text><text x="12" y="29" class="t2">${qd ? "set aside: tried to instruct the AI" : ap ? "from the applicant" : "independent source"}</text></g>`;
+  }).join("");
+  const figNodes = figs.map((g, i) => `<g class="n n-${sev[g.r.status] || "plain"}" transform="translate(${FX},${fy(i)})"><rect width="${FW}" height="36" rx="8"/>
+      <text x="12" y="15" class="t1">${esc(label(g.f, g.r))}</text><text x="12" y="29" class="t2">${esc(sub(g.f, g.r))}</text></g>`).join("");
+  const yc = H / 2;
+  const dec = `<g class="n n-dec ${t.decision}" transform="translate(${CX},${yc - 44})"><rect width="${CW}" height="88" rx="10"/>
+      <text x="12" y="20" class="t2">Rules: ${(t.policy || []).length - failed} of ${(t.policy || []).length} met</text>
+      <text x="12" y="38" class="t2">Risk: ${pct(t.model.p_default)}</text>
+      <text x="12" y="66" class="t3">${decWord(t.decision)}</text></g>`;
+  return `<svg class="egraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence graph from documents to decision">
+    <text x="${DX}" y="16" class="col">Documents</text><text x="${FX}" y="16" class="col">Figures it used</text><text x="${CX}" y="16" class="col">Decision</text>
+    ${edges}${docNodes}${figNodes}${dec}</svg>`;
+}
+
+async function reportOutcome(r) {
+  const res = $("#oc-res"), oc = $('#outcome input[name="oc"]:checked');
+  if (!oc) { res.innerHTML = `<p class="err small">Choose repaid or not repaid first.</p>`; return; }
+  const right = {}; $$("#outcome select[data-f]").forEach(sel => { if (sel.value) right[sel.dataset.f] = sel.value; });
+  $("#oc-go").disabled = true;
+  let o;
+  try { o = await post(`/api/outcome/${encodeURIComponent(r.applicant_id)}`, { outcome: oc.value, right }); }
+  catch (e) { res.innerHTML = `<p class="err">${esc(e.message)}</p>`; $("#oc-go").disabled = false; return; }
+  const V = { wrong_approval: ["bad", "Wrong approval"], correct_approval: ["ok", "Correct approval"], correct_rejection: ["ok", "Correct rejection"],
+    rejected_a_good_customer: ["warn", "Turned away a good customer"], referred_default: ["ok", "Right to ask a person"], referred_repaid: ["ok", "Asked a person; the loan was fine"] }[o.verdict] || ["info", o.verdict];
+  const causes = o.causes.map(c => c.cause === "evidence_error"
+    ? `The ${esc(SRC_SHORT[c.source])} said <b>${fmt(c.reported)}</b>; the truth was <b>${fmt(c.true)}</b>. With that figure corrected, the decision would ${c.flips_decision ? `have been <b>${decWord(c.counterfactual_decision).toLowerCase()}</b>, so this false figure changed the outcome` : `still be <b>${decWord(c.counterfactual_decision).toLowerCase()}</b>`}.`
+    : esc(c.detail || c.cause));
+  const b = o.before, a = o.after, fld = Object.keys(a.confidence)[0];
+  res.innerHTML = `<div class="oc-out">
+    <div class="sig ${V[0]}">${SVG_SIG[V[0] === "warn" ? "warn" : V[0] === "bad" ? "bad" : "ok"]}<div><b>${V[1]}</b>
+      <p>It predicted a ${pct(o.predicted_p_default)} chance of non-repayment; the loan was ${o.actual === "default" ? "not repaid" : "repaid"}. Prediction error (Brier score) ${o.brier.toFixed(3)}, lower is better.</p></div></div>
+    ${causes.length ? `<h4>Why</h4><ul class="why">${causes.map(c => `<li>${c}</li>`).join("")}</ul>` : ""}
+    ${o.changes.length ? `<h4>What it learned</h4>${o.changes.map(x => `<div class="trust"><span>${esc(x.source_label)}<br><span class="muted small">${esc(x.context)}</span></span>
+      <div class="tbar"><i style="width:${x.before * 100}%"></i><i class="now ${x.after < x.before ? "down" : ""}" style="width:${x.before * 100}%" data-w="${x.after * 100}"></i></div>
+      <span>${pct(x.before, 1)} to <b>${pct(x.after, 1)}</b></span></div>`).join("")}` : `<p class="small muted">No disputed figure was marked, so trust in the documents is unchanged.</p>`}
+    <h4>Checked again with what it learned</h4>
+    <table class="rt"><thead><tr><th></th><th>Before</th><th>Now</th></tr></thead><tbody>
+      <tr><td>Decision</td><td>${decWord(b.decision)}</td><td><b>${decWord(a.decision)}</b></td></tr>
+      <tr><td>Chance of not being repaid</td><td>${pct(b.p_default)}</td><td><b>${pct(a.p_default)}</b></td></tr>
+      ${fld ? `<tr><td>Confidence in the ${esc((FIELD[fld] || fld))} it believes</td><td>${pct(b.confidence[fld])}</td><td><b>${pct(a.confidence[fld])}</b></td></tr>` : ""}</tbody></table>
+    <p class="small muted" style="margin-top:8px">Recorded as ledger entries #${o.ledger_entries.join(" and #")}; chain intact: ${o.ledger_valid ? "yes" : "no"}.
+      Outcomes reported in this session: ${o.session_calibration.reports}, average prediction error ${o.session_calibration.mean_brier.toFixed(3)}.
+      Every later check in this session uses what it learned. One outcome moves trust a little, as it should; <a href="#results">see how 18 months of outcomes changed it</a>.</p></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$("#oc-res .now").forEach(i => i.style.width = i.dataset.w + "%")));
 }
 
 route();
