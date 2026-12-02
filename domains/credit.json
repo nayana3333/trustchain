@@ -1,0 +1,229 @@
+{
+  "domain": "credit",
+  "title": "Consumer loan approval",
+  "positive_outcome": "default",
+  "decisions": [
+    "APPROVE",
+    "REFER",
+    "REJECT"
+  ],
+  "sources": {
+    "application_form": {
+      "label": "Application form",
+      "controlled_by": "applicant",
+      "prior": [
+        8,
+        2
+      ]
+    },
+    "bank_statement": {
+      "label": "Bank statement",
+      "controlled_by": "applicant",
+      "prior": [
+        9,
+        1
+      ]
+    },
+    "credit_bureau": {
+      "label": "Credit bureau",
+      "controlled_by": "independent",
+      "prior": [
+        9,
+        1
+      ]
+    },
+    "employer": {
+      "label": "Employer verification",
+      "controlled_by": "independent",
+      "prior": [
+        9,
+        1
+      ]
+    }
+  },
+  "applicant_controlled_weight": 0.6,
+  "fields": {
+    "income": {
+      "label": "Monthly income",
+      "type": "numeric",
+      "risk_direction": "lower_riskier",
+      "rel_tol": 0.12,
+      "critical": true,
+      "sources": [
+        "application_form",
+        "bank_statement",
+        "employer"
+      ]
+    },
+    "expenses": {
+      "label": "Monthly expenses",
+      "type": "numeric",
+      "risk_direction": "higher_riskier",
+      "rel_tol": 0.15,
+      "abs_tol": 5,
+      "critical": false,
+      "sources": [
+        "application_form",
+        "bank_statement"
+      ]
+    },
+    "debt": {
+      "label": "Existing debt",
+      "type": "numeric",
+      "risk_direction": "higher_riskier",
+      "rel_tol": 0.15,
+      "abs_tol": 150,
+      "critical": true,
+      "sources": [
+        "application_form",
+        "credit_bureau"
+      ]
+    },
+    "assets": {
+      "label": "Assets",
+      "type": "numeric",
+      "risk_direction": "lower_riskier",
+      "rel_tol": 0.2,
+      "abs_tol": 500,
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "seniority": {
+      "label": "Years in job",
+      "type": "numeric",
+      "risk_direction": "lower_riskier",
+      "rel_tol": 0.0,
+      "abs_tol": 1,
+      "critical": false,
+      "sources": [
+        "application_form",
+        "employer"
+      ]
+    },
+    "job": {
+      "label": "Job type",
+      "type": "categorical",
+      "critical": false,
+      "sources": [
+        "application_form",
+        "employer"
+      ]
+    },
+    "records": {
+      "label": "Prior default record",
+      "type": "categorical",
+      "risk_value": "yes",
+      "critical": true,
+      "sources": [
+        "application_form",
+        "credit_bureau"
+      ]
+    },
+    "home": {
+      "label": "Home",
+      "type": "categorical",
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "marital": {
+      "label": "Marital status",
+      "type": "categorical",
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "age": {
+      "label": "Age",
+      "type": "numeric",
+      "rel_tol": 0.0,
+      "abs_tol": 1,
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "amount": {
+      "label": "Loan amount",
+      "type": "numeric",
+      "rel_tol": 0.0,
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "price": {
+      "label": "Price of goods",
+      "type": "numeric",
+      "rel_tol": 0.0,
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    },
+    "time": {
+      "label": "Term (months)",
+      "type": "numeric",
+      "rel_tol": 0.0,
+      "critical": false,
+      "sources": [
+        "application_form"
+      ]
+    }
+  },
+  "policy": [
+    {
+      "id": "P1",
+      "name": "Legal age",
+      "expr": "age >= 18",
+      "on_fail": "REJECT",
+      "why": "Applicants must be adults."
+    },
+    {
+      "id": "P2",
+      "name": "Ability to pay",
+      "expr": "amount / time <= income - expenses",
+      "on_fail": "REJECT",
+      "why": "The monthly instalment may not exceed free monthly income (income minus expenses)."
+    },
+    {
+      "id": "P3",
+      "name": "Loan-to-value",
+      "expr": "amount <= 1.0 * price",
+      "on_fail": "REFER",
+      "why": "The loan may not exceed the price of the goods financed."
+    },
+    {
+      "id": "P4",
+      "name": "Prior default needs a human",
+      "expr": "records == 'no'",
+      "on_fail": "REFER",
+      "why": "A bureau record of a previous default always goes to a reviewer."
+    },
+    {
+      "id": "P5",
+      "name": "Income conflicts need independent proof",
+      "expr": "income_settled",
+      "on_fail": "REFER",
+      "why": "When income sources disagree, the value used must be backed by a source the applicant does not control."
+    }
+  ],
+  "economics": {
+    "margin": 0.15,
+    "loss_given_default": 0.6,
+    "review_cost": 25
+  },
+  "risk_control": {
+    "target_default_rate_approved": 0.12,
+    "max_good_rate_rejected": 0.45,
+    "confidence": 0.9
+  },
+  "outcome_lag_months": [
+    2,
+    4
+  ]
+}

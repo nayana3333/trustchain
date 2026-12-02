@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+results/state.pkl.tmp
+results/run_log_*.txt
+results/*.partial.json
+*.bat
