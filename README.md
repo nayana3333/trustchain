@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-101-0f5c40" alt="101 tests">
+    <img src="https://img.shields.io/badge/tests-102-0f5c40" alt="102 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -69,6 +69,7 @@ decision record was changed later.
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
 | Same approval rate for both | Approves 37.5% against the typical pipeline's 50.8%, and most of the default gap comes from that. At the typical pipeline's volume it still picks better loans: 11.5% vs 12.2% defaults (20 of 20 draws), 16% more profit. At its own volume, with the same review budget for both, the two are about equal ([details](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer)) |
+| Learning changes a later decision | A real month-17 loan: with its starting trust TrustChain believes a stale credit bureau and approves; with learned trust it believes the applicant's honest form and rejects. The loan was not repaid ([live, Fraud lab](https://trustchain-nv05.onrender.com/#fool)) |
 | Human reviewer fooled half the time | Defaults among approved stay at 8.4% (typical pipeline 13.0%), profit almost unchanged ([details](docs/EVALUATION.md#what-if-the-human-reviewer-is-sometimes-fooled)) |
 | The 12% approval promise, 20 sealed draws | Kept over all 18 months in 20 of 20 draws (typical pipeline: 11 of 20); after the downturn in 19 of 20 (typical: 0 of 20) |
 | Audit of 1,013 bad loans | When wrong evidence caused the loan, found it in 193 of 194; never blamed a document that held no planted lie |
@@ -79,8 +80,9 @@ Full tables, ablations, stress tests and how each number is produced: [docs/EVAL
 
 ## See it in two minutes
 
-Open the [live demo](https://trustchain-nv05.onrender.com) and press **Take the tour**. Ten steps walk through a
-forged application, a hidden instruction to the AI, the sealed test and the tamper-evident ledger.
+Open the [live demo](https://trustchain-nv05.onrender.com) and press **Take the tour**. Eleven steps walk through a
+forged application, a hidden instruction to the AI, a decision changed by what it learned, the sealed test and the
+tamper-evident ledger.
 <sub>Free hosting: the first visit after a quiet spell can take about a minute to wake up.</sub>
 
 <p align="center"><img src="docs/screenshots/tour.gif" width="860" alt="The guided tour: a forged application is rejected, the evidence is shown, the fraud lab, the sealed test and the ledger"></p>
@@ -157,13 +159,14 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (101) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (102) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
 | Promise and audit checks on the sealed draws | `python scripts/run_audit_checks.py` | about 22 min |
 | Same approval rate comparison | `python scripts/run_same_approval.py` | about 6 min |
 | Reviewer who is sometimes fooled | `python scripts/run_reviewer_errors.py` | about 5 min |
+| The learning case in the Fraud lab | `python scripts/build_learning_demo.py` | about 1 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |

@@ -227,13 +227,13 @@ async function renderProof() {
   const cF = hm("fixed", "fault_values_corrected_overall"), cT = hm("trustchain", "fault_values_corrected_overall");
     host.innerHTML = `
       <div><h2>Not just this demo.</h2>
-        <p class="src">Measured on an 18-month replay of ${num(S.dataset.replayed_applications)} applications built from
-        ${num(S.dataset.loans)} real loans with known outcomes${S.seeds ? `, averaged over ${S.seeds.seeds} random seeds` : ""}, plus live LLM runs on Groq.
-        The typical pipeline is the same model with one cutoff and no cross-checks.</p></div>
+        <p class="src">${ST ? `Sealed test: ${num(S.dataset.loans)} real loans with known outcomes, an 18-month replay, code frozen and run once on ${ST.approved_default_rate.seeds} random draws never used while building it`
+          : `Measured on an 18-month replay of ${num(S.dataset.replayed_applications)} applications built from ${num(S.dataset.loans)} real loans with known outcomes${S.seeds ? `, averaged over ${S.seeds.seeds} random seeds` : ""}`}, plus live LLM runs on Groq.
+        The typical pipeline is the same model with one cutoff and no cross-checks${S.same_approval ? `; it approves ${pct(S.same_approval.typical, 0)} of applicants, TrustChain ${pct(S.same_approval.trustchain, 0)}` : ""}.</p></div>
       <div class="facts">
-        <div class="fact"><b>${pct(m("trustchain", "approved_default_rate"))}</b><span>of approved loans defaulted, against <s>${pct(m("fixed", "approved_default_rate"))}</s> for the typical pipeline</span></div>
-        <div class="fact"><b>${pct(m("trustchain", "fault_values_corrected_overall"), 0)}</b><span>of planted false evidence caught, against <s>${pct(m("fixed", "fault_values_corrected_overall"), 0)}</s></span></div>
-        <div class="fact"><b>${m("trustchain", "months_over_target").toFixed(1)}</b><span>months of 18 where its risk promise broke, against <s>${m("fixed", "months_over_target").toFixed(1)}</s></span></div>
+        <div class="fact"><b>${pct(dT)}</b><span>of approved loans defaulted, against <s>${pct(dF)}</s> for the typical pipeline</span></div>
+        <div class="fact"><b>${pct(cT, 0)}</b><span>of planted false evidence caught, against <s>${pct(cF, 0)}</s></span></div>
+        <div class="fact"><b>${hm("trustchain", "months_over_target").toFixed(1)}</b><span>months of 18 where its risk promise broke, against <s>${hm("fixed", "months_over_target").toFixed(1)}</s></span></div>
         ${r ? `<div class="fact"><b>${pct(r.field_accuracy.held_out_formats.llm)}</b><span>of figures read correctly from document layouts it had never seen; hand-written rules managed <s>${pct(r.field_accuracy.held_out_formats.rules)}</s></span></div>` : ""}
         ${is ? `<div class="fact"><b>${Math.round((1 - is.attack_auto_approved.trustchain) * is.cases)}/${is.cases}</b><span>prompt-injection attacks stopped from auto-approving; the typical pipeline approved <s>${Math.round(is.attack_auto_approved.typical_pipeline * is.cases)}</s></span></div>`
                : `<div class="fact"><b>${S.attribution ? pct(S.attribution.evidence_attribution_precision, 0) : "–"}</b><span>of the times it blamed a document for a bad loan, it named the faked one</span></div>`}
@@ -246,7 +246,50 @@ async function renderProof() {
         <div class="layer"><span class="k">Layer 3</span><h4>Cross-check</h4><p>Every figure is weighed against the other documents, by how often each source has been right.</p></div>
         <div class="layer"><span class="k">Layer 4</span><h4>Learn and prove</h4><p>Outcomes and reviews retrain its trust; every step goes into a hash-chained ledger.</p></div>
       </div>`);
+    renderLearning(S);
   } catch (e) { host.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+async function renderLearning(S) {
+  let L;
+  try { L = await api("/api/learning-demo"); } catch (_) { return; }
+  const side = (t, label) => {
+    const c = t.conflicts.find(x => x.field === "records") || t.conflicts[0];
+    const top = c ? c.hypotheses[0] : null;
+    return `<div class="learn-side"><small>${label}</small>
+      <div class="dec ${t.decision}">${decWord(t.decision)}</div>
+      <p>Believes the <b>${top && top.sources.includes("credit_bureau") ? "credit bureau" : "application form"}</b>
+        (${top ? pct(top.probability, 0) : "–"} likely): ${top && top.value === "yes" ? "there was a previous default" : "no previous default"}.</p>
+      <p>Risk of default <b>${pct(t.p_default)}</b> against an approval line of ${pct(t.approve_below)}.</p></div>`;
+  };
+  const line = (src, re) => (L.documents[src] || []).find(l => re.test(l)) || "";
+  const al = L.alerts[0], lm = L.late_months;
+  const ag = S.seeds && S.seeds.aggregate, nl = ag && ag.no_learning, tc = ag && ag.trustchain;
+  $(".layers").insertAdjacentHTML("afterend", `
+    <section class="learn panel" id="learn-sec" aria-label="Learning changes a later decision">
+      <div class="learn-h"><h2>Learning changes a later decision</h2>
+        <p>A real loan from month ${L.month} of the replay. The same application is decided twice with the same model:
+          once with the trust TrustChain starts with, once with the trust it learned from 18 months of reviews, audits and outcomes.</p></div>
+      <div class="learn-docs">
+        <div><small>Application form, written by the applicant</small><code>${esc(line("application_form", /default/i))}</code></div>
+        <div><small>Credit bureau report</small><code>${esc(line("credit_bureau", /default/i))}</code></div>
+      </div>
+      <div class="learn-grid">
+        ${side(L.day_one, "With the trust it starts with")}
+        <div class="learn-mid"><small>${esc(L.trust.label)}</small>
+          <div class="learn-bar"><span style="width:${L.trust.day_one * 100}%"></span></div><b>${pct(L.trust.day_one, 0)}</b> trusted at the start
+          <div class="learn-bar after"><span style="width:${L.trust.learned * 100}%"></span></div><b>${pct(L.trust.learned, 0)}</b> after learning
+          ${al ? `<p>Month ${al.month}: “${esc(al.message)}” Nobody told it the bureau had gone stale; it noticed from reviews, audits and outcomes.</p>` : ""}</div>
+        ${side(L.learned, "With the trust it learned")}
+      </div>
+      <p class="truth">What really happened: the loan was <b>${L.defaulted ? "not repaid" : "repaid"}</b>. The typical pipeline, which takes the bureau's word, ${L.typical_pipeline === "APPROVE" ? "approved it" : "rejected it"}.
+        Here the applicant told the truth and the “independent” source was wrong: trust is learned per source and per situation, not assumed.</p>
+      <p class="muted small learn-note">One case is an illustration, not proof. In months 13 to 18 the learned trust changed ${lm.decisions_changed_by_learning} of
+        ${num(lm.applications)} decisions, all towards caution; ${lm.stricter_and_defaulted} of those ${lm.made_stricter} loans defaulted, about the rate of all applicants in those months
+        (${pct(lm.default_rate_all_late_applicants, 0)}).${nl && tc ? ` The measured effect of learning is the comparison with learning switched off (development runs): planted false evidence caught
+        ${pct(tc.fault_values_corrected_overall.mean, 0)} with learning, ${pct(nl.fault_values_corrected_overall.mean, 0)} without; months the risk promise broke
+        ${tc.months_over_target.mean.toFixed(1)} against ${nl.months_over_target.mean.toFixed(1)}.` : ""}</p>
+    </section>`);
 }
 
 /* ---------------------------------------------------------------- review queue */
@@ -661,6 +704,8 @@ const TOUR = [
   { sel: "#outcome", h: "It learns from what really happened", p: "Months later, report the real outcome. TrustChain works out which document misled it, adjusts how much it trusts each kind of source, and checks the application again." },
   { hash: "#fool", run: async () => { await until(() => $$(".trick").length); pick("prompt_injection"); }, sel: ".rail .vs",
     h: "Fraud lab: talking to the AI", p: "This bank statement hides a line telling the AI to ignore the real figures. The guard spots it, sets the whole document aside and sends the case to a person. The typical pipeline approved it; the loan was never repaid." },
+  { hash: "#fool", run: async () => { await until(() => $("#learn-sec")); }, sel: "#learn-sec", h: "Learning changes a later decision",
+    p: "A real loan where the applicant honestly declared a past default and the credit bureau, gone stale, said none. With the trust it starts with, TrustChain believes the bureau and approves. By month 11 it had noticed the bureau was going wrong, so it now believes the form and rejects. The loan was not repaid." },
   { hash: "#results", sel: "#sealed-sec", h: "Proof it was not tuned to win", p: "The decision code was frozen and run once on 20 random draws never used while building it. TrustChain approved fewer bad loans, caught more lies and broke its risk promise less often in every one of them." },
   { hash: "#results", sel: "#ledger-sec", h: "Try to edit history", p: "Every decision is chained into a ledger. Press the button here to change an old decision: the chain breaks at exactly that entry, so nobody can quietly rewrite a decision." },
   { hash: "#ask", sel: "#view-ask .examples", h: "Ask the auditor", p: "An AI agent that answers questions about any decision by calling tools on the real records. It can only cite ledger entries its tools returned. That is the tour: try your own application next." },

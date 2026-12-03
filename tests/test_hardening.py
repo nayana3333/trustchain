@@ -420,6 +420,15 @@ class WebApi(unittest.TestCase):
             self.assertEqual(r.status_code, 200, path)
             self.assertEqual(r.headers.get("Cache-Control"), "no-cache", path)
 
+    def test_learning_demo_shows_a_decision_changed_by_learned_trust(self):
+        r = self.c.get("/api/learning-demo")
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual((d["day_one"]["decision"], d["learned"]["decision"]), ("APPROVE", "REJECT"))
+        self.assertLess(d["trust"]["learned"], d["trust"]["day_one"])
+        self.assertTrue(d["defaulted"])
+        self.assertIn("same_approval", self.c.get("/api/summary").json())
+
     def test_security_headers(self):
         r = self.c.get("/api/health")
         self.assertEqual(r.headers["X-Content-Type-Options"], "nosniff")

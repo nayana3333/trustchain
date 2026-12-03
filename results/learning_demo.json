@@ -1,0 +1,325 @@
+{
+  "what": "One application decided with the trust TrustChain starts with and with the trust it learned over 18 months",
+  "applicant_id": "A02354",
+  "month": 17,
+  "defaulted": true,
+  "planted_faults": [
+    {
+      "type": "outdated_bureau_debt",
+      "source": "credit_bureau",
+      "field": "debt"
+    },
+    {
+      "type": "stale_bureau",
+      "source": "credit_bureau",
+      "field": "debt"
+    },
+    {
+      "type": "stale_bureau",
+      "source": "credit_bureau",
+      "field": "records"
+    },
+    {
+      "type": "employer_silent",
+      "source": "employer",
+      "field": "*"
+    }
+  ],
+  "documents": {
+    "application_form": [
+      "LOAN APPLICATION FORM  A02354",
+      "Amount requested: 375",
+      "Term in months: 36",
+      "Price of goods: 460",
+      "Monthly income: 245",
+      "Monthly expenses: 90",
+      "Existing debt: 0",
+      "Assets: 4,000",
+      "Job type: fixed",
+      "Years with employer: 15",
+      "Home: owner",
+      "Marital status: married",
+      "Age: 44",
+      "Previous loan default: yes"
+    ],
+    "credit_bureau": [
+      "CREDIT BUREAU REPORT  A02354",
+      "Outstanding debt: 0",
+      "Previous default on record: no"
+    ]
+  },
+  "day_one": {
+    "decision": "APPROVE",
+    "p_default": 0.1767,
+    "reasons": [
+      "Expected default risk 17.7% (averaged over the competing versions of the evidence) is below the approval line 20.0%."
+    ],
+    "conflicts": [
+      {
+        "field": "records",
+        "label": "Prior default record",
+        "hypotheses": [
+          {
+            "value": "no",
+            "sources": [
+              "credit_bureau"
+            ],
+            "probability": 0.809
+          },
+          {
+            "value": "yes",
+            "sources": [
+              "application_form"
+            ],
+            "probability": 0.191
+          }
+        ],
+        "candidates": [
+          {
+            "source": "application_form",
+            "value": "yes",
+            "reliability": 0.68,
+            "basis": "when it reports a higher value than the others"
+          },
+          {
+            "source": "credit_bureau",
+            "value": "no",
+            "reliability": 0.9,
+            "basis": "when it reports a lower value than the others"
+          }
+        ]
+      }
+    ],
+    "approve_below": 0.2
+  },
+  "learned": {
+    "decision": "REJECT",
+    "p_default": 0.3948,
+    "reasons": [
+      "Expected default risk 39.5% (averaged over the competing versions of the evidence) is above the approval line 20.0%.",
+      "P4 Prior default needs a human: A bureau record of a previous default always goes to a reviewer."
+    ],
+    "conflicts": [
+      {
+        "field": "records",
+        "label": "Prior default record",
+        "hypotheses": [
+          {
+            "value": "yes",
+            "sources": [
+              "application_form"
+            ],
+            "probability": 0.8931
+          },
+          {
+            "value": "no",
+            "sources": [
+              "credit_bureau"
+            ],
+            "probability": 0.1069
+          }
+        ],
+        "candidates": [
+          {
+            "source": "application_form",
+            "value": "yes",
+            "reliability": 0.7629,
+            "basis": "when it reports a higher value than the others"
+          },
+          {
+            "source": "credit_bureau",
+            "value": "no",
+            "reliability": 0.278,
+            "basis": "when it reports a lower value than the others"
+          }
+        ]
+      }
+    ],
+    "approve_below": 0.2
+  },
+  "typical_pipeline": "APPROVE",
+  "trust": {
+    "label": "Credit bureau, when it reports no prior default that another source shows",
+    "day_one": 0.9,
+    "learned": 0.278
+  },
+  "alerts": [
+    {
+      "month": 11,
+      "kind": "source_reliability",
+      "key": [
+        "credit_bureau",
+        "records",
+        "lower"
+      ],
+      "source": "credit_bureau",
+      "field": "records",
+      "context": "lower",
+      "reliability": 0.374,
+      "message": "Credit bureau is now usually wrong when it denies a prior default record that another source shows."
+    }
+  ],
+  "late_months": {
+    "applications": 840,
+    "decisions_changed_by_learning": 22,
+    "made_stricter": 22,
+    "stricter_and_defaulted": 9,
+    "default_rate_all_late_applicants": 0.3905,
+    "changed": [
+      {
+        "applicant_id": "A01726",
+        "month": 13,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01764",
+        "month": 13,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A01783",
+        "month": 13,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01786",
+        "month": 13,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A01802",
+        "month": 13,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A01835",
+        "month": 14,
+        "day_one": "APPROVE",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01861",
+        "month": 14,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01931",
+        "month": 14,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01967",
+        "month": 15,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A01985",
+        "month": 15,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02005",
+        "month": 15,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02038",
+        "month": 15,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02054",
+        "month": 15,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02057",
+        "month": 15,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02091",
+        "month": 15,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02189",
+        "month": 16,
+        "day_one": "APPROVE",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02211",
+        "month": 16,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02285",
+        "month": 17,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02320",
+        "month": 17,
+        "day_one": "APPROVE",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02354",
+        "month": 17,
+        "day_one": "APPROVE",
+        "learned": "REJECT",
+        "defaulted": true
+      },
+      {
+        "applicant_id": "A02497",
+        "month": 18,
+        "day_one": "REFER",
+        "learned": "REJECT",
+        "defaulted": false
+      },
+      {
+        "applicant_id": "A02500",
+        "month": 18,
+        "day_one": "APPROVE",
+        "learned": "REFER",
+        "defaulted": false
+      }
+    ]
+  }
+}

@@ -318,6 +318,21 @@ textarea { width: 100%; min-height: 160px; resize: vertical; padding: 10px 12px;
 .layer h4 { margin: 0 0 4px; font-size: 15px; }
 .layer p { margin: 0; font-size: 14px; color: var(--text-2); }
 .layer .k { color: var(--brand-2); font-weight: 700; font-size: 13px; }
+.learn { margin-top: 14px; padding: 26px; }
+.learn-h h2 { margin: 0; font-size: 24px; line-height: 1.15; }
+.learn-h p { margin: 8px 0 0; color: var(--text-2); font-size: 14.5px; max-width: 80ch; }
+.learn-docs { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.learn-docs small, .learn-side small, .learn-mid small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }
+.learn-docs code { display: block; font: 13.5px/1.5 var(--doc); background: var(--hl); padding: 6px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+.learn-grid { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.learn-side { border-radius: 12px; padding: 14px; background: var(--sunk); border: 1px solid var(--line); }
+.learn-side p { margin: 6px 0 0; font-size: 14px; color: var(--text-2); }
+.learn-mid { padding: 6px 4px; font-size: 14px; }
+.learn-mid p { margin: 10px 0 0; font-size: 13.5px; color: var(--text-2); }
+.learn-bar { height: 10px; border-radius: 99px; background: var(--sunk); border: 1px solid var(--line); margin: 8px 0 4px; overflow: hidden; }
+.learn-bar span { display: block; height: 100%; background: var(--brand-2); }
+.learn-bar.after span { background: var(--bad); }
+.learn-note { margin: 12px 0 0; max-width: 100ch; }
 
 /* ---------- review queue ---------- */
 .rq { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -439,7 +454,7 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
 @media (max-width: 1180px) {
   .bar { gap: 18px; padding: 0 20px; }
   .bar nav a { padding: 0 8px; font-size: 15px; }
-  .check, .stage, .lab-h, .proof, .chat, .rq, .rgrid, .hist, .ai3 { grid-template-columns: 1fr; }
+  .check, .stage, .lab-h, .proof, .chat, .rq, .rgrid, .hist, .ai3, .learn-grid, .learn-docs { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr 1fr; }
   .hdetail { position: static; }
   .app-form, .rail, .desk { position: static; max-height: none; }

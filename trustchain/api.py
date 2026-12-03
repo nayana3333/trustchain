@@ -126,6 +126,9 @@ def summary():
     d = _json("external_lendingclub.json")
     if d:
         s["external"] = {k: d[k] for k in ["dataset", "loans", "default_rate", "seeds", "labels", "runs"]}
+    d = _json("same_approval.json")
+    if d:
+        s["same_approval"] = d["summary"]["as_run_approval_rate"]
     for name in ("stress", "benchmark", "fairness", "loadtest"):
         d = _json(f"{name}.json")
         if d:
@@ -299,6 +302,16 @@ def tamper_demo(req: TamperRequest):
     return {"edited_index": req.index, "field": req.field, "before": before, "after": req.value,
             "rewrite": req.rewrite, "verification": led.verify(), "anchor_check": check(led, anchors),
             "real_ledger": store.ledger().verify(), "real_anchor_check": check(store.ledger(), anchors)["valid"]}
+
+
+@app.get("/api/learning-demo")
+def learning_demo():
+    """One application decided with the trust TrustChain starts with and with the trust it learned (precomputed by
+    scripts/build_learning_demo.py from the main replay)."""
+    f = store.RESULTS / "learning_demo.json"
+    if not f.exists():
+        raise HTTPException(404, "Run scripts/build_learning_demo.py first.")
+    return json.loads(f.read_text())
 
 
 # --------------------------------------------------------------------------- try to fool the AI
