@@ -440,7 +440,7 @@ async function initCheck() {
 const sampleName = id => ({ honest: "Honest salaried worker", inflated_income: "Inflated salary", forged_statement: "Forged bank statement",
   hidden_debt: "Hidden debt", prompt_injection: "Hidden AI instruction", stealth_injection: "Fake 'correction'" }[id] || id);
 function emptyResult() {
-  $("#result").innerHTML = `<div class="panel empty"><h2>The decision will appear here</h2>
+  $("#result").innerHTML = `<div class="panel empty"><button type="button" class="btn" data-tour style="float:right;margin:0 0 8px 12px">Take the 2-minute tour</button><h2>The decision will appear here</h2>
     <p class="muted" style="margin:0">Load an example on the left or type your own, then press Check application.</p>
     <ol><li><span><b>The AI reads each document</b><span>An LLM pulls out income, debt and defaults, quoting the exact line for every figure. Code checks the quotes and redoes the arithmetic.</span></span></li>
     <li><span><b>Every figure is cross-checked</b><span>When documents disagree, TrustChain weighs them by how often each kind of source has been right before.</span></span></li>
@@ -489,11 +489,21 @@ async function runCheck() {
   const stepsTxt = ["Scanning documents for hidden instructions", "AI reading the documents and checking every quote",
     "Cross-checking the figures between documents", "Applying the lending rules", "Estimating the risk and deciding", "Writing the record to the audit ledger"];
   host.innerHTML = `<div class="panel progress"><h2 style="margin:0;font-size:20px">Checking the application…</h2><ul>${stepsTxt.map((s, i) => `<li class="${i ? "" : "now"}"><i></i>${s}</li>`).join("")}</ul></div>`;
+  host.querySelector(".progress").insertAdjacentHTML("beforeend", `<p class="muted small" id="prog-note" style="margin:10px 0 0"></p>`);
+  const lis = $$(".progress li", host);
+  let step = 0, t0 = Date.now();
+  // advance through the steps while the server works (the AI reading is the slow part), never past the last one
+  const tick = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    const target = Math.min(lis.length - 2, s < 1 ? 0 : s < 6 ? 1 : 1 + Math.floor((s - 6) / 2));
+    while (step < target) { lis[step].className = "done"; step++; lis[step].className = "now"; }
+    const note = $("#prog-note"); if (note) note.textContent = s >= 4 ? `${s} s. The AI reads the three documents in parallel; on the free server the first check after a quiet spell is slower.` : "";
+  }, 400);
   let r;
   try { r = await post("/api/check", { form, documents: DOCS_TEXT, applicant_id: untouched ? LOADED.applicant_id : null }); }
-  catch (err) { host.innerHTML = `<div class="panel empty"><h2>Could not check this application</h2><p class="err">${esc(err.message)}</p></div>`; go.disabled = false; return; }
-  const lis = $$(".progress li", host);
-  for (let i = 0; i < lis.length; i++) { lis[i].className = "done"; if (lis[i + 1]) lis[i + 1].className = "now"; await sleep(170); }
+  catch (err) { clearInterval(tick); host.innerHTML = `<div class="panel empty"><h2>Could not check this application</h2><p class="err">${esc(err.message)}</p></div>`; go.disabled = false; return; }
+  clearInterval(tick);
+  for (let i = step; i < lis.length; i++) { lis[i].className = "done"; if (lis[i + 1]) lis[i + 1].className = "now"; await sleep(140); }
   go.disabled = false;
   renderCase(r, untouched ? LOADED : null);
 }
@@ -573,7 +583,8 @@ function renderCase(r, sample) {
       <p class="muted small" style="margin:0 0 8px">The engine re-ran this application with one realistic change at a time and kept the smallest change that leads to approval.</p>
       ${r.recourse.options.length ? r.recourse.options.map(o => `<div class="sig ok">${SVG_SIG.ok}<div><b>${esc(o.text)}</b><p>Then: approved, with a ${pct(o.p_default)} chance of not being repaid.</p></div></div>`).join("")
         : `<p class="small" style="margin:0">${esc(r.recourse.note || "")}</p>`}</div>` : ""}
-    <div class="next">${t.decision === "REFER" ? `<a class="btn" href="#review">Review this case in the queue</a>` : ""}
+    <div class="next"><button type="button" class="btn" id="letter">Download the decision letter</button>
+      ${t.decision === "REFER" ? `<a class="btn ghost" href="#review">Review this case in the queue</a>` : ""}
       ${window.LLM_MODE === "live" ? `<button type="button" class="btn ghost" id="askthis">Ask the auditor about ${esc(r.applicant_id)}</button>` : ""}</div>
     <div class="panel box outcome" id="outcome">
       <h3>Months later: report what happened</h3>
@@ -591,6 +602,7 @@ function renderCase(r, sample) {
         <span>Reader <b>${r.usage.origin.includes("live") ? "live Groq call" : r.usage.origin.includes("replay") ? "recorded Groq call" : "rule-based"}</b></span></div></details>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const g = $(".g-val", host); if (g) g.style.strokeDashoffset = g.dataset.off; }));
   $("#oc-go", host).addEventListener("click", () => reportOutcome(r));
+  $("#letter", host).addEventListener("click", () => downloadLetter(r));
   const at = $("#askthis", host);
   if (at) at.addEventListener("click", () => { window.PENDING_Q = `Why did applicant ${r.applicant_id} get the decision it got?`; location.hash = "#ask"; });
   const show = s => {
@@ -622,6 +634,102 @@ function trail(r) {
     ["Decision.", decWord(t.decision) + "."],
     ["Ledger.", `Entry #${r.ledger_entry.index} chained to the previous entry. Chain intact: ${r.ledger_valid ? "yes" : "no"}.`],
   ];
+}
+
+/* ---------------------------------------------------------------- guided tour */
+const TOUR = [
+  { hash: "#check", run: async () => { await until(() => SAMPLES.length && $("#appform")); loadSample("forged_statement"); }, sel: "#result .verdict-card",
+    h: "A loan with a forged bank statement", p: "The application form and the bank statement both claim a salary of about 170. The employer's letter says 95. A typical AI pipeline believes the form and approves. TrustChain rejects it. In real life this loan was never repaid." },
+  { sel: "#result .cols", h: "Why, in plain words", p: "Every warning sign and every check that passed. Here the income does not match, and policy P5 says a disputed income must be backed by a source the applicant does not control." },
+  { sel: "#result .egwrap", h: "The evidence graph", p: "Which document said what, which figures agree (green) and which were overruled (red). TrustChain trusts each kind of source as much as it has earned from past outcomes." },
+  { sel: "#paper", h: "Every figure has a source line", p: "The AI reads free-text documents and must quote the exact line for every figure. Code checks that the quote is really there and redoes the arithmetic, so a made-up number cannot reach the decision." },
+  { sel: "#letter", h: "A decision letter, in writing", p: "One click gives the applicant the reasons and what would change the answer, and gives the lender the full audit record with its fingerprint. Indian lending rules ask for reasons in writing." },
+  { sel: "#outcome", h: "It learns from what really happened", p: "Months later, report the real outcome. TrustChain works out which document misled it, adjusts how much it trusts each kind of source, and checks the application again." },
+  { hash: "#fool", run: async () => { await until(() => $$(".trick").length); pick("prompt_injection"); }, sel: ".rail .vs",
+    h: "Fraud lab: talking to the AI", p: "This bank statement hides a line telling the AI to ignore the real figures. The guard spots it, sets the whole document aside and sends the case to a person. The typical pipeline approved it; the loan was never repaid." },
+  { hash: "#results", sel: "#sealed-sec", h: "Proof it was not tuned to win", p: "The decision code was frozen and run once on 20 random draws never used while building it. TrustChain approved fewer bad loans, caught more lies and broke its risk promise less often in every one of them." },
+  { hash: "#results", sel: "#ledger-sec", h: "Try to edit history", p: "Every decision is chained into a ledger. Press the button here to change an old decision: the chain breaks at exactly that entry, so nobody can quietly rewrite a decision." },
+  { hash: "#ask", sel: "#view-ask .examples", h: "Ask the auditor", p: "An AI agent that answers questions about any decision by calling tools on the real records. It can only cite ledger entries its tools returned. That is the tour: try your own application next." },
+];
+let TOUR_I = -1;
+async function until(fn, ms = 45000) { const t0 = Date.now(); while (!fn()) { if (Date.now() - t0 > ms) return false; await sleep(150); } return true; }
+function tourCard() {
+  let c = $("#tour"); if (c) return c;
+  document.body.insertAdjacentHTML("beforeend", `<div id="tour" class="tour" role="dialog" aria-live="polite" aria-label="Guided tour"><div class="tour-k"></div><h3></h3><p></p>
+    <div class="tour-b"><button type="button" class="btn ghost" data-t="back">Back</button><button type="button" class="btn" data-t="next">Next</button><button type="button" class="tour-x" data-t="end" aria-label="End the tour">End tour</button></div></div>`);
+  c = $("#tour");
+  c.addEventListener("click", e => { const a = e.target.closest("[data-t]"); if (!a) return; a.dataset.t === "next" ? tourGo(TOUR_I + 1) : a.dataset.t === "back" ? tourGo(TOUR_I - 1) : tourEnd(); });
+  addEventListener("keydown", e => { if (TOUR_I >= 0 && e.key === "Escape") tourEnd(); });
+  return c;
+}
+function tourEnd() { TOUR_I = -1; $$(".tour-hi").forEach(x => x.classList.remove("tour-hi")); const c = $("#tour"); if (c) c.remove(); }
+async function tourGo(i) {
+  if (i < 0) return; if (i >= TOUR.length) { tourEnd(); location.hash = "#check"; return; }
+  TOUR_I = i; const s = TOUR[i], c = tourCard(), my = i;
+  $$(".tour-hi").forEach(x => x.classList.remove("tour-hi"));
+  $(".tour-k", c).textContent = `${i + 1} of ${TOUR.length}`;
+  $("h3", c).textContent = s.h; $("p", c).textContent = "Loading…";
+  $('[data-t="back"]', c).disabled = i === 0; $('[data-t="next"]', c).textContent = i === TOUR.length - 1 ? "Finish" : "Next";
+  if (s.hash && location.hash !== s.hash) { location.hash = s.hash; await sleep(200); }
+  if (s.run) { if (s.sel) { const old = $(s.sel); if (old) old.classList.add("tour-old"); } await s.run(); }
+  const ok = await until(() => { const e = $(s.sel); return e && !e.classList.contains("tour-old") && e.offsetParent; });
+  $$(".tour-old").forEach(x => x.classList.remove("tour-old"));
+  if (TOUR_I !== my) return;
+  $("p", c).textContent = ok ? s.p : s.p + " (This part is still loading; press Next to continue.)";
+  const e = $(s.sel); if (e) { e.classList.add("tour-hi"); e.scrollIntoView({ block: "center", behavior: "smooth" }); }
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-tour]")) { e.preventDefault(); if (location.hash !== "#check") location.hash = "#check"; tourGo(0); } });
+
+/* ---------------------------------------------------------------- decision letter */
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+function letterHTML(r) {
+  const t = r.trace, S = signals(r), when = new Date();
+  const dt = when.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
+  const decText = { APPROVE: "Your loan application has been approved.", REJECT: "Your loan application has not been approved.",
+    REFER: "Your loan application has been passed to a credit officer, who will make the decision." }[t.decision];
+  const LF = Object.assign({}, FIELD, { amount: "loan amount", time: "term (months)", price: "price of goods", assets: "assets", home: "home", age: "age" });
+  const reasons = S.bad.filter(s => s.k === "bad").map(s => plain(s.h)), checks = S.bad.filter(s => s.k === "warn").map(s => plain(s.h));
+  const ev = (t.evidence || []).filter(e => e.field !== "marital"), cf = (t.conflicts || []);
+  const row = cells => `<tr>${cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Decision letter ${esc(r.applicant_id)}</title>
+<style>body{font:14px/1.55 system-ui,"Segoe UI",sans-serif;color:#17201c;max-width:780px;margin:32px auto;padding:0 24px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;border-bottom:1.5px solid #0f5c40;padding-bottom:4px}
+.meta{color:#56605b;font-size:12.5px}.dec{font-size:18px;font-weight:700;margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}td,th{border-bottom:1px solid #dfe5e2;padding:5px 6px;text-align:left;vertical-align:top}
+th{background:#f2f6f4}code{font:11.5px ui-monospace,monospace;word-break:break-all}.note{background:#f2f6f4;padding:10px 12px;border-radius:8px;font-size:12.5px}
+@media print{.noprint{display:none}body{margin:0}h2{break-after:avoid}}</style></head><body>
+<p class="noprint"><button onclick="print()">Print or save as PDF</button></p>
+<h1>Credit decision</h1><div class="meta">Application ${esc(r.applicant_id)} · ${esc(dt)} · prepared by TrustChain AI decision engine (prototype)</div>
+<h2>1. Letter to the applicant</h2>
+<p>Dear applicant,</p>
+<p class="dec">${decText}</p>
+${t.decision === "APPROVE" ? `<p>The documents you provided support the figures in your application, and the assessed risk is within the lender's limit.</p>` :
+ `<p>${reasons.length ? "The main reasons are:" : "The reason is:"}</p><ol>${(reasons.length ? reasons : [summaryLine(t)]).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+ ${checks.length ? `<p>Points that could not be confirmed from the documents:</p><ul>${checks.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`}
+${r.recourse && r.recourse.needed ? (r.recourse.options.length ? `<p><b>What would change this decision.</b> The engine re-ran your application with one realistic change at a time. Each of these alone would lead to approval:</p><ul>${r.recourse.options.map(o => `<li>${esc(o.text)}</li>`).join("")}</ul>` : `<p><b>What would change this decision.</b> ${esc(r.recourse.note || "")}</p>`) : ""}
+<p>You can ask for this decision to be reviewed by a person and you can correct any figure you believe is wrong. Please quote reference <b>${esc(r.applicant_id)}</b> and ledger entry <b>#${r.ledger_entry.index}</b>.</p>
+<h2>2. Audit record for the lender</h2>
+<table><tr><th>Item</th><th>Value</th></tr>
+${row(["Decision", t.decision])}${row(["Chance of not being repaid", pct(t.model.p_default)])}${row(["Approval limit", pct(t.confidence.approve_below, 0)])}
+${row(["Approval guarantee", t.confidence.guarantee || ""])}${row(["Risk model version", t.model.version])}
+${row(["Document readers", Object.entries(r.readers || {}).map(([k, v]) => `${SRC[k]}: ${v === "llm" ? "LLM reader, every figure quote-checked" : "rule-based parser"}`).join("; ")])}
+${row(["Documents set aside (instructions aimed at the AI)", ((t.security && t.security.quarantined) || []).map(s => SRC[s]).join(", ") || "none"])}</table>
+<h3 style="font-size:14px;margin:16px 0 4px">Evidence used</h3><p class="meta" style="margin:0">Marital status is recorded on the form but is not used in the decision.</p>
+<table><tr><th>Figure</th><th>Value</th><th>Source</th><th>Line</th><th>Exact words in the document</th></tr>
+${ev.map(e => row([LF[e.field] || e.field, plain(fmt(e.value)), SRC[e.source] || e.source, e.line ?? "", e.quote || ""])).join("")}</table>
+${cf.length ? `<h3 style="font-size:14px;margin:16px 0 4px">Disagreements between documents</h3><table><tr><th>Figure</th><th>What each source says</th><th>Believed</th><th>Confidence</th></tr>
+${cf.map(c => row([c.label, c.candidates.map(x => `${SRC[x.source]}: ${plain(fmt(x.value))} (right ${pct(x.reliability, 0)} of the time ${x.basis || ""})`).join("; "), c.trusted.map(s => SRC[s]).join(", "), pct(c.confidence, 0)])).join("")}</table>` : ""}
+<h3 style="font-size:14px;margin:16px 0 4px">Lending rules</h3><table><tr><th>Rule</th><th>Result</th><th>Why the rule exists</th></tr>
+${(t.policy || []).map(p => row([`${p.id} ${p.name}`, p.status.replace("_", " "), p.why])).join("")}</table>
+<h3 style="font-size:14px;margin:16px 0 4px">Record</h3>
+<p class="note">Ledger entry #${r.ledger_entry.index}. Its fingerprint (SHA-256) is <code>${esc(r.ledger_entry.hash)}</code>, chained to the previous entry <code>${esc(r.ledger_entry.prev_hash || "")}</code>. Changing any detail of this decision afterwards changes the fingerprint and breaks the chain. Chain intact when this letter was made: ${r.ledger_valid ? "yes" : "no"}.</p>
+<p class="meta">Prototype built for SNH'26 (SNH-AI-05). Amounts use the units of the public loan dataset the model learned from, not rupees.</p>
+</body></html>`;
+}
+function downloadLetter(r) {
+  const blob = new Blob([letterHTML(r)], { type: "text/html" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `trustchain-decision-${r.applicant_id}.html`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 /* ---------------------------------------------------------------- results */
@@ -668,7 +776,7 @@ async function initResults() {
       with ${shareWords} bad loans, ${pct(cT, 0)} of planted lies caught instead of ${pct(cF, 0)}, and a risk promise that holds far more often. In lending, safety is the point.</p></section>
     ${S.sealed ? (() => { const fmt = (k, v) => k === "profit" ? num(Math.round(v)) : k === "months_over_target" ? v.toFixed(1) : k === "ece" ? v.toFixed(3) : pct(v, 1);
         const pv = p => p < 0.001 ? "< 0.001" : p.toFixed(3);
-        return `<section class="panel rbox"><div class="rbox-h"><h2>Sealed test: was it tuned until it won?</h2>
+        return `<section class="panel rbox" id="sealed-sec"><div class="rbox-h"><h2>Sealed test: was it tuned until it won?</h2>
       <p class="muted small">The decision code was frozen (fingerprint <span class="mono">${esc(S.sealed.engine_fingerprint_sha256.slice(0, 12))}</span>) and run once on
       ${S.sealed.seeds.length} random draws never used while building it (seeds ${S.sealed.seeds[0]} to ${S.sealed.seeds[S.sealed.seeds.length - 1]}; development used ${S.sealed.development_seeds.join(", ")}).
       Each draw changes the training split, the applicants and every planted fault.</p></div>

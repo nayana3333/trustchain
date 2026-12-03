@@ -460,4 +460,26 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
   .trust { grid-template-columns: 1fr; gap: 4px; }
   .sheet { min-height: 0; }
 }
+/* ---------- guided tour ---------- */
+.bar nav a { white-space: nowrap; }
+@media (max-width: 1440px) and (min-width: 721px) { .bar { gap: 18px; padding: 0 22px; } .bar nav a { padding: 0 9px; } .mode { max-width: 190px; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 1020px) and (min-width: 721px) { .mode { display: none; } }
+.tourbtn { border: 0; border-radius: 99px; padding: 8px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; background: var(--brand); color: #fff; white-space: nowrap; }
+.tourbtn:hover { background: #0b4a33; }
+.tour { position: fixed; right: 24px; bottom: 24px; z-index: 80; width: min(390px, calc(100vw - 28px)); background: #fff; border-radius: 16px; padding: 16px 18px 14px;
+  box-shadow: 0 18px 50px rgba(10, 40, 28, .28), 0 0 0 1px var(--line); }
+.tour-k { font-size: 12px; font-weight: 600; color: var(--brand); }
+.tour h3 { margin: 4px 0 6px; font-size: 17px; }
+.tour p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.tour-b { display: flex; gap: 8px; align-items: center; }
+.tour-b .btn { padding: 8px 14px; }
+.tour-b .btn:disabled { opacity: .45; cursor: default; }
+.tour-x { margin-left: auto; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.tour-hi { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 14px; scroll-margin: 120px; transition: outline-color .2s; }
+@media (max-width: 720px) { .tour { right: 14px; bottom: 14px; } .tourbtn { padding: 6px 12px; } }
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+/* keep long hashes, documents and graphs inside narrow screens */
+.check > *, .cols > *, .stage > *, .rgrid > *, .chat > * { min-width: 0; }
+.hash { overflow-wrap: anywhere; }
+.paper, .egwrap { overflow-x: auto; }
+.chain { overflow-x: auto; }

@@ -343,6 +343,13 @@ class WebApi(unittest.TestCase):
         html = self.c.get("/").text
         self.assertNotIn("fonts.googleapis.com", html)
         self.assertIn("TrustChain", html)
+        self.assertIn("data-tour", html)
+        self.assertIn("github.com/nayana3333/trustchain\"", html)
+
+    def test_front_end_has_tour_and_decision_letter(self):
+        js = self.c.get("/static/ui.js").text
+        self.assertIn("const TOUR = [", js)
+        self.assertIn("function letterHTML", js)
 
 
 # ---------------------------------------------------------------- outside check data
