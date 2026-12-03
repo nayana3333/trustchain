@@ -1,0 +1,974 @@
+{
+  "what": "Defaults and profit when both systems approve the same number of applicants (sealed draws, frozen engine)",
+  "engine_fingerprint_sha256": "26b136d99888830e2a4b7905d1431c7b6ca949f6a2a089ee2c8576d48b9c4095",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "summary": {
+    "at_trustchain_rate": {
+      "approval_rate_mean": 0.375,
+      "default_rate": {
+        "typical_mean": 0.0861,
+        "trustchain_mean": 0.0827,
+        "mean_difference": -0.0034,
+        "ci95": [
+          -0.0064,
+          -0.0006
+        ],
+        "trustchain_better": 12,
+        "draws": 20,
+        "wilcoxon_p": 0.0701485914890446
+      },
+      "profit": {
+        "typical_mean": 64958.84,
+        "trustchain_mean": 67448.8,
+        "mean_difference": 2489.96,
+        "ci95": [
+          229.715,
+          4915.325
+        ],
+        "trustchain_better": 12,
+        "draws": 20,
+        "wilcoxon_p": 0.13272666931152344
+      }
+    },
+    "at_typical_rate": {
+      "approval_rate_mean": 0.5079,
+      "default_rate": {
+        "typical_mean": 0.122,
+        "trustchain_mean": 0.1146,
+        "mean_difference": -0.0074,
+        "ci95": [
+          -0.0095,
+          -0.0053
+        ],
+        "trustchain_better": 20,
+        "draws": 20,
+        "wilcoxon_p": 8.819870204194453e-05
+      },
+      "profit": {
+        "typical_mean": 53773.14,
+        "trustchain_mean": 62365.59,
+        "mean_difference": 8592.45,
+        "ci95": [
+          5902.835,
+          11279.97
+        ],
+        "trustchain_better": 19,
+        "draws": 20,
+        "wilcoxon_p": 5.7220458984375e-06
+      }
+    },
+    "trustchain_as_run_vs_typical_same_count": {
+      "default_rate": {
+        "typical_mean": 0.0861,
+        "trustchain_mean": 0.0828,
+        "mean_difference": -0.0034,
+        "ci95": [
+          -0.0074,
+          0.0006
+        ],
+        "trustchain_better": 12,
+        "draws": 20,
+        "wilcoxon_p": 0.1589900610113243
+      },
+      "profit": {
+        "typical_mean": 64958.84,
+        "trustchain_mean": 60443.655,
+        "mean_difference": -4515.185,
+        "ci95": [
+          -7589.495,
+          -1344.61
+        ],
+        "trustchain_better": 6,
+        "draws": 20,
+        "wilcoxon_p": 0.01068878173828125
+      }
+    },
+    "as_run_approval_rate": {
+      "typical": 0.5079,
+      "trustchain": 0.375
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "typical_as_run": {
+        "approved": 1305,
+        "approval_rate": 0.5179,
+        "default_rate": 0.1149,
+        "profit": 60260.1
+      },
+      "trustchain_as_run": {
+        "approved": 1136,
+        "approval_rate": 0.4508,
+        "default_rate": 0.0739,
+        "profit": 75309.8
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 1136,
+          "approval_rate": 0.4508,
+          "default_rate": 0.0933,
+          "profit": 67817.1
+        },
+        "trustchain": {
+          "approved": 1136,
+          "approval_rate": 0.4508,
+          "default_rate": 0.0836,
+          "profit": 78724.2
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1305,
+          "approval_rate": 0.5179,
+          "default_rate": 0.1149,
+          "profit": 60260.1
+        },
+        "trustchain": {
+          "approved": 1305,
+          "approval_rate": 0.5179,
+          "default_rate": 0.1034,
+          "profit": 70270.8
+        }
+      }
+    },
+    {
+      "seed": 1002,
+      "typical_as_run": {
+        "approved": 1331,
+        "approval_rate": 0.5282,
+        "default_rate": 0.1322,
+        "profit": 57737.2
+      },
+      "trustchain_as_run": {
+        "approved": 988,
+        "approval_rate": 0.3921,
+        "default_rate": 0.0891,
+        "profit": 73024.6
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 988,
+          "approval_rate": 0.3921,
+          "default_rate": 0.086,
+          "profit": 77441.7
+        },
+        "trustchain": {
+          "approved": 988,
+          "approval_rate": 0.3921,
+          "default_rate": 0.084,
+          "profit": 80705.6
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1331,
+          "approval_rate": 0.5282,
+          "default_rate": 0.1322,
+          "profit": 57737.2
+        },
+        "trustchain": {
+          "approved": 1331,
+          "approval_rate": 0.5282,
+          "default_rate": 0.1307,
+          "profit": 58540.2
+        }
+      }
+    },
+    {
+      "seed": 1003,
+      "typical_as_run": {
+        "approved": 1391,
+        "approval_rate": 0.552,
+        "default_rate": 0.1265,
+        "profit": 56462.2
+      },
+      "trustchain_as_run": {
+        "approved": 1119,
+        "approval_rate": 0.444,
+        "default_rate": 0.0992,
+        "profit": 56293.2
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 1119,
+          "approval_rate": 0.444,
+          "default_rate": 0.1019,
+          "profit": 63003.9
+        },
+        "trustchain": {
+          "approved": 1119,
+          "approval_rate": 0.444,
+          "default_rate": 0.1055,
+          "profit": 61426.1
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1391,
+          "approval_rate": 0.552,
+          "default_rate": 0.1265,
+          "profit": 56462.2
+        },
+        "trustchain": {
+          "approved": 1391,
+          "approval_rate": 0.552,
+          "default_rate": 0.1229,
+          "profit": 60916.2
+        }
+      }
+    },
+    {
+      "seed": 1004,
+      "typical_as_run": {
+        "approved": 1318,
+        "approval_rate": 0.523,
+        "default_rate": 0.1419,
+        "profit": 45392.4
+      },
+      "trustchain_as_run": {
+        "approved": 960,
+        "approval_rate": 0.381,
+        "default_rate": 0.0948,
+        "profit": 56727.7
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 960,
+          "approval_rate": 0.381,
+          "default_rate": 0.1062,
+          "profit": 55377.6
+        },
+        "trustchain": {
+          "approved": 960,
+          "approval_rate": 0.381,
+          "default_rate": 0.0979,
+          "profit": 61794.3
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1318,
+          "approval_rate": 0.523,
+          "default_rate": 0.1419,
+          "profit": 45392.4
+        },
+        "trustchain": {
+          "approved": 1318,
+          "approval_rate": 0.523,
+          "default_rate": 0.1282,
+          "profit": 63657.2
+        }
+      }
+    },
+    {
+      "seed": 1005,
+      "typical_as_run": {
+        "approved": 1382,
+        "approval_rate": 0.5484,
+        "default_rate": 0.1187,
+        "profit": 54774.9
+      },
+      "trustchain_as_run": {
+        "approved": 826,
+        "approval_rate": 0.3278,
+        "default_rate": 0.0654,
+        "profit": 61142.9
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 826,
+          "approval_rate": 0.3278,
+          "default_rate": 0.0593,
+          "profit": 72222.1
+        },
+        "trustchain": {
+          "approved": 826,
+          "approval_rate": 0.3278,
+          "default_rate": 0.063,
+          "profit": 68870.2
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1382,
+          "approval_rate": 0.5484,
+          "default_rate": 0.1187,
+          "profit": 54774.9
+        },
+        "trustchain": {
+          "approved": 1382,
+          "approval_rate": 0.5484,
+          "default_rate": 0.1129,
+          "profit": 66985.2
+        }
+      }
+    },
+    {
+      "seed": 1006,
+      "typical_as_run": {
+        "approved": 1535,
+        "approval_rate": 0.6091,
+        "default_rate": 0.1726,
+        "profit": 23609.7
+      },
+      "trustchain_as_run": {
+        "approved": 788,
+        "approval_rate": 0.3127,
+        "default_rate": 0.0863,
+        "profit": 52732.6
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 788,
+          "approval_rate": 0.3127,
+          "default_rate": 0.0774,
+          "profit": 62706.4
+        },
+        "trustchain": {
+          "approved": 788,
+          "approval_rate": 0.3127,
+          "default_rate": 0.085,
+          "profit": 59246.7
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1535,
+          "approval_rate": 0.6091,
+          "default_rate": 0.1726,
+          "profit": 23609.7
+        },
+        "trustchain": {
+          "approved": 1535,
+          "approval_rate": 0.6091,
+          "default_rate": 0.1668,
+          "profit": 36594.2
+        }
+      }
+    },
+    {
+      "seed": 1007,
+      "typical_as_run": {
+        "approved": 1252,
+        "approval_rate": 0.4968,
+        "default_rate": 0.115,
+        "profit": 62611.2
+      },
+      "trustchain_as_run": {
+        "approved": 1072,
+        "approval_rate": 0.4254,
+        "default_rate": 0.0886,
+        "profit": 66964.1
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 1072,
+          "approval_rate": 0.4254,
+          "default_rate": 0.0905,
+          "profit": 71833.6
+        },
+        "trustchain": {
+          "approved": 1072,
+          "approval_rate": 0.4254,
+          "default_rate": 0.0868,
+          "profit": 77244.0
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1252,
+          "approval_rate": 0.4968,
+          "default_rate": 0.115,
+          "profit": 62611.2
+        },
+        "trustchain": {
+          "approved": 1252,
+          "approval_rate": 0.4968,
+          "default_rate": 0.1134,
+          "profit": 63976.8
+        }
+      }
+    },
+    {
+      "seed": 1008,
+      "typical_as_run": {
+        "approved": 1412,
+        "approval_rate": 0.5603,
+        "default_rate": 0.1381,
+        "profit": 25205.2
+      },
+      "trustchain_as_run": {
+        "approved": 942,
+        "approval_rate": 0.3738,
+        "default_rate": 0.087,
+        "profit": 48434.4
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 942,
+          "approval_rate": 0.3738,
+          "default_rate": 0.0796,
+          "profit": 58331.6
+        },
+        "trustchain": {
+          "approved": 942,
+          "approval_rate": 0.3738,
+          "default_rate": 0.0775,
+          "profit": 59131.1
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1412,
+          "approval_rate": 0.5603,
+          "default_rate": 0.1381,
+          "profit": 25205.2
+        },
+        "trustchain": {
+          "approved": 1412,
+          "approval_rate": 0.5603,
+          "default_rate": 0.1374,
+          "profit": 24418.7
+        }
+      }
+    },
+    {
+      "seed": 1009,
+      "typical_as_run": {
+        "approved": 1282,
+        "approval_rate": 0.5087,
+        "default_rate": 0.1256,
+        "profit": 39463.5
+      },
+      "trustchain_as_run": {
+        "approved": 983,
+        "approval_rate": 0.3901,
+        "default_rate": 0.0885,
+        "profit": 50225.2
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 983,
+          "approval_rate": 0.3901,
+          "default_rate": 0.0895,
+          "profit": 59712.2
+        },
+        "trustchain": {
+          "approved": 983,
+          "approval_rate": 0.3901,
+          "default_rate": 0.0875,
+          "profit": 62456.2
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1282,
+          "approval_rate": 0.5087,
+          "default_rate": 0.1256,
+          "profit": 39463.5
+        },
+        "trustchain": {
+          "approved": 1282,
+          "approval_rate": 0.5087,
+          "default_rate": 0.1217,
+          "profit": 44932.3
+        }
+      }
+    },
+    {
+      "seed": 1010,
+      "typical_as_run": {
+        "approved": 1275,
+        "approval_rate": 0.506,
+        "default_rate": 0.1169,
+        "profit": 54319.2
+      },
+      "trustchain_as_run": {
+        "approved": 886,
+        "approval_rate": 0.3516,
+        "default_rate": 0.0779,
+        "profit": 48426.8
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 886,
+          "approval_rate": 0.3516,
+          "default_rate": 0.0767,
+          "profit": 61419.8
+        },
+        "trustchain": {
+          "approved": 886,
+          "approval_rate": 0.3516,
+          "default_rate": 0.0801,
+          "profit": 56860.1
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1275,
+          "approval_rate": 0.506,
+          "default_rate": 0.1169,
+          "profit": 54319.2
+        },
+        "trustchain": {
+          "approved": 1275,
+          "approval_rate": 0.506,
+          "default_rate": 0.1082,
+          "profit": 61719.6
+        }
+      }
+    },
+    {
+      "seed": 1011,
+      "typical_as_run": {
+        "approved": 1269,
+        "approval_rate": 0.5036,
+        "default_rate": 0.1158,
+        "profit": 66150.9
+      },
+      "trustchain_as_run": {
+        "approved": 995,
+        "approval_rate": 0.3948,
+        "default_rate": 0.0814,
+        "profit": 67472.1
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 995,
+          "approval_rate": 0.3948,
+          "default_rate": 0.0985,
+          "profit": 64118.4
+        },
+        "trustchain": {
+          "approved": 995,
+          "approval_rate": 0.3948,
+          "default_rate": 0.0834,
+          "profit": 73480.8
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1269,
+          "approval_rate": 0.5036,
+          "default_rate": 0.1158,
+          "profit": 66150.9
+        },
+        "trustchain": {
+          "approved": 1269,
+          "approval_rate": 0.5036,
+          "default_rate": 0.1048,
+          "profit": 80466.3
+        }
+      }
+    },
+    {
+      "seed": 1012,
+      "typical_as_run": {
+        "approved": 1102,
+        "approval_rate": 0.4373,
+        "default_rate": 0.1007,
+        "profit": 60461.2
+      },
+      "trustchain_as_run": {
+        "approved": 951,
+        "approval_rate": 0.3774,
+        "default_rate": 0.0683,
+        "profit": 70631.0
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 951,
+          "approval_rate": 0.3774,
+          "default_rate": 0.0873,
+          "profit": 61201.9
+        },
+        "trustchain": {
+          "approved": 951,
+          "approval_rate": 0.3774,
+          "default_rate": 0.0757,
+          "profit": 71426.7
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1102,
+          "approval_rate": 0.4373,
+          "default_rate": 0.1007,
+          "profit": 60461.2
+        },
+        "trustchain": {
+          "approved": 1102,
+          "approval_rate": 0.4373,
+          "default_rate": 0.0898,
+          "profit": 73901.2
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "typical_as_run": {
+        "approved": 1219,
+        "approval_rate": 0.4837,
+        "default_rate": 0.1263,
+        "profit": 44332.1
+      },
+      "trustchain_as_run": {
+        "approved": 809,
+        "approval_rate": 0.321,
+        "default_rate": 0.0779,
+        "profit": 50449.8
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 809,
+          "approval_rate": 0.321,
+          "default_rate": 0.0816,
+          "profit": 55106.7
+        },
+        "trustchain": {
+          "approved": 809,
+          "approval_rate": 0.321,
+          "default_rate": 0.0779,
+          "profit": 57883.3
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1219,
+          "approval_rate": 0.4837,
+          "default_rate": 0.1263,
+          "profit": 44332.1
+        },
+        "trustchain": {
+          "approved": 1219,
+          "approval_rate": 0.4837,
+          "default_rate": 0.1132,
+          "profit": 56248.5
+        }
+      }
+    },
+    {
+      "seed": 1014,
+      "typical_as_run": {
+        "approved": 1219,
+        "approval_rate": 0.4837,
+        "default_rate": 0.0943,
+        "profit": 82333.8
+      },
+      "trustchain_as_run": {
+        "approved": 1027,
+        "approval_rate": 0.4075,
+        "default_rate": 0.0721,
+        "profit": 84344.9
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 1027,
+          "approval_rate": 0.4075,
+          "default_rate": 0.0818,
+          "profit": 80228.6
+        },
+        "trustchain": {
+          "approved": 1027,
+          "approval_rate": 0.4075,
+          "default_rate": 0.0672,
+          "profit": 92875.5
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1219,
+          "approval_rate": 0.4837,
+          "default_rate": 0.0943,
+          "profit": 82333.8
+        },
+        "trustchain": {
+          "approved": 1219,
+          "approval_rate": 0.4837,
+          "default_rate": 0.0894,
+          "profit": 89088.4
+        }
+      }
+    },
+    {
+      "seed": 1015,
+      "typical_as_run": {
+        "approved": 1042,
+        "approval_rate": 0.4135,
+        "default_rate": 0.1084,
+        "profit": 55764.0
+      },
+      "trustchain_as_run": {
+        "approved": 638,
+        "approval_rate": 0.2532,
+        "default_rate": 0.0737,
+        "profit": 41702.3
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 638,
+          "approval_rate": 0.2532,
+          "default_rate": 0.0862,
+          "profit": 40902.6
+        },
+        "trustchain": {
+          "approved": 638,
+          "approval_rate": 0.2532,
+          "default_rate": 0.0721,
+          "profit": 48276.6
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1042,
+          "approval_rate": 0.4135,
+          "default_rate": 0.1084,
+          "profit": 55764.0
+        },
+        "trustchain": {
+          "approved": 1042,
+          "approval_rate": 0.4135,
+          "default_rate": 0.1075,
+          "profit": 56064.4
+        }
+      }
+    },
+    {
+      "seed": 1016,
+      "typical_as_run": {
+        "approved": 1246,
+        "approval_rate": 0.4944,
+        "default_rate": 0.1156,
+        "profit": 63821.4
+      },
+      "trustchain_as_run": {
+        "approved": 994,
+        "approval_rate": 0.3944,
+        "default_rate": 0.0845,
+        "profit": 66714.1
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 994,
+          "approval_rate": 0.3944,
+          "default_rate": 0.0915,
+          "profit": 69982.1
+        },
+        "trustchain": {
+          "approved": 994,
+          "approval_rate": 0.3944,
+          "default_rate": 0.0855,
+          "profit": 70036.9
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1246,
+          "approval_rate": 0.4944,
+          "default_rate": 0.1156,
+          "profit": 63821.4
+        },
+        "trustchain": {
+          "approved": 1246,
+          "approval_rate": 0.4944,
+          "default_rate": 0.1019,
+          "profit": 76413.6
+        }
+      }
+    },
+    {
+      "seed": 1017,
+      "typical_as_run": {
+        "approved": 1190,
+        "approval_rate": 0.4722,
+        "default_rate": 0.1034,
+        "profit": 74617.8
+      },
+      "trustchain_as_run": {
+        "approved": 992,
+        "approval_rate": 0.3937,
+        "default_rate": 0.0736,
+        "profit": 76079.4
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 992,
+          "approval_rate": 0.3937,
+          "default_rate": 0.0776,
+          "profit": 79809.4
+        },
+        "trustchain": {
+          "approved": 992,
+          "approval_rate": 0.3937,
+          "default_rate": 0.0786,
+          "profit": 78319.8
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1190,
+          "approval_rate": 0.4722,
+          "default_rate": 0.1034,
+          "profit": 74617.8
+        },
+        "trustchain": {
+          "approved": 1190,
+          "approval_rate": 0.4722,
+          "default_rate": 0.0958,
+          "profit": 80323.1
+        }
+      }
+    },
+    {
+      "seed": 1018,
+      "typical_as_run": {
+        "approved": 1252,
+        "approval_rate": 0.4968,
+        "default_rate": 0.1214,
+        "profit": 53281.1
+      },
+      "trustchain_as_run": {
+        "approved": 983,
+        "approval_rate": 0.3901,
+        "default_rate": 0.0875,
+        "profit": 63766.6
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 983,
+          "approval_rate": 0.3901,
+          "default_rate": 0.0875,
+          "profit": 69744.9
+        },
+        "trustchain": {
+          "approved": 983,
+          "approval_rate": 0.3901,
+          "default_rate": 0.0885,
+          "profit": 68126.9
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1252,
+          "approval_rate": 0.4968,
+          "default_rate": 0.1214,
+          "profit": 53281.1
+        },
+        "trustchain": {
+          "approved": 1252,
+          "approval_rate": 0.4968,
+          "default_rate": 0.1046,
+          "profit": 75965.4
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "typical_as_run": {
+        "approved": 1272,
+        "approval_rate": 0.5048,
+        "default_rate": 0.1313,
+        "profit": 36287.8
+      },
+      "trustchain_as_run": {
+        "approved": 811,
+        "approval_rate": 0.3218,
+        "default_rate": 0.0986,
+        "profit": 33567.3
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 811,
+          "approval_rate": 0.3218,
+          "default_rate": 0.0851,
+          "profit": 52756.3
+        },
+        "trustchain": {
+          "approved": 811,
+          "approval_rate": 0.3218,
+          "default_rate": 0.0888,
+          "profit": 48686.4
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1272,
+          "approval_rate": 0.5048,
+          "default_rate": 0.1313,
+          "profit": 36287.8
+        },
+        "trustchain": {
+          "approved": 1272,
+          "approval_rate": 0.5048,
+          "default_rate": 0.1274,
+          "profit": 39153.9
+        }
+      }
+    },
+    {
+      "seed": 1020,
+      "typical_as_run": {
+        "approved": 1305,
+        "approval_rate": 0.5179,
+        "default_rate": 0.1195,
+        "profit": 58577.1
+      },
+      "trustchain_as_run": {
+        "approved": 1000,
+        "approval_rate": 0.3968,
+        "default_rate": 0.087,
+        "profit": 64864.3
+      },
+      "at_trustchain_rate": {
+        "typical": {
+          "approved": 1000,
+          "approval_rate": 0.3968,
+          "default_rate": 0.085,
+          "profit": 75459.9
+        },
+        "trustchain": {
+          "approved": 1000,
+          "approval_rate": 0.3968,
+          "default_rate": 0.086,
+          "profit": 73404.6
+        }
+      },
+      "at_typical_rate": {
+        "typical": {
+          "approved": 1305,
+          "approval_rate": 0.5179,
+          "default_rate": 0.1195,
+          "profit": 58577.1
+        },
+        "trustchain": {
+          "approved": 1305,
+          "approval_rate": 0.5179,
+          "default_rate": 0.1111,
+          "profit": 67675.8
+        }
+      }
+    }
+  ]
+}

@@ -45,6 +45,19 @@ Two more questions on the same 20 sealed draws, with the same frozen engine (fin
 When the evidence was to blame, the audit found it 99% of the time (84% with the exact document, the rest as several errors that only together flip the decision). When it named a document, that document held a planted lie 100% of the time. The other 819 defaults were risk the engine accepted knowingly or calibration drift, and were reported as such.
 <!-- AUDIT:END -->
 
+## Does it choose better loans, or just approve fewer?
+
+<!-- SAME:START -->
+In the sealed test the typical pipeline approves 50.8% of applicants and TrustChain 37.5%. So part of the gap in defaults could simply be approving fewer. To separate the two, both systems were made to approve the same number of applicants on the same 20 sealed draws (`python scripts/run_same_approval.py`).
+
+| Both approve the same number | Approval rate | Defaults: typical | Defaults: TrustChain | TrustChain better | Profit: typical | Profit: TrustChain | TrustChain better |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| As many as the typical pipeline approves; TrustChain takes its lowest-risk applicants | 50.8% | 12.2% | **11.5%** | 20 of 20 | 53,773 | **62,366** | 19 of 20 |
+| As many as TrustChain approves; the typical pipeline's cut-off is picked with hindsight | 37.5% | 8.6% | 8.3% | 12 of 20 (p = 0.16) | **64,959** | 60,444 | 6 of 20 |
+
+**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical pipeline trusts the application form, so it believes about 51% of applicants are safe and ends at 12.2% defaults, over its own 12% target. TrustChain works out by itself, from checked evidence and its approval guarantee, that only about 38% can be approved within the promise. At the same approval rate its ranking is still better (first row: 20 of 20 draws). A typical pipeline told the right approval rate in hindsight reaches about the same default rate and more profit, partly because TrustChain pays for human reviews (second row). A lender does not have that hindsight; finding the safe approval rate without it is what the approval guarantee is for.
+<!-- SAME:END -->
+
 ## Development results and ablations
 
 

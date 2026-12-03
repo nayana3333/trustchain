@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-95-0f5c40" alt="95 tests">
+    <img src="https://img.shields.io/badge/tests-96-0f5c40" alt="96 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -66,6 +66,7 @@ decision record was changed later.
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
+| Same approval rate for both | Approves 37.5% against the typical pipeline's 50.8%, and most of the default gap comes from that. Made to approve as many as the typical pipeline, it still picks better loans: 11.5% vs 12.2% defaults (20 of 20 draws), 16% more profit ([details](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer)) |
 | The 12% approval promise, 20 sealed draws | Kept over all 18 months in 20 of 20 draws (typical pipeline: 11 of 20); after the downturn in 19 of 20 (typical: 0 of 20) |
 | Audit of 1,013 bad loans | When wrong evidence caused the loan, found it in 193 of 194; never blamed a document that held no planted lie |
 | Fairness | Gaps between age and marital-status groups smaller on 5 of 6 measures; marital status is not a model input |
@@ -153,11 +154,12 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (95) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (96) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
 | Promise and audit checks on the sealed draws | `python scripts/run_audit_checks.py` | about 22 min |
+| Same approval rate comparison | `python scripts/run_same_approval.py` | about 6 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
@@ -169,7 +171,7 @@ stated gap; **not built** = do not assume it.
 
 | # | Claim | Status | Evidence | Limit |
 |---|---|---|---|---|
-| 1 | Approves fewer loans that go bad than a typical pipeline | built | [`results/sealed.json`](results/sealed.json) (20 unseen draws), `results/seeds.json` | Measured on simulated documents around real loans |
+| 1 | Approves fewer loans that go bad than a typical pipeline | built | [`results/sealed.json`](results/sealed.json) (20 unseen draws), [`results/same_approval.json`](results/same_approval.json) | Measured on simulated documents around real loans. Most of the gap comes from approving fewer (37.5% vs 50.8%); at the same approval rate the gap is smaller (11.5% vs 12.2%) |
 | 2 | Catches more planted false evidence | built | `results/sealed.json`, `results/faults.json` | The planted faults are the kinds we designed for |
 | 3 | The win is not from tuning on the test draws | built | `scripts/run_sealed.py`; test `Sealed` fails if the frozen code changes | The 20 draws reuse the same 4,454 loans in new splits |
 | 4 | Holds on a second real dataset | partial | `results/external_lendingclub.json` | Weaker risk model there (AUC about 0.65); at the 12% promise it approves only about 2%, and calibration is not better |

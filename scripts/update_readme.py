@@ -225,6 +225,35 @@ if a_path.exists():
           "risk the engine accepted knowingly or calibration drift, and were reported as such."]
     _put("AUDIT", "\n".join(b))
 
+q_path = ROOT / "results" / "same_approval.json"
+if q_path.exists():
+    qd = json.loads(q_path.read_text())["summary"]
+    ar, ty, tc = qd["as_run_approval_rate"], qd["at_typical_rate"], qd["trustchain_as_run_vs_typical_same_count"]
+    b = [f"In the sealed test the typical pipeline approves {ar['typical']:.1%} of applicants and TrustChain "
+         f"{ar['trustchain']:.1%}. So part of the gap in defaults could simply be approving fewer. To separate the two, both "
+         "systems were made to approve the same number of applicants on the same 20 sealed draws "
+         "(`python scripts/run_same_approval.py`).", "",
+         "| Both approve the same number | Approval rate | Defaults: typical | Defaults: TrustChain | TrustChain better | Profit: typical | Profit: TrustChain | TrustChain better |",
+         "|---|---:|---:|---:|---:|---:|---:|---:|",
+         f"| As many as the typical pipeline approves; TrustChain takes its lowest-risk applicants | {ty['approval_rate_mean']:.1%} "
+         f"| {ty['default_rate']['typical_mean']:.1%} | **{ty['default_rate']['trustchain_mean']:.1%}** | "
+         f"{ty['default_rate']['trustchain_better']} of {ty['default_rate']['draws']} | {ty['profit']['typical_mean']:,.0f} | "
+         f"**{ty['profit']['trustchain_mean']:,.0f}** | {ty['profit']['trustchain_better']} of {ty['profit']['draws']} |",
+         f"| As many as TrustChain approves; the typical pipeline's cut-off is picked with hindsight | {ar['trustchain']:.1%} "
+         f"| {tc['default_rate']['typical_mean']:.1%} | {tc['default_rate']['trustchain_mean']:.1%} | "
+         f"{tc['default_rate']['trustchain_better']} of {tc['default_rate']['draws']} (p = {tc['default_rate']['wilcoxon_p']:.2f}) | "
+         f"**{tc['profit']['typical_mean']:,.0f}** | {tc['profit']['trustchain_mean']:,.0f} | "
+         f"{tc['profit']['trustchain_better']} of {tc['profit']['draws']} |", "",
+         "**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical "
+         f"pipeline trusts the application form, so it believes about {ar['typical']:.0%} of applicants are safe and ends at "
+         f"{ty['default_rate']['typical_mean']:.1%} defaults, over its own 12% target. TrustChain works out by itself, from "
+         f"checked evidence and its approval guarantee, that only about {ar['trustchain']:.0%} can be approved within the promise. "
+         f"At the same approval rate its ranking is still better (first row: {ty['default_rate']['trustchain_better']} of 20 draws). "
+         "A typical pipeline told the right approval rate in hindsight reaches about the same default rate "
+         "and more profit, partly because TrustChain pays for human reviews (second row). A lender does not have that "
+         "hindsight; finding the safe approval rate without it is what the approval guarantee is for."]
+    _put("SAME", "\n".join(b))
+
 e_path = ROOT / "results" / "external_lendingclub.json"
 if e_path.exists():
     ex = json.loads(e_path.read_text())

@@ -257,6 +257,17 @@ class Sealed(unittest.TestCase):
         sealed = json.loads(p.read_text())
         self.assertFalse(set(sealed["seeds"]) & set(sealed["development_seeds"]))
 
+    def test_same_approval_check_used_the_frozen_engine(self):
+        p = ROOT / "results" / "same_approval.json"
+        if not p.exists():
+            self.skipTest("same-approval check not recorded")
+        a = json.loads(p.read_text())
+        sealed = json.loads((ROOT / "results" / "sealed.json").read_text())
+        self.assertEqual(a["engine_fingerprint_sha256"], sealed["engine_fingerprint_sha256"])
+        for r in a["per_seed"]:   # both systems really approve the same number in each comparison
+            self.assertEqual(r["at_trustchain_rate"]["typical"]["approved"], r["trustchain_as_run"]["approved"])
+            self.assertEqual(r["at_typical_rate"]["trustchain"]["approved"], r["typical_as_run"]["approved"])
+
     def test_audit_checks_used_the_frozen_engine_and_add_up(self):
         p, q = ROOT / "results" / "audit_checks.json", ROOT / "results" / "sealed.json"
         if not p.exists():
