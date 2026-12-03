@@ -43,6 +43,8 @@ Two more questions on the same 20 sealed draws, with the same frozen engine (fin
 | 1,013 | 194 | 162 | 31 | 1 | 0 |
 
 When the evidence was to blame, the audit found it 99% of the time (84% with the exact document, the rest as several errors that only together flip the decision). When it named a document, that document held a planted lie 100% of the time. The other 819 defaults were risk the engine accepted knowingly or calibration drift, and were reported as such.
+
+**The "several errors together" cases, taken apart** (`python scripts/run_combined_errors.py`). For each of the 31, every combination of corrections was tried, smallest first, with the decision-time state. All 31 flip with a small set: 30 with a pair of corrections, 1 with three. Only 4 of those sets include a planted lie; in the rest, two small, ordinary inaccuracies (within the usual tolerance, not lies) on a loan close to the approval line together tipped the decision. The audit reports these as accepted inaccuracy, not as fraud.
 <!-- AUDIT:END -->
 
 ## Does it choose better loans, or just approve fewer?

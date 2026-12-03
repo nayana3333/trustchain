@@ -223,6 +223,17 @@ if a_path.exists():
           f"together flip the decision). When it named a document, that document held a planted lie "
           f"{at['precision_when_naming_a_document']:.0%} of the time. The other {c['not_evidence']:,} defaults were "
           "risk the engine accepted knowingly or calibration drift, and were reported as such."]
+    ce_path = ROOT / "results" / "combined_errors.json"
+    if ce_path.exists():
+        ce = json.loads(ce_path.read_text())["summary"]
+        sizes = ce["by_set_size"]
+        b += ["", f"**The \"several errors together\" cases, taken apart** (`python scripts/run_combined_errors.py`). For each of "
+              f"the {ce['cases']}, every combination of corrections was tried, smallest first, with the decision-time state. "
+              f"All {ce['resolved']} flip with a small set: {sizes.get('2', 0)} with a pair of corrections"
+              + (f", {sizes.get('3', 0)} with three" if sizes.get('3') else "") + ". "
+              f"Only {ce['resolved_including_a_planted_lie']} of those sets include a planted lie; in the rest, two small, ordinary "
+              "inaccuracies (within the usual tolerance, not lies) on a loan close to the approval line together tipped the "
+              "decision. The audit reports these as accepted inaccuracy, not as fraud."]
     _put("AUDIT", "\n".join(b))
 
 q_path = ROOT / "results" / "same_approval.json"
@@ -376,3 +387,28 @@ if s_path.exists():
          f"1,000 approved**, with {pr['trustchain_mean'] / pr['fixed_mean'] - 1:.0%} more profit. Planted false evidence is "
          f"caught {c['trustchain_mean']:.0%} of the time instead of {c['fixed_mean']:.0%}, and a rejected applicant is told "
          "what would change the answer. Every one of those decisions can be traced, questioned and verified afterwards.")
+    sq = ROOT / "results" / "same_approval.json"
+    if sq.exists():
+        import statistics as _st
+        rows = json.loads(sq.read_text())["per_seed"]
+
+        def _per(r, who):
+            a = r[who]
+            n = a["approved"] / a["approval_rate"]
+            return a["approved"] * 1000 / n, a["approved"] * a["default_rate"] * 1000 / n
+
+        ty = [_per(r, "typical_as_run") for r in rows]
+        tc = [_per(r, "trustchain_as_run") for r in rows]
+        ta, td = _st.mean(x[0] for x in ty), _st.mean(x[1] for x in ty)
+        ca, cd = _st.mean(x[0] for x in tc), _st.mean(x[1] for x in tc)
+        extra, bad = ta - ca, td - cd
+        _put("IMPACT", f"In the sealed test, defaults among approved loans fall from {d['fixed_mean']:.1%} to "
+             f"{d['trustchain_mean']:.1%}, with {pr['trustchain_mean'] / pr['fixed_mean'] - 1:.0%} more profit, and planted false "
+             f"evidence is caught {c['trustchain_mean']:.0%} of the time instead of {c['fixed_mean']:.0%}.\n\n"
+             f"**Per 1,000 applicants:** the typical pipeline approves **{ta:.0f}** and **{td:.0f}** are not repaid; TrustChain "
+             f"approves **{ca:.0f}** and **{cd:.0f}** are not repaid. Approving {extra:.0f} more brings {bad:.0f} more bad loans: "
+             f"{bad / extra:.0%} of the extra lending, above the 20% point where lending stops paying, so on balance it loses "
+             f"money. The cost is access: on balance about {extra - bad:.0f} more applicants who would have repaid are turned "
+             "away. A rejected "
+             "applicant is told why and what would change the answer, and every decision can be traced, questioned and "
+             "verified afterwards.")

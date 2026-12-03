@@ -276,6 +276,18 @@ class Sealed(unittest.TestCase):
             self.assertEqual(r["0.0"]["approved_default_rate"], tc[r["seed"]]["approved_default_rate"])
             self.assertEqual(r["0.0"]["profit"], tc[r["seed"]]["profit"])
 
+    def test_combined_errors_analysis_used_the_frozen_engine(self):
+        p = ROOT / "results" / "combined_errors.json"
+        if not p.exists():
+            self.skipTest("combined-errors analysis not recorded")
+        a = json.loads(p.read_text())
+        audit = json.loads((ROOT / "results" / "audit_checks.json").read_text())
+        self.assertEqual(a["engine_fingerprint_sha256"], audit["engine_fingerprint_sha256"])
+        self.assertEqual(a["summary"]["cases"], audit["attribution"]["counts"]["several_errors_together"])
+        for c in a["cases"]:
+            if c["smallest_set"]:
+                self.assertGreaterEqual(c["set_size"], 2)   # a single correction never flips these cases
+
     def test_same_approval_check_used_the_frozen_engine(self):
         p = ROOT / "results" / "same_approval.json"
         if not p.exists():

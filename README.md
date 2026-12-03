@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-102-0f5c40" alt="102 tests">
+    <img src="https://img.shields.io/badge/tests-103-0f5c40" alt="103 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -142,7 +142,9 @@ AI-assisted lending:
 ## Impact
 
 <!-- IMPACT:START -->
-In the sealed test, defaults among approved loans fall from 12.2% to 8.3%: about **39 fewer bad loans per 1,000 approved**, with 12% more profit. Planted false evidence is caught 70% of the time instead of 46%, and a rejected applicant is told what would change the answer. Every one of those decisions can be traced, questioned and verified afterwards.
+In the sealed test, defaults among approved loans fall from 12.2% to 8.3%, with 12% more profit, and planted false evidence is caught 70% of the time instead of 46%.
+
+**Per 1,000 applicants:** the typical pipeline approves **508** and **62** are not repaid; TrustChain approves **375** and **31** are not repaid. Approving 133 more brings 31 more bad loans: 24% of the extra lending, above the 20% point where lending stops paying, so on balance it loses money. The cost is access: on balance about 102 more applicants who would have repaid are turned away. A rejected applicant is told why and what would change the answer, and every decision can be traced, questioned and verified afterwards.
 <!-- IMPACT:END -->
 
 ## Run it
@@ -159,7 +161,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (102) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (103) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
@@ -167,6 +169,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 | Same approval rate comparison | `python scripts/run_same_approval.py` | about 6 min |
 | Reviewer who is sometimes fooled | `python scripts/run_reviewer_errors.py` | about 5 min |
 | The learning case in the Fraud lab | `python scripts/build_learning_demo.py` | about 1 min |
+| Smallest set of corrections for "several errors together" | `python scripts/run_combined_errors.py` | about 3 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
@@ -207,8 +210,11 @@ accounts.
   engine does not use it: below the approval line it approves, above it rejects, and it refers a case to a person only
   when a policy rule, a security flag or the value of a review calls for it. Routing the band between the two
   boundaries to people was not evaluated, so it was left out of the sealed engine.
-* When no single corrected document flips a bad approval but correcting all of them does, the audit reports
-  "several errors together" (31 of 194 cases); it does not yet search for the smallest set of corrections.
+* When no single corrected document flips a bad approval, the live audit reports "several errors together" (31 of
+  194 cases). A separate analysis finds the smallest set of corrections for each: all 31 flip with two or three, and
+  in 27 of them the errors are ordinary small inaccuracies rather than planted lies
+  ([details](docs/EVALUATION.md#sealed-draws-does-the-promise-hold-and-does-the-audit-blame-the-right-thing)). The
+  live audit does not run this search yet.
 * The outside copy of the ledger hash lives in the public Git history. Anyone who cloned the repository earlier, or
   received the hash another way, can detect a later rewrite; a lender would also send it to an independent party.
 * Label-shift estimation assumes a downturn changes how many risky applicants arrive, not what a risky applicant looks

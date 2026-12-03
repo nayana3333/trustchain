@@ -1,0 +1,800 @@
+{
+  "what": "Smallest set of corrections that flips each 'several errors together' bad approval (sealed draws, frozen engine)",
+  "engine_fingerprint_sha256": "26b136d99888830e2a4b7905d1431c7b6ca949f6a2a089ee2c8576d48b9c4095",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "summary": {
+    "cases": 31,
+    "resolved": 31,
+    "by_set_size": {
+      "2": 30,
+      "3": 1
+    },
+    "resolved_including_a_planted_lie": 4,
+    "max_set_tried": 4
+  },
+  "cases": [
+    {
+      "seed": 1002,
+      "applicant_id": "A01740",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": true,
+      "planted_faults": [
+        {
+          "type": "inflated_income",
+          "source": "application_form",
+          "field": "income"
+        }
+      ]
+    },
+    {
+      "seed": 1003,
+      "applicant_id": "A00574",
+      "corrections_available": 2,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1004,
+      "applicant_id": "A00742",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": true,
+      "planted_faults": [
+        {
+          "type": "forged_statement",
+          "source": "bank_statement",
+          "field": "income"
+        },
+        {
+          "type": "forged_statement",
+          "source": "application_form",
+          "field": "income"
+        }
+      ]
+    },
+    {
+      "seed": 1005,
+      "applicant_id": "A01344",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1006,
+      "applicant_id": "A01228",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1007,
+      "applicant_id": "A01385",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1008,
+      "applicant_id": "A00005",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1008,
+      "applicant_id": "A01562",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1008,
+      "applicant_id": "A01705",
+      "corrections_available": 5,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        },
+        {
+          "type": "stale_bureau",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1008,
+      "applicant_id": "A01818",
+      "corrections_available": 5,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "stale_bureau",
+          "source": "credit_bureau",
+          "field": "debt"
+        },
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1008,
+      "applicant_id": "A01902",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1009,
+      "applicant_id": "A00836",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1009,
+      "applicant_id": "A01061",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        },
+        {
+          "type": "stale_bureau",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1009,
+      "applicant_id": "A01468",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1011,
+      "applicant_id": "A00450",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1011,
+      "applicant_id": "A01012",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1011,
+      "applicant_id": "A01129",
+      "corrections_available": 2,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1011,
+      "applicant_id": "A01701",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "employer_silent",
+          "source": "employer",
+          "field": "*"
+        }
+      ]
+    },
+    {
+      "seed": 1013,
+      "applicant_id": "A00128",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1013,
+      "applicant_id": "A00563",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1013,
+      "applicant_id": "A01221",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1014,
+      "applicant_id": "A00913",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1014,
+      "applicant_id": "A01321",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": true,
+      "planted_faults": [
+        {
+          "type": "forged_statement",
+          "source": "bank_statement",
+          "field": "income"
+        },
+        {
+          "type": "forged_statement",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        },
+        {
+          "type": "stale_bureau",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1015,
+      "applicant_id": "A00757",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": true,
+      "planted_faults": [
+        {
+          "type": "inflated_income",
+          "source": "application_form",
+          "field": "income"
+        }
+      ]
+    },
+    {
+      "seed": 1015,
+      "applicant_id": "A01046",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1016,
+      "applicant_id": "A01613",
+      "corrections_available": 4,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1017,
+      "applicant_id": "A01918",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1019,
+      "applicant_id": "A00685",
+      "corrections_available": 5,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "employer",
+          "field": "income"
+        }
+      ],
+      "set_size": 3,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "outdated_bureau_debt",
+          "source": "credit_bureau",
+          "field": "debt"
+        }
+      ]
+    },
+    {
+      "seed": 1020,
+      "applicant_id": "A00900",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1020,
+      "applicant_id": "A01088",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "application_form",
+          "field": "income"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": []
+    },
+    {
+      "seed": 1020,
+      "applicant_id": "A02000",
+      "corrections_available": 3,
+      "smallest_set": [
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "expenses"
+        },
+        {
+          "kind": "correct",
+          "source": "bank_statement",
+          "field": "income"
+        }
+      ],
+      "set_size": 2,
+      "includes_a_planted_lie": false,
+      "planted_faults": [
+        {
+          "type": "inflated_income",
+          "source": "application_form",
+          "field": "income"
+        }
+      ]
+    }
+  ]
+}
