@@ -1,0 +1,9 @@
+.git
+.github
+.venv
+**/__pycache__
+*.pyc
+.env
+*.bat
+results/run_log_*
+results/*.partial.json

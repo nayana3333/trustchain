@@ -1,10 +1,10 @@
 FROM python:3.12-slim
 
-# Hugging Face Spaces runs containers as user 1000; the same image works anywhere else.
+# Runs as an ordinary user (uid 1000); works on Render, Hugging Face Spaces or any Docker host.
 RUN useradd -m -u 1000 app
 WORKDIR /home/app/trustchain
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 \
-    LLM_CACHE_WRITE=0
+    LLM_CACHE_WRITE=0 MAX_SESSIONS=40
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app:app . .

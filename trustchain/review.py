@@ -11,6 +11,7 @@ the session again.
 """
 
 import contextvars
+import os
 import copy
 import threading
 from collections import OrderedDict
@@ -25,7 +26,7 @@ _lock = threading.RLock()
 # reviews and reported outcomes never change what another person sees. Old sessions are dropped.
 current_session = contextvars.ContextVar("trustchain_session", default="default")
 _sessions = OrderedDict()
-MAX_SESSIONS = 300
+MAX_SESSIONS = int(os.environ.get("MAX_SESSIONS", "300"))  # each session holds about 2-3 MB
 
 
 def _s():
