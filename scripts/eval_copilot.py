@@ -34,7 +34,6 @@ def questions():
         p = err[0]["attribution"]["primary"]
         qs.append({"q": f"Applicant {err[0]['applicant_id']} defaulted after approval. What caused the wrong approval?",
                    "tool": "get_decision", "any": [SRC_WORDS[p["source"]], [p["field"], {"records": "default"}.get(p["field"], p["field"])]]})
-    v = store.ledger().verify()
     n_dec = sum(1 for e in store.ledger().entries if e["type"] == "decision")
     qs.append({"q": "Is the audit ledger intact, and how many decisions does it hold?", "tool": "verify_ledger",
                "any": [["intact", "valid", "unbroken", "not been tampered", "no tampering"], [str(n_dec), f"{n_dec:,}"]]})

@@ -216,6 +216,15 @@ async function renderProof() {
     const a = S.seeds ? S.seeds.aggregate : null;
     const m = (e, k) => a ? a[e][k].mean : S.engines[e][k];
     const r = S.reader_eval, c = S.copilot_eval, is = inj && inj.summary;
+  // the headline numbers come from the sealed held-out run when it exists (20 unseen draws), else the 5 development seeds
+  const ST = S.sealed ? Object.fromEntries(S.sealed.tests.map(x => [x.metric, x])) : null;
+  const hm = (e, k) => ST ? (e === "fixed" ? ST[k].fixed_mean : ST[k].trustchain_mean) : m(e, k).mean;
+  const dF = hm("fixed", "approved_default_rate"), dT = hm("trustchain", "approved_default_rate");
+  const pF = hm("fixed", "profit"), pT = hm("trustchain", "profit"), pDiff = (pT - pF) / Math.abs(pF);
+  const profitWords = Math.abs(pDiff) < 0.02 ? "About the same profit as" : pDiff > 0 ? "More profit than" : "Slightly less profit than";
+  const fewer = Math.round((dF - dT) * 1000), cutShare = (dF - dT) / dF;
+  const shareWords = cutShare > 0.29 && cutShare < 0.37 ? "a third fewer" : `${Math.round(cutShare * 100)}% fewer`;
+  const cF = hm("fixed", "fault_values_corrected_overall"), cT = hm("trustchain", "fault_values_corrected_overall");
     host.innerHTML = `
       <div><h2>Not just this demo.</h2>
         <p class="src">Measured on an 18-month replay of ${num(S.dataset.replayed_applications)} applications built from
@@ -416,7 +425,7 @@ async function initCheck() {
     : `<input id="f-${f.key}" name="${f.key}" inputmode="decimal" placeholder="${esc(f.placeholder)}" autocomplete="off">`}</div>`;
   const MAIN = ["amount", "time", "income", "expenses", "debt", "job", "records", "age", "seniority"];
   $("#fields").innerHTML = FORM_SPEC.filter(f => MAIN.includes(f.key)).map(fieldHtml).join("");
-  $("#fields").insertAdjacentHTML("afterend", `<details class="more"><summary>More details (price of goods, assets, home, marital status)</summary>
+  $("#fields").insertAdjacentHTML("afterend", `<details class="more"><summary>More details (price of goods, assets, home)</summary>
     <div class="grid2" id="fields2">${FORM_SPEC.filter(f => !MAIN.includes(f.key)).map(fieldHtml).join("")}</div></details>`);
   $("#fields2").addEventListener("input", e => { if (LOADED) e.target.closest(".fld").classList.add("changed"); });
   $(".samples").insertAdjacentHTML("beforeend", SAMPLES.map(s => `<button type="button" class="chip" data-s="${s.id}" title="${esc(s.story)}">${esc(sampleName(s.id))}</button>`).join(""));
@@ -637,6 +646,15 @@ async function initResults() {
   ];
   const order = ["fixed", "no_learning", "no_provenance", "trustchain"];
   const r = S.reader_eval, c = S.copilot_eval, is = inj && inj.summary;
+  // the headline numbers come from the sealed held-out run when it exists (20 unseen draws), else the 5 development seeds
+  const ST = S.sealed ? Object.fromEntries(S.sealed.tests.map(x => [x.metric, x])) : null;
+  const hm = (e, k) => ST ? (e === "fixed" ? ST[k].fixed_mean : ST[k].trustchain_mean) : m(e, k).mean;
+  const dF = hm("fixed", "approved_default_rate"), dT = hm("trustchain", "approved_default_rate");
+  const pF = hm("fixed", "profit"), pT = hm("trustchain", "profit"), pDiff = (pT - pF) / Math.abs(pF);
+  const profitWords = Math.abs(pDiff) < 0.02 ? "About the same profit as" : pDiff > 0 ? "More profit than" : "Slightly less profit than";
+  const fewer = Math.round((dF - dT) * 1000), cutShare = (dF - dT) / dF;
+  const shareWords = cutShare > 0.29 && cutShare < 0.37 ? "a third fewer" : `${Math.round(cutShare * 100)}% fewer`;
+  const cF = hm("fixed", "fault_values_corrected_overall"), cT = hm("trustchain", "fault_values_corrected_overall");
   $("#res-body").innerHTML = `
     <section class="panel rbox"><div class="rbox-h"><h2>TrustChain against a typical pipeline</h2>
       <p class="muted small">${num(S.dataset.replayed_applications)} applications over 18 months, built from ${num(S.dataset.loans)} real loans.
@@ -646,8 +664,32 @@ async function initResults() {
       <tbody>${rows.map(([l, k, f]) => `<tr><td>${l}</td>${order.map(e => `<td class="${e === "trustchain" ? "us" : ""}">${cell(e, k, f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <p class="muted small" style="margin:10px 0 0">Typical pipeline: the same risk model, the application form taken at its word, one cutoff, no learning.
       The two middle columns switch off one part of TrustChain each, to show what that part contributes.</p></section>
-    <section class="panel rbox"><h2>In one sentence</h2><p style="margin:4px 0 0;max-width:95ch">Slightly more profit than the typical pipeline,
-      with a third fewer bad loans, more than half of all planted lies caught, and a risk promise that holds far more often. In lending, safety is the point.</p></section>
+    <section class="panel rbox"><h2>In one sentence</h2><p style="margin:4px 0 0;max-width:95ch">${profitWords} the typical pipeline,
+      with ${shareWords} bad loans, ${pct(cT, 0)} of planted lies caught instead of ${pct(cF, 0)}, and a risk promise that holds far more often. In lending, safety is the point.</p></section>
+    ${S.sealed ? (() => { const fmt = (k, v) => k === "profit" ? num(Math.round(v)) : k === "months_over_target" ? v.toFixed(1) : k === "ece" ? v.toFixed(3) : pct(v, 1);
+        const pv = p => p < 0.001 ? "< 0.001" : p.toFixed(3);
+        return `<section class="panel rbox"><div class="rbox-h"><h2>Sealed test: was it tuned until it won?</h2>
+      <p class="muted small">The decision code was frozen (fingerprint <span class="mono">${esc(S.sealed.engine_fingerprint_sha256.slice(0, 12))}</span>) and run once on
+      ${S.sealed.seeds.length} random draws never used while building it (seeds ${S.sealed.seeds[0]} to ${S.sealed.seeds[S.sealed.seeds.length - 1]}; development used ${S.sealed.development_seeds.join(", ")}).
+      Each draw changes the training split, the applicants and every planted fault.</p></div>
+      <div class="tablewrap"><table class="rt"><thead><tr><th>Measure</th><th>Typical pipeline</th><th>TrustChain</th><th>Difference (95% range)</th><th>TrustChain better</th><th>p (Wilcoxon)</th></tr></thead><tbody>
+      ${S.sealed.tests.map(t => `<tr><td>${esc(t.label)}</td><td>${fmt(t.metric, t.fixed_mean)}</td><td><b>${fmt(t.metric, t.trustchain_mean)}</b></td>
+        <td>${fmt(t.metric, t.mean_difference)} (${fmt(t.metric, t.ci95[0])} to ${fmt(t.metric, t.ci95[1])})</td><td>${t.trustchain_better} of ${t.seeds}</td><td>${pv(t.wilcoxon_p)}</td></tr>`).join("")}</tbody></table></div></section>`; })() : ""}
+    ${S.external ? (() => { const L = Object.assign({}, S.external.labels, { final_approve_rate: "Approved automatically or after review" });
+        const fmt = (k, v) => v == null ? "none approved" : k === "profit" ? num(Math.round(v)) : k === "months_over_target" ? v.toFixed(1) : k === "ece" ? v.toFixed(3) : pct(v, 1);
+        const keys = ["final_approve_rate", "approved_default_rate", "auto_approved_default_rate_after_shock", "months_over_target", "fault_values_corrected_overall", "ece", "profit"];
+        return `<section class="panel rbox"><div class="rbox-h"><h2>Checked on a second real dataset</h2>
+      <p class="muted small">${esc(S.external.dataset)}, ${pct(S.external.default_rate, 1)} not repaid. Never used to build or tune the engine;
+      the engine and policy are unchanged, and the lender's own risk grade is not used. Mean of ${S.external.seeds} runs.</p></div>
+      ${S.external.runs.map(r => { const A = r.aggregate, B = r.trustchain_better_in;
+        return `<h3 class="small" style="margin:12px 0 6px">Risk promise ${pct(r.target_default_rate_approved, 0)}${Math.abs(r.target_default_rate_approved - 0.12) < 1e-9 ? " (same as the main data)" : " (a level this data can support)"}</h3>
+      <div class="tablewrap"><table class="rt"><thead><tr><th>Measure</th><th>Typical pipeline</th><th>TrustChain</th><th>TrustChain better</th></tr></thead><tbody>
+      ${keys.map(k => `<tr><td>${esc(L[k])}</td><td>${A.fixed[k] == null ? "n/a" : fmt(k, A.fixed[k])}</td><td>${(() => { const got = r.per_seed.filter(x => x.trustchain[k] != null).length; const v = fmt(k, A.trustchain[k]);
+          const hi = k === "profit" || k === "fault_values_corrected_overall", better = A.fixed[k] != null && A.trustchain[k] != null && (hi ? A.trustchain[k] > A.fixed[k] : A.trustchain[k] < A.fixed[k]);
+          return got < r.per_seed.length ? `${v} <span class="muted small">(${got} of ${r.per_seed.length} runs approved any)</span>` : better && k in B ? `<b>${v}</b>` : v; })()}</td><td>${k in B ? `${B[k]} of ${S.external.seeds}` : ""}</td></tr>`).join("")}</tbody></table></div>`; }).join("")}
+      <p class="muted small" style="margin:10px 0 0">Honest reading: it still catches more planted lies and breaks its promise far less often, but mostly by approving much less.
+      With the 12% promise it can prove no group of these applicants is that safe, so it approves almost nothing; the typical pipeline approves about half and loses money.
+      Its calibration error is not better here. This data needs a stronger risk model first.</p></section>`; })() : ""}
     ${S.stress ? `<section class="panel rbox"><div class="rbox-h"><h2>Tested beyond what it was tuned for</h2>
       <p class="muted small">The model, calibration and approval guarantee were fitted under the default conditions and left unchanged. Then the world changed
       underneath it (${S.stress.seeds} runs each). TrustChain has to adapt from reviews and outcomes as they arrive.</p></div>
@@ -682,23 +724,26 @@ async function initResults() {
         <select id="ho" aria-label="Outcome"><option value="">Any outcome</option><option value="default">Not repaid</option><option value="repaid">Repaid</option></select>
         <select id="hf" aria-label="Planted fault"><option value="">Any documents</option><option value="inflated_income">Inflated income</option><option value="forged_statement">Forged statement</option><option value="hidden_debt">Hidden debt</option><option value="hidden_record">Hidden default</option><option value="stale_bureau">Stale bureau</option></select></div>
       <div class="hist"><div class="tablewrap" id="htable"></div><aside class="hdetail" id="hdetail"><p class="muted small">Choose a decision.</p></aside></div></section>
-    ${S.fairness ? (() => { const F = S.fairness.attributes, row = (a, m, l) => `<tr><td>${l}</td><td>${pct(F[a].fixed.gaps[m])}</td><td><b>${pct(F[a].trustchain.gaps[m])}</b></td></tr>`;
+    ${S.fairness ? (() => { const F = S.fairness.attributes, row = (a, m, l) => { const x = F[a].fixed.gaps[m], y = F[a].trustchain.gaps[m];
+        return `<tr><td>${l}</td><td>${y < x ? pct(x) : `<b>${pct(x)}</b>`}</td><td>${y < x ? `<b>${pct(y)}</b>` : pct(y)}</td></tr>`; };
+      const keys = ["approval_rate", "default_rate_approved", "good_applicants_rejected"], all = ["age", "marital"].flatMap(a => keys.map(k => [a, k]));
+      const better = all.filter(([a, k]) => F[a].trustchain.gaps[k] < F[a].fixed.gaps[k]).length;
       return `<section class="panel rbox"><div class="rbox-h"><h2>Fairness</h2><p class="muted small">Largest difference between groups (age bands and marital status). Smaller is fairer.</p></div>
       <div class="tablewrap"><table class="rt"><thead><tr><th>Measure</th><th>Typical pipeline</th><th>TrustChain</th></tr></thead><tbody>
       ${row("age", "approval_rate", "Age: approval rate")}${row("age", "default_rate_approved", "Age: defaults among approved")}${row("age", "good_applicants_rejected", "Age: good applicants turned away")}
       ${row("marital", "approval_rate", "Marital status: approval rate")}${row("marital", "default_rate_approved", "Marital status: defaults among approved")}${row("marital", "good_applicants_rejected", "Marital status: good applicants turned away")}</tbody></table></div>
-      <p class="muted small" style="margin:8px 0 0">Smaller gaps on every measure. Honest caveats: TrustChain is more cautious overall, so it turns away more applicants who would have repaid,
-      and the model uses the dataset's age and marital-status fields; a real deployment should drop marital status and keep monitoring these gaps.</p></section>`; })() : ""}
+      <p class="muted small" style="margin:8px 0 0">Smaller gaps on ${better} of ${all.length} measures${better < all.length ? " (bold marks the smaller gap)" : ""}. Marital status is not used by the risk model;
+      it is kept only so this gap can be measured. TrustChain is more cautious overall, so it turns away more applicants who would have repaid. These gaps should keep being monitored.</p></section>`; })() : ""}
     <section class="panel rbox"><h2>Regulatory fit (India)</h2><p class="muted small" style="margin:2px 0 10px">A prototype, not a certified system, but designed around what Indian regulation asks of AI in lending.</p>
       <div class="tablewrap"><table class="rt hl"><thead><tr><th>Requirement</th><th>Source</th><th>How TrustChain meets it</th></tr></thead><tbody>
-      <tr><td>Fairness and equity</td><td>RBI FREE-AI framework (2025)</td><td>Fairness check by age and marital status</td></tr>
+      <tr><td>Fairness and equity</td><td>RBI FREE-AI framework (2025)</td><td>Marital status kept out of the model; gaps by age and marital status measured</td></tr>
       <tr><td>Accountability</td><td>RBI FREE-AI framework</td><td>Hash-chained ledger of every decision, review and outcome; people decide referred cases</td></tr>
       <tr><td>Understandable by design</td><td>RBI FREE-AI framework</td><td>Evidence graph, quoted lines, plain reasons, what would change the decision</td></tr>
       <tr><td>Safety and resilience</td><td>RBI FREE-AI framework</td><td>Injection guard, verified AI output, approval guarantee, stress tests</td></tr>
       <tr><td>Records kept for audit</td><td>RBI Digital Lending Directions, 2025</td><td>Tamper-evident trace of every decision</td></tr>
       <tr><td>Reasons for rejection</td><td>RBI responsible business conduct rules</td><td>Every rejection lists its reasons and the smallest change that would approve it</td></tr></tbody></table></div></section>
-    <section class="panel rbox"><h2>Impact</h2><p style="margin:4px 0 0;max-width:95ch">About <b>38 fewer bad loans per 1,000 approved</b>, with slightly more profit.
-      Planted lies caught 69% of the time instead of 46%. Every rejected applicant is told why and what would change the answer, and every decision can be traced and verified afterwards.</p></section>
+    <section class="panel rbox"><h2>Impact</h2><p style="margin:4px 0 0;max-width:95ch">About <b>${fewer} fewer bad loans per 1,000 approved</b>, for ${Math.abs(pDiff) < 0.02 ? "about the same" : pDiff > 0 ? "more" : "slightly less"} profit.
+      Planted lies caught ${pct(cT, 0)} of the time instead of ${pct(cF, 0)}. Every rejected applicant is told why and what would change the answer, and every decision can be traced and verified afterwards.</p></section>
     <div class="rgrid">
       <section class="panel rbox"><h2>What is real and what is simulated</h2>
         <p class="small"><b>Real:</b> ${num(S.dataset.loans)} consumer loans from the public CreditScoring dataset, with each applicant's figures and whether the loan was actually repaid. Every outcome is real.</p>

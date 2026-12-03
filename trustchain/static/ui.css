@@ -460,3 +460,4 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
   .trust { grid-template-columns: 1fr; gap: 4px; }
   .sheet { min-height: 0; }
 }
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}

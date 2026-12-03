@@ -12,8 +12,9 @@ from sklearn.model_selection import StratifiedKFold
 NUMERIC = ["income", "expenses", "debt", "assets", "seniority", "age", "amount", "price", "time"]
 CATEGORICAL = {"job": ["fixed", "part-time", "freelance", "other"],
                "records": ["no", "yes"],
-               "home": ["rent", "owner", "private", "parents", "other"],
-               "marital": ["single", "married", "widow", "separated", "divorced"]}
+               "home": ["rent", "owner", "private", "parents", "other"]}
+# Marital status is in the public dataset but deliberately not used: a lending decision should not
+# depend on it (RBI FREE-AI, fairness and equity). Removing it cost almost nothing (see README, Fairness).
 COLUMNS = ([c for n in NUMERIC for c in (n, n + "_missing")] +
            ["free_income", "instalment", "burden", "ltv", "debt_to_income"] +
            [f"{c}={lv}" for c, lvs in CATEGORICAL.items() for lv in lvs])

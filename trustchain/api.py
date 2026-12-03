@@ -2,9 +2,13 @@
 
 import copy
 import json
+import threading
+import time
+import uuid
+from collections import defaultdict, deque
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -19,8 +23,51 @@ from .narrative import explain
 STATIC = store.ROOT / "trustchain" / "static"
 RESULTS = store.RESULTS
 
-app = FastAPI(title="TrustChain AI", version="1.1",
+app = FastAPI(title="TrustChain AI", version="1.2",
               description="Self-auditing decision engine (SNH'26, SNH-AI-05).")
+
+# ---------------------------------------------------------------- basic protection for a public deployment
+# Endpoints that call the LLM provider or change session state are rate-limited per client address,
+# so a public link cannot be used to exhaust the API key. Limits are generous for a person clicking.
+LIMITS = {"/api/check": 30, "/api/copilot": 15, "/api/outcome": 30, "/api/pdf-text": 20, "/api/review": 60,
+          "/api/decide": 30}
+_hits = defaultdict(deque)
+_hits_lock = threading.Lock()
+
+
+@app.middleware("http")
+async def protect(request: Request, call_next):
+    if request.method == "POST":
+        rule = next((p for p in LIMITS if request.url.path.startswith(p)), None)
+        if rule:
+            fwd = request.headers.get("x-forwarded-for", "")
+            who = (fwd.split(",")[0].strip() or (request.client.host if request.client else "?")) + rule
+            now = time.monotonic()
+            with _hits_lock:
+                q = _hits[who]
+                while q and now - q[0] > 60:
+                    q.popleft()
+                if len(q) >= LIMITS[rule]:
+                    return JSONResponse({"detail": "Too many requests from this address; please wait a minute."}, status_code=429)
+                q.append(now)
+        if int(request.headers.get("content-length") or 0) > 9_000_000:
+            return JSONResponse({"detail": "Request too large."}, status_code=413)
+    from .review import current_session
+    sid = request.cookies.get("tc_session") or ""
+    fresh = not (16 <= len(sid) <= 64 and sid.isalnum())
+    if fresh:
+        sid = uuid.uuid4().hex
+    token = current_session.set(sid)
+    try:
+        response = await call_next(request)
+    finally:
+        current_session.reset(token)
+    if fresh:
+        response.set_cookie("tc_session", sid, max_age=7 * 24 * 3600, httponly=True, samesite="lax")
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -52,6 +99,13 @@ def summary():
     c = _json("copilot_eval.json")
     if c:
         s["copilot_eval"] = c["summary"]
+    d = _json("sealed.json")
+    if d:
+        s["sealed"] = {k: d[k] for k in ["seeds", "development_seeds", "engine_fingerprint_sha256", "tests",
+                                         "refer_rate_trustchain_mean", "run_at_utc"]}
+    d = _json("external_lendingclub.json")
+    if d:
+        s["external"] = {k: d[k] for k in ["dataset", "loans", "default_rate", "seeds", "labels", "runs"]}
     for name in ("stress", "benchmark", "fairness", "loadtest"):
         d = _json(f"{name}.json")
         if d:

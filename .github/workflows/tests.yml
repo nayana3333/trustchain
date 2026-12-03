@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LLM_MODE: replay   # no API key in CI: recorded LLM runs are replayed
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit, integration, security and fairness tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Ledger in the repository verifies
+        run: python -c "from trustchain import store; v = store.ledger().verify(); print(v); assert v['valid']"

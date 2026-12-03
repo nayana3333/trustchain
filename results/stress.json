@@ -15,24 +15,24 @@
       "aggregate": {
         "fixed": {
           "approved_default_rate": {
-            "mean": 0.1215,
-            "sd": 0.0067
+            "mean": 0.1084,
+            "sd": 0.0063
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.1736,
-            "sd": 0.0123
+            "mean": 0.1583,
+            "sd": 0.014
           },
           "months_over_target": {
-            "mean": 8.3333,
-            "sd": 2.0548
+            "mean": 7.3333,
+            "sd": 1.2472
           },
           "fault_values_corrected_overall": {
             "mean": 0.3529,
             "sd": 0.0073
           },
           "profit": {
-            "mean": 66283.4,
-            "sd": 5541.1418
+            "mean": 70556.5,
+            "sd": 2158.3152
           },
           "refer_rate": {
             "mean": 0.0,
@@ -41,28 +41,28 @@
         },
         "trustchain": {
           "approved_default_rate": {
-            "mean": 0.0829,
-            "sd": 0.0092
+            "mean": 0.0833,
+            "sd": 0.0101
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.1117,
-            "sd": 0.0247
+            "mean": 0.1123,
+            "sd": 0.0349
           },
           "months_over_target": {
-            "mean": 4,
-            "sd": 2.1602
+            "mean": 4.6667,
+            "sd": 2.4944
           },
           "fault_values_corrected_overall": {
-            "mean": 0.6719,
-            "sd": 0.0139
+            "mean": 0.6729,
+            "sd": 0.0115
           },
           "profit": {
-            "mean": 71662.7333,
-            "sd": 7615.5929
+            "mean": 73359.2333,
+            "sd": 793.5857
           },
           "refer_rate": {
-            "mean": 0.0624,
-            "sd": 0.0131
+            "mean": 0.066,
+            "sd": 0.0068
           }
         }
       }
@@ -78,24 +78,24 @@
       "aggregate": {
         "fixed": {
           "approved_default_rate": {
-            "mean": 0.1144,
-            "sd": 0.0167
+            "mean": 0.105,
+            "sd": 0.0161
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.1643,
-            "sd": 0.0254
+            "mean": 0.155,
+            "sd": 0.0231
           },
           "months_over_target": {
-            "mean": 8.3333,
-            "sd": 0.9428
+            "mean": 7.6667,
+            "sd": 1.2472
           },
           "fault_values_corrected_overall": {
             "mean": 0.3243,
             "sd": 0.0121
           },
           "profit": {
-            "mean": 64990.9,
-            "sd": 9474.1696
+            "mean": 68294.0667,
+            "sd": 9392.3133
           },
           "refer_rate": {
             "mean": 0.0,
@@ -105,27 +105,27 @@
         "trustchain": {
           "approved_default_rate": {
             "mean": 0.0822,
-            "sd": 0.0114
+            "sd": 0.0089
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.0956,
-            "sd": 0.0197
+            "mean": 0.1017,
+            "sd": 0.0254
           },
           "months_over_target": {
-            "mean": 2.3333,
-            "sd": 1.8856
+            "mean": 2.6667,
+            "sd": 1.6997
           },
           "fault_values_corrected_overall": {
-            "mean": 0.6243,
-            "sd": 0.0129
+            "mean": 0.6255,
+            "sd": 0.0101
           },
           "profit": {
-            "mean": 68002.9,
-            "sd": 10953.0709
+            "mean": 68158.5333,
+            "sd": 7493.7371
           },
           "refer_rate": {
-            "mean": 0.0618,
-            "sd": 0.0109
+            "mean": 0.0632,
+            "sd": 0.008
           }
         }
       }
@@ -142,24 +142,24 @@
       "aggregate": {
         "fixed": {
           "approved_default_rate": {
-            "mean": 0.129,
-            "sd": 0.0169
+            "mean": 0.115,
+            "sd": 0.015
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.18,
-            "sd": 0.0228
+            "mean": 0.16,
+            "sd": 0.023
           },
           "months_over_target": {
-            "mean": 10,
-            "sd": 1.633
+            "mean": 9,
+            "sd": 1.4142
           },
           "fault_values_corrected_overall": {
             "mean": 0.5557,
             "sd": 0.0069
           },
           "profit": {
-            "mean": 62313.3,
-            "sd": 8470.4798
+            "mean": 66874.6667,
+            "sd": 7336.563
           },
           "refer_rate": {
             "mean": 0.0,
@@ -168,28 +168,28 @@
         },
         "trustchain": {
           "approved_default_rate": {
-            "mean": 0.0759,
-            "sd": 0.0152
+            "mean": 0.076,
+            "sd": 0.01
           },
           "auto_approved_default_rate_after_shock": {
-            "mean": 0.0948,
-            "sd": 0.0223
+            "mean": 0.0966,
+            "sd": 0.0091
           },
           "months_over_target": {
-            "mean": 2.6667,
-            "sd": 2.0548
+            "mean": 3.3333,
+            "sd": 1.8856
           },
           "fault_values_corrected_overall": {
-            "mean": 0.7427,
-            "sd": 0.0051
+            "mean": 0.7405,
+            "sd": 0.0061
           },
           "profit": {
-            "mean": 75515.8333,
-            "sd": 7673.8065
+            "mean": 77895.9667,
+            "sd": 6589.0279
           },
           "refer_rate": {
-            "mean": 0.0712,
-            "sd": 0.0023
+            "mean": 0.0702,
+            "sd": 0.0083
           }
         }
       }

@@ -10,29 +10,42 @@ All of this happens in a session copy so the recorded results never change; rese
 the session again.
 """
 
+import contextvars
 import copy
 import threading
+from collections import OrderedDict
 
 from . import store
 from .attribution import fact_correct
 from .evidence import directions
 from .ledger import Ledger
 
-_lock = threading.Lock()
-_session = {}
+_lock = threading.RLock()
+# One session per visitor (a browser cookie set by the API), so that on a public link one person's
+# reviews and reported outcomes never change what another person sees. Old sessions are dropped.
+current_session = contextvars.ContextVar("trustchain_session", default="default")
+_sessions = OrderedDict()
+MAX_SESSIONS = 300
 
 
 def _s():
-    if not _session:
-        led = Ledger()
-        led.entries = copy.deepcopy(store.ledger().entries)
-        _session.update({"reliability": store.state()["reliability"].copy(), "ledger": led, "reviewed": {}, "live": {}})
-    return _session
+    sid = current_session.get()
+    with _lock:
+        sess = _sessions.get(sid)
+        if sess is None:
+            led = Ledger()
+            led.entries = copy.deepcopy(store.ledger().entries)
+            sess = {"reliability": store.state()["reliability"].copy(), "ledger": led, "reviewed": {}, "live": {}}
+            _sessions[sid] = sess
+            while len(_sessions) > MAX_SESSIONS:
+                _sessions.popitem(last=False)
+        _sessions.move_to_end(sid)
+        return sess
 
 
 def reset():
     with _lock:
-        _session.clear()
+        _sessions.pop(current_session.get(), None)
     return {"ok": True}
 
 

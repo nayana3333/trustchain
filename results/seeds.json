@@ -3,32 +3,32 @@
   "aggregate": {
     "fixed": {
       "profit": {
-        "mean": 66408.98,
-        "sd": 6828.2404
+        "mean": 68273.14,
+        "sd": 12380.8934
       },
       "approved_default_rate": {
-        "mean": 0.1163,
-        "sd": 0.0068
+        "mean": 0.1083,
+        "sd": 0.0158
       },
       "auto_approved_default_rate_after_shock": {
-        "mean": 0.1633,
-        "sd": 0.0195
+        "mean": 0.1541,
+        "sd": 0.0283
       },
       "months_over_target": {
-        "mean": 8.4,
-        "sd": 1.0198
+        "mean": 7.6,
+        "sd": 2.4166
       },
       "refer_rate": {
         "mean": 0.0,
         "sd": 0.0
       },
       "final_approve_rate": {
-        "mean": 0.5098,
-        "sd": 0.0351
+        "mean": 0.4757,
+        "sd": 0.0431
       },
       "ece": {
-        "mean": 0.0491,
-        "sd": 0.0129
+        "mean": 0.0524,
+        "sd": 0.0116
       },
       "fault_values_corrected_overall": {
         "mean": 0.4573,
@@ -37,136 +37,136 @@
     },
     "no_learning": {
       "profit": {
-        "mean": 69991.94,
-        "sd": 6508.0094
+        "mean": 71221.56,
+        "sd": 8750.5016
       },
       "approved_default_rate": {
-        "mean": 0.0864,
-        "sd": 0.0226
+        "mean": 0.0865,
+        "sd": 0.0186
       },
       "auto_approved_default_rate_after_shock": {
-        "mean": 0.119,
-        "sd": 0.0394
+        "mean": 0.1222,
+        "sd": 0.0308
       },
       "months_over_target": {
-        "mean": 5,
-        "sd": 3.4059
+        "mean": 5.8,
+        "sd": 2.3152
       },
       "refer_rate": {
-        "mean": 0.0733,
-        "sd": 0.0109
+        "mean": 0.0748,
+        "sd": 0.0057
       },
       "final_approve_rate": {
-        "mean": 0.4037,
-        "sd": 0.0748
+        "mean": 0.4028,
+        "sd": 0.043
       },
       "ece": {
-        "mean": 0.0639,
-        "sd": 0.0262
+        "mean": 0.0636,
+        "sd": 0.0263
       },
       "fault_values_corrected_overall": {
         "mean": 0.4828,
         "sd": 0.0049
       },
       "fixed_best_profit_at_same_default_rate": {
-        "mean": 64865.06,
-        "sd": 7798.6632
+        "mean": 64059.08,
+        "sd": 4764.0486
       },
       "profit_vs_fixed_at_same_risk": {
-        "mean": 5126.88,
-        "sd": 5332.3163
+        "mean": 7162.48,
+        "sd": 4815.4168
       }
     },
     "no_provenance": {
       "profit": {
-        "mean": 67203.94,
-        "sd": 5755.5172
+        "mean": 65132.04,
+        "sd": 12335.1679
       },
       "approved_default_rate": {
-        "mean": 0.0754,
-        "sd": 0.0151
+        "mean": 0.0707,
+        "sd": 0.0125
       },
       "auto_approved_default_rate_after_shock": {
-        "mean": 0.1043,
-        "sd": 0.0334
+        "mean": 0.1035,
+        "sd": 0.0276
       },
       "months_over_target": {
-        "mean": 4.2,
-        "sd": 2.6382
+        "mean": 4.4,
+        "sd": 1.8547
       },
       "refer_rate": {
-        "mean": 0.1082,
-        "sd": 0.0119
+        "mean": 0.1064,
+        "sd": 0.0112
       },
       "final_approve_rate": {
-        "mean": 0.3783,
-        "sd": 0.047
+        "mean": 0.3564,
+        "sd": 0.0534
       },
       "ece": {
-        "mean": 0.0417,
-        "sd": 0.016
+        "mean": 0.0386,
+        "sd": 0.0037
       },
       "fault_values_corrected_overall": {
         "mean": 0.5609,
         "sd": 0.0131
       },
       "fixed_best_profit_at_same_default_rate": {
-        "mean": 62167.42,
-        "sd": 7798.3037
+        "mean": 60403.32,
+        "sd": 6861.3723
       },
       "profit_vs_fixed_at_same_risk": {
-        "mean": 5036.52,
-        "sd": 7844.2456
+        "mean": 4728.72,
+        "sd": 8811.672
       }
     },
     "trustchain": {
       "profit": {
-        "mean": 69324.92,
-        "sd": 5944.1412
+        "mean": 68492.52,
+        "sd": 10083.6411
       },
       "approved_default_rate": {
-        "mean": 0.0777,
-        "sd": 0.0128
+        "mean": 0.0741,
+        "sd": 0.0142
       },
       "auto_approved_default_rate_after_shock": {
-        "mean": 0.101,
-        "sd": 0.0237
+        "mean": 0.1017,
+        "sd": 0.0209
       },
       "months_over_target": {
-        "mean": 3.8,
-        "sd": 1.7205
+        "mean": 4.2,
+        "sd": 1.4697
       },
       "refer_rate": {
-        "mean": 0.0614,
-        "sd": 0.0106
+        "mean": 0.0612,
+        "sd": 0.0105
       },
       "final_approve_rate": {
-        "mean": 0.3805,
-        "sd": 0.0488
+        "mean": 0.366,
+        "sd": 0.0558
       },
       "ece": {
-        "mean": 0.0425,
-        "sd": 0.0146
+        "mean": 0.0402,
+        "sd": 0.0075
       },
       "fault_values_corrected_overall": {
-        "mean": 0.6905,
-        "sd": 0.012
+        "mean": 0.701,
+        "sd": 0.0107
       },
       "fixed_best_profit_at_same_default_rate": {
-        "mean": 62867.46,
-        "sd": 8231.0838
+        "mean": 61586.4,
+        "sd": 6414.3384
       },
       "profit_vs_fixed_at_same_risk": {
-        "mean": 6457.46,
-        "sd": 11481.1184
+        "mean": 6906.12,
+        "sd": 6719.2683
       }
     }
   },
   "trustchain_profit_wins": {
     "fixed": 3,
     "no_learning": 2,
-    "no_provenance": 3,
-    "fixed_at_same_risk": 3
+    "no_provenance": 5,
+    "fixed_at_same_risk": 4
   },
   "attribution_precision": [
     1.0,
@@ -179,50 +179,50 @@
     {
       "seed": 1,
       "fixed": {
-        "profit": 57951.3,
-        "approved_default_rate": 0.1179,
-        "auto_approved_default_rate_after_shock": 0.1596,
+        "profit": 52382.6,
+        "approved_default_rate": 0.1165,
+        "auto_approved_default_rate_after_shock": 0.1583,
         "months_over_target": 8,
         "refer_rate": 0.0,
-        "final_approve_rate": 0.4476,
-        "ece": 0.0539,
+        "final_approve_rate": 0.4222,
+        "ece": 0.0601,
         "fault_values_corrected_overall": 0.4418
       },
       "no_learning": {
-        "profit": 66055.1,
-        "approved_default_rate": 0.1186,
-        "auto_approved_default_rate_after_shock": 0.1718,
-        "months_over_target": 9,
-        "refer_rate": 0.0909,
-        "final_approve_rate": 0.5052,
-        "ece": 0.1047,
+        "profit": 64411.6,
+        "approved_default_rate": 0.104,
+        "auto_approved_default_rate_after_shock": 0.151,
+        "months_over_target": 8,
+        "refer_rate": 0.0802,
+        "final_approve_rate": 0.4198,
+        "ece": 0.1033,
         "fault_values_corrected_overall": 0.4795,
-        "fixed_best_profit_at_same_default_rate": 61856.5,
-        "profit_vs_fixed_at_same_risk": 4198.6
+        "fixed_best_profit_at_same_default_rate": 58340.8,
+        "profit_vs_fixed_at_same_risk": 6070.8
       },
       "no_provenance": {
-        "profit": 69922.0,
-        "approved_default_rate": 0.0933,
-        "auto_approved_default_rate_after_shock": 0.1403,
-        "months_over_target": 7,
-        "refer_rate": 0.1226,
-        "final_approve_rate": 0.4381,
-        "ece": 0.0708,
+        "profit": 58339.1,
+        "approved_default_rate": 0.0846,
+        "auto_approved_default_rate_after_shock": 0.1318,
+        "months_over_target": 6,
+        "refer_rate": 0.1036,
+        "final_approve_rate": 0.3563,
+        "ece": 0.0419,
         "fault_values_corrected_overall": 0.5407,
-        "fixed_best_profit_at_same_default_rate": 55920.7,
-        "profit_vs_fixed_at_same_risk": 14001.3
+        "fixed_best_profit_at_same_default_rate": 50937.9,
+        "profit_vs_fixed_at_same_risk": 7401.2
       },
       "trustchain": {
-        "profit": 77444.0,
-        "approved_default_rate": 0.0898,
-        "auto_approved_default_rate_after_shock": 0.1199,
+        "profit": 63503.6,
+        "approved_default_rate": 0.0881,
+        "auto_approved_default_rate_after_shock": 0.1223,
         "months_over_target": 5,
-        "refer_rate": 0.0587,
-        "final_approve_rate": 0.4417,
-        "ece": 0.071,
-        "fault_values_corrected_overall": 0.6942,
-        "fixed_best_profit_at_same_default_rate": 55920.7,
-        "profit_vs_fixed_at_same_risk": 21523.3
+        "refer_rate": 0.0655,
+        "final_approve_rate": 0.3786,
+        "ece": 0.0536,
+        "fault_values_corrected_overall": 0.6831,
+        "fixed_best_profit_at_same_default_rate": 51319.5,
+        "profit_vs_fixed_at_same_risk": 12184.1
       },
       "attribution_precision": 1.0,
       "alerts": [
@@ -247,14 +247,6 @@
         {
           "month": 4,
           "kind": "label_shift"
-        },
-        {
-          "month": 4,
-          "kind": "source_reliability",
-          "key": [
-            "application_form",
-            "income"
-          ]
         },
         {
           "month": 4,
@@ -275,11 +267,20 @@
           ]
         },
         {
-          "month": 13,
+          "month": 10,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
             "debt",
+            "lower"
+          ]
+        },
+        {
+          "month": 13,
+          "kind": "source_reliability",
+          "key": [
+            "employer",
+            "income",
             "lower"
           ]
         }
@@ -288,50 +289,50 @@
     {
       "seed": 2,
       "fixed": {
-        "profit": 78008.9,
-        "approved_default_rate": 0.1053,
-        "auto_approved_default_rate_after_shock": 0.1429,
-        "months_over_target": 7,
+        "profit": 88692.9,
+        "approved_default_rate": 0.078,
+        "auto_approved_default_rate_after_shock": 0.1069,
+        "months_over_target": 3,
         "refer_rate": 0.0,
-        "final_approve_rate": 0.5353,
-        "ece": 0.0342,
+        "final_approve_rate": 0.4476,
+        "ece": 0.0393,
         "fault_values_corrected_overall": 0.4818
       },
       "no_learning": {
-        "profit": 77560.9,
-        "approved_default_rate": 0.0586,
-        "auto_approved_default_rate_after_shock": 0.0718,
-        "months_over_target": 1,
-        "refer_rate": 0.0579,
-        "final_approve_rate": 0.3456,
-        "ece": 0.0466,
+        "profit": 79579.6,
+        "approved_default_rate": 0.065,
+        "auto_approved_default_rate_after_shock": 0.0868,
+        "months_over_target": 3,
+        "refer_rate": 0.0643,
+        "final_approve_rate": 0.3845,
+        "ece": 0.0374,
         "fault_values_corrected_overall": 0.477,
-        "fixed_best_profit_at_same_default_rate": 72093.9,
-        "profit_vs_fixed_at_same_risk": 5467.0
+        "fixed_best_profit_at_same_default_rate": 67344.1,
+        "profit_vs_fixed_at_same_risk": 12235.5
       },
       "no_provenance": {
-        "profit": 73341.2,
-        "approved_default_rate": 0.0534,
-        "auto_approved_default_rate_after_shock": 0.0526,
-        "months_over_target": 0,
-        "refer_rate": 0.0988,
-        "final_approve_rate": 0.3417,
-        "ece": 0.0297,
+        "profit": 80580.6,
+        "approved_default_rate": 0.0548,
+        "auto_approved_default_rate_after_shock": 0.066,
+        "months_over_target": 2,
+        "refer_rate": 0.1151,
+        "final_approve_rate": 0.3837,
+        "ece": 0.0386,
         "fault_values_corrected_overall": 0.5758,
-        "fixed_best_profit_at_same_default_rate": 71800.2,
-        "profit_vs_fixed_at_same_risk": 1541.0
+        "fixed_best_profit_at_same_default_rate": 67112.4,
+        "profit_vs_fixed_at_same_risk": 13468.2
       },
       "trustchain": {
-        "profit": 71427.0,
-        "approved_default_rate": 0.0576,
-        "auto_approved_default_rate_after_shock": 0.0627,
-        "months_over_target": 1,
-        "refer_rate": 0.0599,
-        "final_approve_rate": 0.3444,
-        "ece": 0.0356,
-        "fault_values_corrected_overall": 0.6712,
-        "fixed_best_profit_at_same_default_rate": 71800.2,
-        "profit_vs_fixed_at_same_risk": -373.2
+        "profit": 81301.4,
+        "approved_default_rate": 0.0585,
+        "auto_approved_default_rate_after_shock": 0.0723,
+        "months_over_target": 2,
+        "refer_rate": 0.0683,
+        "final_approve_rate": 0.3865,
+        "ece": 0.0421,
+        "fault_values_corrected_overall": 0.696,
+        "fixed_best_profit_at_same_default_rate": 67112.4,
+        "profit_vs_fixed_at_same_risk": 14189.0
       },
       "attribution_precision": 1.0,
       "alerts": [
@@ -362,11 +363,7 @@
           ]
         },
         {
-          "month": 10,
-          "kind": "label_shift"
-        },
-        {
-          "month": 10,
+          "month": 9,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
@@ -375,7 +372,11 @@
           ]
         },
         {
-          "month": 11,
+          "month": 10,
+          "kind": "label_shift"
+        },
+        {
+          "month": 12,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
@@ -397,50 +398,50 @@
     {
       "seed": 3,
       "fixed": {
-        "profit": 61750.0,
-        "approved_default_rate": 0.125,
-        "auto_approved_default_rate_after_shock": 0.1928,
+        "profit": 62092.8,
+        "approved_default_rate": 0.1193,
+        "auto_approved_default_rate_after_shock": 0.186,
         "months_over_target": 10,
         "refer_rate": 0.0,
-        "final_approve_rate": 0.4952,
-        "ece": 0.0651,
+        "final_approve_rate": 0.4556,
+        "ece": 0.0621,
         "fault_values_corrected_overall": 0.4473
       },
       "no_learning": {
-        "profit": 65787.2,
-        "approved_default_rate": 0.1029,
-        "auto_approved_default_rate_after_shock": 0.159,
+        "profit": 60649.7,
+        "approved_default_rate": 0.112,
+        "auto_approved_default_rate_after_shock": 0.1663,
         "months_over_target": 9,
-        "refer_rate": 0.0766,
-        "final_approve_rate": 0.4242,
-        "ece": 0.0841,
+        "refer_rate": 0.079,
+        "final_approve_rate": 0.4393,
+        "ece": 0.0853,
         "fault_values_corrected_overall": 0.4853,
-        "fixed_best_profit_at_same_default_rate": 51786.9,
-        "profit_vs_fixed_at_same_risk": 14000.3
+        "fixed_best_profit_at_same_default_rate": 61761.0,
+        "profit_vs_fixed_at_same_risk": -1111.3
       },
       "no_provenance": {
-        "profit": 62946.8,
-        "approved_default_rate": 0.0912,
-        "auto_approved_default_rate_after_shock": 0.1406,
+        "profit": 64609.2,
+        "approved_default_rate": 0.0857,
+        "auto_approved_default_rate_after_shock": 0.1376,
         "months_over_target": 7,
-        "refer_rate": 0.123,
-        "final_approve_rate": 0.4091,
-        "ece": 0.0441,
+        "refer_rate": 0.1206,
+        "final_approve_rate": 0.3889,
+        "ece": 0.0429,
         "fault_values_corrected_overall": 0.5747,
-        "fixed_best_profit_at_same_default_rate": 50465.0,
-        "profit_vs_fixed_at_same_risk": 12481.8
+        "fixed_best_profit_at_same_default_rate": 56227.2,
+        "profit_vs_fixed_at_same_risk": 8382.0
       },
       "trustchain": {
-        "profit": 67486.2,
-        "approved_default_rate": 0.092,
-        "auto_approved_default_rate_after_shock": 0.1304,
+        "profit": 65160.1,
+        "approved_default_rate": 0.0907,
+        "auto_approved_default_rate_after_shock": 0.128,
         "months_over_target": 6,
-        "refer_rate": 0.0802,
-        "final_approve_rate": 0.4139,
-        "ece": 0.0411,
-        "fault_values_corrected_overall": 0.698,
-        "fixed_best_profit_at_same_default_rate": 50465.0,
-        "profit_vs_fixed_at_same_risk": 17021.2
+        "refer_rate": 0.0738,
+        "final_approve_rate": 0.3893,
+        "ece": 0.0331,
+        "fault_values_corrected_overall": 0.7093,
+        "fixed_best_profit_at_same_default_rate": 61761.0,
+        "profit_vs_fixed_at_same_risk": 3399.1
       },
       "attribution_precision": 1.0,
       "alerts": [
@@ -480,24 +481,7 @@
           ]
         },
         {
-          "month": 6,
-          "kind": "source_reliability",
-          "key": [
-            "employer",
-            "income"
-          ]
-        },
-        {
-          "month": 6,
-          "kind": "source_reliability",
-          "key": [
-            "employer",
-            "income",
-            "lower"
-          ]
-        },
-        {
-          "month": 7,
+          "month": 9,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
@@ -506,7 +490,7 @@
           ]
         },
         {
-          "month": 8,
+          "month": 9,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
@@ -519,15 +503,15 @@
           "kind": "label_shift"
         },
         {
-          "month": 12,
-          "kind": "outcome_drift"
-        },
-        {
           "month": 13,
           "kind": "outcome_drift"
         },
         {
           "month": 16,
+          "kind": "outcome_drift"
+        },
+        {
+          "month": 18,
           "kind": "outcome_drift"
         }
       ]
@@ -535,53 +519,61 @@
     {
       "seed": 4,
       "fixed": {
-        "profit": 68612.6,
-        "approved_default_rate": 0.1126,
-        "auto_approved_default_rate_after_shock": 0.1433,
+        "profit": 74455.8,
+        "approved_default_rate": 0.1074,
+        "auto_approved_default_rate_after_shock": 0.1414,
         "months_over_target": 8,
         "refer_rate": 0.0,
-        "final_approve_rate": 0.5286,
-        "ece": 0.0586,
+        "final_approve_rate": 0.521,
+        "ece": 0.0631,
         "fault_values_corrected_overall": 0.4427
       },
       "no_learning": {
-        "profit": 78060.9,
-        "approved_default_rate": 0.0875,
-        "auto_approved_default_rate_after_shock": 0.1036,
-        "months_over_target": 4,
-        "refer_rate": 0.0738,
-        "final_approve_rate": 0.4488,
-        "ece": 0.0491,
+        "profit": 83288.1,
+        "approved_default_rate": 0.0824,
+        "auto_approved_default_rate_after_shock": 0.1053,
+        "months_over_target": 5,
+        "refer_rate": 0.0766,
+        "final_approve_rate": 0.4429,
+        "ece": 0.0527,
         "fault_values_corrected_overall": 0.4811,
-        "fixed_best_profit_at_same_default_rate": 73326.3,
-        "profit_vs_fixed_at_same_risk": 4734.6
+        "fixed_best_profit_at_same_default_rate": 71597.6,
+        "profit_vs_fixed_at_same_risk": 11690.5
       },
       "no_provenance": {
-        "profit": 71682.8,
-        "approved_default_rate": 0.0724,
-        "auto_approved_default_rate_after_shock": 0.088,
+        "profit": 75942.4,
+        "approved_default_rate": 0.0675,
+        "auto_approved_default_rate_after_shock": 0.0833,
         "months_over_target": 3,
-        "refer_rate": 0.1,
-        "final_approve_rate": 0.3944,
-        "ece": 0.0385,
+        "refer_rate": 0.1048,
+        "final_approve_rate": 0.3996,
+        "ece": 0.0371,
         "fault_values_corrected_overall": 0.5573,
-        "fixed_best_profit_at_same_default_rate": 66929.0,
-        "profit_vs_fixed_at_same_risk": 4753.8
+        "fixed_best_profit_at_same_default_rate": 69315.5,
+        "profit_vs_fixed_at_same_risk": 6626.9
       },
       "trustchain": {
-        "profit": 70956.6,
-        "approved_default_rate": 0.0792,
-        "auto_approved_default_rate_after_shock": 0.0905,
-        "months_over_target": 4,
-        "refer_rate": 0.0472,
-        "final_approve_rate": 0.396,
-        "ece": 0.0334,
-        "fault_values_corrected_overall": 0.6836,
-        "fixed_best_profit_at_same_default_rate": 66929.0,
-        "profit_vs_fixed_at_same_risk": 4027.6
+        "profit": 78460.8,
+        "approved_default_rate": 0.076,
+        "auto_approved_default_rate_after_shock": 0.0878,
+        "months_over_target": 5,
+        "refer_rate": 0.0452,
+        "final_approve_rate": 0.4179,
+        "ece": 0.0383,
+        "fault_values_corrected_overall": 0.7035,
+        "fixed_best_profit_at_same_default_rate": 69315.5,
+        "profit_vs_fixed_at_same_risk": 9145.3
       },
       "attribution_precision": 1.0,
       "alerts": [
+        {
+          "month": 3,
+          "kind": "source_reliability",
+          "key": [
+            "application_form",
+            "income"
+          ]
+        },
         {
           "month": 3,
           "kind": "source_reliability",
@@ -601,28 +593,11 @@
           ]
         },
         {
-          "month": 7,
-          "kind": "source_reliability",
-          "key": [
-            "application_form",
-            "income"
-          ]
-        },
-        {
           "month": 8,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
             "records",
-            "lower"
-          ]
-        },
-        {
-          "month": 10,
-          "kind": "source_reliability",
-          "key": [
-            "credit_bureau",
-            "debt",
             "lower"
           ]
         },
@@ -633,56 +608,83 @@
         {
           "month": 11,
           "kind": "outcome_drift"
+        },
+        {
+          "month": 11,
+          "kind": "source_reliability",
+          "key": [
+            "bank_statement",
+            "income",
+            "higher"
+          ]
+        },
+        {
+          "month": 13,
+          "kind": "source_reliability",
+          "key": [
+            "credit_bureau",
+            "debt",
+            "higher"
+          ]
+        },
+        {
+          "month": 13,
+          "kind": "source_reliability",
+          "key": [
+            "credit_bureau",
+            "debt",
+            "lower"
+          ]
         }
       ]
     },
     {
       "seed": 5,
       "fixed": {
-        "profit": 65722.1,
-        "approved_default_rate": 0.1207,
-        "auto_approved_default_rate_after_shock": 0.1777,
+        "profit": 63741.6,
+        "approved_default_rate": 0.1201,
+        "auto_approved_default_rate_after_shock": 0.1779,
         "months_over_target": 9,
         "refer_rate": 0.0,
-        "final_approve_rate": 0.5425,
-        "ece": 0.0337,
+        "final_approve_rate": 0.5321,
+        "ece": 0.0373,
         "fault_values_corrected_overall": 0.4727
       },
       "no_learning": {
-        "profit": 62495.6,
-        "approved_default_rate": 0.0646,
-        "auto_approved_default_rate_after_shock": 0.0886,
-        "months_over_target": 2,
-        "refer_rate": 0.0671,
-        "final_approve_rate": 0.2948,
-        "ece": 0.0351,
+        "profit": 68178.8,
+        "approved_default_rate": 0.0691,
+        "auto_approved_default_rate_after_shock": 0.1014,
+        "months_over_target": 4,
+        "refer_rate": 0.0738,
+        "final_approve_rate": 0.3274,
+        "ece": 0.0391,
         "fault_values_corrected_overall": 0.4909,
-        "fixed_best_profit_at_same_default_rate": 65261.7,
-        "profit_vs_fixed_at_same_risk": -2766.1
+        "fixed_best_profit_at_same_default_rate": 61251.9,
+        "profit_vs_fixed_at_same_risk": 6926.9
       },
       "no_provenance": {
-        "profit": 58126.9,
-        "approved_default_rate": 0.0669,
-        "auto_approved_default_rate_after_shock": 0.1,
+        "profit": 46188.9,
+        "approved_default_rate": 0.061,
+        "auto_approved_default_rate_after_shock": 0.0987,
         "months_over_target": 4,
-        "refer_rate": 0.0968,
-        "final_approve_rate": 0.3083,
-        "ece": 0.0254,
+        "refer_rate": 0.0881,
+        "final_approve_rate": 0.2536,
+        "ece": 0.0325,
         "fault_values_corrected_overall": 0.5559,
-        "fixed_best_profit_at_same_default_rate": 65722.2,
-        "profit_vs_fixed_at_same_risk": -7595.3
+        "fixed_best_profit_at_same_default_rate": 58423.6,
+        "profit_vs_fixed_at_same_risk": -12234.7
       },
       "trustchain": {
-        "profit": 59310.8,
-        "approved_default_rate": 0.0699,
-        "auto_approved_default_rate_after_shock": 0.1015,
+        "profit": 54036.7,
+        "approved_default_rate": 0.057,
+        "auto_approved_default_rate_after_shock": 0.0983,
         "months_over_target": 3,
-        "refer_rate": 0.0611,
-        "final_approve_rate": 0.3063,
-        "ece": 0.0316,
-        "fault_values_corrected_overall": 0.7055,
-        "fixed_best_profit_at_same_default_rate": 69222.4,
-        "profit_vs_fixed_at_same_risk": -9911.6
+        "refer_rate": 0.0532,
+        "final_approve_rate": 0.2575,
+        "ece": 0.0337,
+        "fault_values_corrected_overall": 0.7133,
+        "fixed_best_profit_at_same_default_rate": 58423.6,
+        "profit_vs_fixed_at_same_risk": -4386.9
       },
       "attribution_precision": 1.0,
       "alerts": [
@@ -698,8 +700,8 @@
           "month": 4,
           "kind": "source_reliability",
           "key": [
-            "application_form",
-            "income",
+            "credit_bureau",
+            "debt",
             "higher"
           ]
         },
@@ -715,18 +717,9 @@
           "month": 5,
           "kind": "source_reliability",
           "key": [
-            "credit_bureau",
-            "debt",
-            "higher"
-          ]
-        },
-        {
-          "month": 6,
-          "kind": "source_reliability",
-          "key": [
             "application_form",
-            "records",
-            "lower"
+            "income",
+            "higher"
           ]
         },
         {
@@ -739,7 +732,16 @@
           ]
         },
         {
-          "month": 10,
+          "month": 9,
+          "kind": "source_reliability",
+          "key": [
+            "application_form",
+            "records",
+            "lower"
+          ]
+        },
+        {
+          "month": 9,
           "kind": "source_reliability",
           "key": [
             "credit_bureau",
@@ -750,10 +752,6 @@
         {
           "month": 11,
           "kind": "label_shift"
-        },
-        {
-          "month": 13,
-          "kind": "outcome_drift"
         }
       ]
     }

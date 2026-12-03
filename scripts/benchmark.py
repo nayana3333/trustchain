@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 
 from trustchain import store  # noqa: E402
-from trustchain.data import Scenario, load_loans, make_sources, render_documents, split_loans  # noqa: E402
+from trustchain.data import load_loans, make_sources, render_documents, split_loans  # noqa: E402
 from trustchain.engine import decide  # noqa: E402
 from trustchain.ledger import Ledger  # noqa: E402
 

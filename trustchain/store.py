@@ -22,8 +22,10 @@ def config():
 @lru_cache
 def state():
     try:
+        # state.pkl is produced by scripts/run_eval.py inside this repository; the app never loads
+        # pickles from users, so deserialising it is safe.
         with open(RESULTS / "state.pkl", "rb") as fh:
-            return pickle.load(fh)
+            return pickle.load(fh)  # nosec B301
     except Exception as exc:  # usually a scikit-learn version mismatch
         raise RuntimeError("Could not load results/state.pkl. Install the versions in requirements.txt, "
                            "or rebuild it with: python scripts/run_eval.py") from exc

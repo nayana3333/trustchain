@@ -18,7 +18,9 @@ def upper_bound(k, n, confidence):
     return float(beta.ppf(confidence, k + 1, n - k)) if k < n else 1.0
 
 
-def thresholds(scores, outcomes, target_default, max_good_rejected, confidence, min_n=40):
+def thresholds(scores, outcomes, target_default, max_good_rejected, confidence, min_n=100):
+    """min_n: the fixed sequence starts at the first threshold that approves at least min_n calibration
+    loans, so one unlucky handful of the very safest-looking loans cannot shut approvals off."""
     s = np.asarray(scores, float)
     y = np.asarray(outcomes, int)
     grid = np.unique(np.round(np.quantile(s, np.linspace(0.01, 0.99, 99)), 4)) if len(s) else np.array([])

@@ -36,7 +36,7 @@ FORM = [  # key, label, kind, options/placeholder
     ("job", "Job type", "select", ["fixed", "part-time", "freelance", "other"]),
     ("seniority", "Years with current employer", "number", "5"),
     ("home", "Home", "select", ["owner", "rent", "parents", "private", "other"]),
-    ("marital", "Marital status", "select", ["married", "single", "separated", "widow", "divorced"]),
+    ("marital", "Marital status (recorded, not used to decide)", "select", ["married", "single", "separated", "widow", "divorced"]),
     ("age", "Age", "number", "35"),
     ("records", "Any previous loan default?", "select", ["no", "yes"]),
 ]
@@ -97,7 +97,7 @@ def check(form, documents, applicant_id=None):
         if v in (None, ""):
             continue
         clean_form[k] = _num(v) if kind == "number" else str(v).strip().lower()
-    aid = (applicant_id or "NEW-" + hashlib.sha1(json.dumps([clean_form, documents], sort_keys=True).encode())
+    aid = (applicant_id or "NEW-" + hashlib.sha256(json.dumps([clean_form, documents], sort_keys=True).encode())
            .hexdigest()[:6].upper())[:24]
     docs = {"application_form": form_lines(aid, clean_form)}
     for s in DOCS:

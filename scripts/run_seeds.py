@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from trustchain.data import Scenario, load_loans, replay, split_loans  # noqa: E402
 from trustchain.engine import load_config  # noqa: E402
-from trustchain.metrics import attribution_quality, fixed_frontier, frontier_curve, summarize  # noqa: E402
+from trustchain.metrics import attribution_quality, fixed_frontier, summarize  # noqa: E402
 from trustchain.model import RiskModel  # noqa: E402
 from trustchain.simulate import run_all  # noqa: E402
 

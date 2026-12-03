@@ -123,10 +123,15 @@ def chat(messages, model=None, json_mode=False, temperature=0.0, max_tokens=1200
                       "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "model": model,
                       "cost_usd": round(cost(model, usage), 7)}
             with _lock:
-                cache[k] = {"key": k, "result": result}
-                CACHE.parent.mkdir(exist_ok=True)
-                with CACHE.open("a", encoding="utf-8") as fh:
-                    fh.write(json.dumps({"key": k, "result": result}) + "\n")
+                # On a public server (LLM_CACHE_WRITE=0) new calls are kept in memory only, and only a bounded
+                # number of them, so visitors' documents are never written to disk and the cache cannot grow forever.
+                if os.getenv("LLM_CACHE_WRITE", "1") != "0":
+                    cache[k] = {"key": k, "result": result}
+                    CACHE.parent.mkdir(exist_ok=True)
+                    with CACHE.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps({"key": k, "result": result}) + "\n")
+                elif len(cache) < 20000:
+                    cache[k] = {"key": k, "result": result}
             return {**result, "origin": "live"}
         except httpx.HTTPStatusError as exc:
             last = f"HTTP {exc.response.status_code}: {exc.response.text[:200]}"

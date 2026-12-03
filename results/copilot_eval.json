@@ -1,35 +1,49 @@
 {
  "summary": {
   "questions": 10,
-  "correct_tool": 9,
-  "correct_answer": 9,
-  "fully_correct": 9,
+  "correct_tool": 10,
+  "correct_answer": 10,
+  "fully_correct": 10,
   "citations_grounded": 10,
-  "tokens_mean": 2627,
-  "llm_calls_mean": 2.33,
-  "end_to_end_ms_p50": 9897.9,
-  "end_to_end_ms_max": 60533.342123031616,
-  "cost_usd_total": 0.004056,
-  "model": null
+  "tokens_mean": 2397.9,
+  "llm_calls_mean": 2.2,
+  "end_to_end_ms_p50": 1507.65,
+  "end_to_end_ms_max": 10000.3,
+  "cost_usd_total": 0.004123,
+  "model": "openai/gpt-oss-120b"
  },
  "runs": [
   {
    "question": "Why did applicant A00009 get the decision it got?",
-   "answer": "ERROR Groq call failed: ConnectError",
-   "steps": [],
-   "usage": {},
-   "end_to_end_ms": 60533.342123031616,
-   "cost_usd": 0,
-   "llm_calls": 0,
+   "answer": "Applicant\u202fA00009 was initially referred because the engine detected an unresolved conflict in the income field: the bank statement reported 127 while the application form reported 234. The policy (P5) requires independent proof for income when sources disagree, and this requirement was not met, so the decision was escalated to a human who ultimately approved the loan. The predicted default risk was very low (0.45\u202f%).",
+   "steps": [
+    {
+     "tool": "get_decision",
+     "args": {
+      "applicant_id": "A00009"
+     },
+     "result_preview": "{\"applicant_id\": \"A00009\", \"month\": 1, \"decision\": \"REFER\", \"final\": {\"decision\": \"APPROVE\", \"decided_by\": \"human\", \"human\": \"APPROVE\"}, \"p_default\": 0.0045, \"reasons\": [\"Expected default risk 0.5% (averaged over the competing versions of the evidence) is below the approval line 20.0%.\", \"P5 Income "
+    }
+   ],
+   "usage": {
+    "completion_tokens": 127,
+    "total_tokens": 2092,
+    "prompt_tokens": 1965
+   },
+   "llm_calls": 2,
+   "llm_latency_ms": 2949.9,
+   "end_to_end_ms": 3004.4,
+   "cost_usd": 0.000371,
+   "model": "openai/gpt-oss-120b",
    "expected_tool": "get_decision",
-   "tool_ok": false,
-   "content_ok": false,
+   "tool_ok": true,
+   "content_ok": true,
    "citations_grounded": true,
    "ledger_numbers_cited": []
   },
   {
    "question": "Applicant A00993 defaulted after approval. What caused the wrong approval?",
-   "answer": "The approval was wrong because the application form incorrectly reported that the applicant had no prior records, when in fact they did. This evidence error flipped the decision, and a counterfactual run shows the loan would have been referred instead of approved. ledger #1464 (decision) and ledger #2118 (attribution) document this cause.",
+   "answer": "The wrong approval was caused by an evidence error: the application form incorrectly reported that the applicant had no prior records, when in fact they did, and this mistake flipped the decision from REFER to APPROVE (ledger #2128).",
    "steps": [
     {
      "tool": "find_decisions",
@@ -42,38 +56,32 @@
       "decision": "APPROVE",
       "outcome": "default"
      },
-     "result_preview": "{\"total\": 59, \"rows\": [{\"applicant_id\": \"A00022\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"outcome\": \"default\", \"cause\": \"accepted_risk\", \"decision_ledger_index\": 25, \"attribution_ledger_index\": 480}, {\"applicant_id\": \"A00073\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.17, \"out"
-    },
-    {
-     "tool": "find_decisions",
-     "args": "{\"applicant_id\":\"A00993\",\"decision\":\"APPROVE\",\"outcome\":\"default\"}",
-     "result_preview": "{\"error\": \"TypeError: find_decisions() got an unexpected keyword argument 'applicant_id'\"}"
+     "result_preview": "{\"total\": 62, \"rows\": [{\"applicant_id\": \"A00022\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.1772, \"outcome\": \"default\", \"cause\": \"accepted_risk\", \"decision_ledger_index\": 25, \"attribution_ledger_index\": 480}, {\"applicant_id\": \"A00073\", \"month\": 1, \"decision\": \"APPROVE\", \"p_default\": 0.1772, "
     },
     {
      "tool": "get_decision",
      "args": {
       "applicant_id": "A00993"
      },
-     "result_preview": "{\"applicant_id\": \"A00993\", \"month\": 8, \"decision\": \"APPROVE\", \"final\": {\"decision\": \"APPROVE\", \"decided_by\": \"engine\", \"human\": null}, \"p_default\": 0.091, \"reasons\": [\"Expected default risk 9.1% is below the approval line 20.0%.\"], \"conflicts\": [], \"missing\": [], \"policy_failed\": [], \"value_of_infor"
+     "result_preview": "{\"applicant_id\": \"A00993\", \"month\": 8, \"decision\": \"APPROVE\", \"final\": {\"decision\": \"APPROVE\", \"decided_by\": \"engine\", \"human\": null}, \"p_default\": 0.1547, \"reasons\": [\"Expected default risk 15.5% is below the approval line 20.0%.\"], \"conflicts\": [], \"missing\": [], \"policy_failed\": [], \"value_of_inf"
     }
    ],
    "usage": {
-    "completion_tokens": 272,
-    "total_tokens": 7076,
-    "prompt_tokens": 6804
+    "completion_tokens": 192,
+    "total_tokens": 5298,
+    "prompt_tokens": 5106
    },
-   "llm_calls": 5,
-   "llm_latency_ms": 7091.3,
-   "end_to_end_ms": 20197.8,
-   "cost_usd": 0.001184,
+   "llm_calls": 4,
+   "llm_latency_ms": 6264.4,
+   "end_to_end_ms": 2874.7,
+   "cost_usd": 0.000881,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "get_decision",
    "tool_ok": true,
    "content_ok": true,
    "citations_grounded": true,
    "ledger_numbers_cited": [
-    "1464",
-    "2118"
+    "2128"
    ]
   },
   {
@@ -83,7 +91,7 @@
     {
      "tool": "verify_ledger",
      "args": {},
-     "result_preview": "{\"chain_intact\": true, \"broken_at_entry\": null, \"decisions_recorded\": 2520, \"total_entries_all_types\": 3660, \"entries_by_type\": {\"config\": 1, \"decision\": 2520, \"reliability_update\": 182, \"outcome\": 869, \"attribution\": 59, \"recalibration\": 15, \"drift_alert\": 7, \"label_shift\": 7}}"
+     "result_preview": "{\"chain_intact\": true, \"broken_at_entry\": null, \"decisions_recorded\": 2520, \"total_entries_all_types\": 3678, \"entries_by_type\": {\"config\": 1, \"decision\": 2520, \"reliability_update\": 196, \"outcome\": 870, \"attribution\": 62, \"recalibration\": 15, \"drift_alert\": 8, \"label_shift\": 6}}"
     }
    ],
    "usage": {
@@ -92,8 +100,8 @@
     "prompt_tokens": 1727
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2401.4,
-   "end_to_end_ms": 2625.4,
+   "llm_latency_ms": 2548.5,
+   "end_to_end_ms": 1583.3,
    "cost_usd": 0.000288,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "verify_ledger",
@@ -121,7 +129,7 @@
    },
    "llm_calls": 2,
    "llm_latency_ms": 2393.5,
-   "end_to_end_ms": 9741.2,
+   "end_to_end_ms": 5.4,
    "cost_usd": 0.00047,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "search_policy",
@@ -132,7 +140,7 @@
   },
   {
    "question": "What would happen to applicant A00001 if their monthly income were 40?",
-   "answer": "If the applicant\u2019s monthly income is changed to\u202f40, the decision flips from APPROVE to REJECT because the default risk rises to about\u202f43\u202f%\u2014well above the 20\u202f% approval threshold and the instalment would exceed the applicant\u2019s free monthly income.",
+   "answer": "If the monthly income is changed to\u202f40, the decision flips from APPROVE to REJECT, with the default risk rising to about\u202f48.5%, which exceeds the 20\u202f% approval threshold.",
    "steps": [
     {
      "tool": "what_if",
@@ -141,18 +149,18 @@
       "field": "income",
       "value": "40"
      },
-     "result_preview": "{\"applicant_id\": \"A00001\", \"changed\": {\"income\": 40.0}, \"today_without_change\": {\"decision\": \"APPROVE\", \"p_default\": 0.1616}, \"today_with_change\": {\"decision\": \"REJECT\", \"p_default\": 0.4299, \"reasons\": [\"Expected default risk 43.0% is above the approval line 20.0%.\", \"P2 Ability to pay: The monthly "
+     "result_preview": "{\"applicant_id\": \"A00001\", \"changed\": {\"income\": 40.0}, \"today_without_change\": {\"decision\": \"APPROVE\", \"p_default\": 0.1173}, \"today_with_change\": {\"decision\": \"REJECT\", \"p_default\": 0.4854, \"reasons\": [\"Expected default risk 48.5% is above the approval line 20.0%.\", \"P2 Ability to pay: The monthly "
     }
    ],
    "usage": {
-    "completion_tokens": 110,
-    "total_tokens": 1871,
+    "completion_tokens": 97,
+    "total_tokens": 1858,
     "prompt_tokens": 1761
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2907.3,
-   "end_to_end_ms": 13623.2,
-   "cost_usd": 0.00033,
+   "llm_latency_ms": 2884.0,
+   "end_to_end_ms": 1428.0,
+   "cost_usd": 0.000322,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "what_if",
    "tool_ok": true,
@@ -162,7 +170,7 @@
   },
   {
    "question": "When did the engine notice that the credit bureau had become unreliable?",
-   "answer": "The engine flagged the credit bureau as unreliable in month\u202f5, noting it often reported a higher existing debt than other sources, and again in month\u202f11 when it began reporting lower debt or missing prior defaults.",
+   "answer": "The engine flagged the credit bureau as unreliable starting in month\u202f5, noting it often reported a higher existing debt than other sources. By month\u202f11 it added further alerts that the bureau could also be wrong when reporting lower debt or denying a prior default.",
    "steps": [
     {
      "tool": "engine_alerts",
@@ -171,14 +179,14 @@
     }
    ],
    "usage": {
-    "completion_tokens": 73,
-    "total_tokens": 1957,
-    "prompt_tokens": 1884
+    "completion_tokens": 82,
+    "total_tokens": 1997,
+    "prompt_tokens": 1915
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2465.7,
-   "end_to_end_ms": 9763.8,
-   "cost_usd": 0.000326,
+   "llm_latency_ms": 2300.0,
+   "end_to_end_ms": 1116.8,
+   "cost_usd": 0.000336,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "engine_alerts",
    "tool_ok": true,
@@ -188,23 +196,23 @@
   },
   {
    "question": "How does TrustChain compare with the fixed pipeline on defaults among approved loans?",
-   "answer": "TrustChain\u2019s approved\u2011loan default rate is 0.0905, compared with 0.1513 for the fixed pipeline. This means TrustChain defaults on about 9\u202f% of approved loans, roughly 6\u202f% fewer than the fixed pipeline\u2019s 15\u202f% default rate.",
+   "answer": "TrustChain\u2019s approved\u2011loan default rate was 0.0964, compared with 0.1584 for the fixed pipeline. This means TrustChain defaulted on about 9.6\u202f% of approved loans versus roughly 15.8\u202f% for the fixed pipeline.",
    "steps": [
     {
      "tool": "results_summary",
      "args": {},
-     "result_preview": "{\"note\": \"single 18-month replay (seed 7) on real loans with simulated evidence documents\", \"engines\": {\"fixed\": {\"approved_default_rate\": 0.1513, \"auto_approved_default_rate_after_shock\": 0.2075, \"months_over_target\": 11, \"profit\": 38899.9, \"fault_values_corrected_overall\": 0.47, \"refer_rate\": 0.0,"
+     "result_preview": "{\"note\": \"single 18-month replay (seed 7) on real loans with simulated evidence documents\", \"engines\": {\"fixed\": {\"approved_default_rate\": 0.1584, \"auto_approved_default_rate_after_shock\": 0.2182, \"months_over_target\": 11, \"profit\": 25117.5, \"fault_values_corrected_overall\": 0.47, \"refer_rate\": 0.0,"
     }
    ],
    "usage": {
-    "completion_tokens": 89,
-    "total_tokens": 2126,
+    "completion_tokens": 86,
+    "total_tokens": 2123,
     "prompt_tokens": 2037
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2925.2,
-   "end_to_end_ms": 8231.5,
-   "cost_usd": 0.000359,
+   "llm_latency_ms": 3154.0,
+   "end_to_end_ms": 1432.0,
+   "cost_usd": 0.000357,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "results_summary",
    "tool_ok": true,
@@ -231,7 +239,7 @@
    },
    "llm_calls": 2,
    "llm_latency_ms": 2744.9,
-   "end_to_end_ms": 10032.0,
+   "end_to_end_ms": 6.2,
    "cost_usd": 0.000388,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "search_policy",
@@ -242,7 +250,7 @@
   },
   {
    "question": "List up to three approved loans that defaulted because one source reported a wrong value.",
-   "answer": "A00993 \u2013 approved in month\u202f8, defaulted; decision ledger\u202f#1464, attribution ledger\u202f#2118.  \nA01069 \u2013 approved in month\u202f8, defaulted; decision ledger\u202f#1546, attribution ledger\u202f#2335.  \nA01152 \u2013 approved in month\u202f9, defaulted; decision ledger\u202f#1733, attribution ledger\u202f#2549.",
+   "answer": "A00993 \u2013 approved in month\u202f8, defaulted; cause flagged as evidence_error (ledger\u202f#1470).  \nA01069 \u2013 approved in month\u202f8, defaulted; cause flagged as evidence_error (ledger\u202f#1552).  \nA01152 \u2013 approved in month\u202f9, defaulted; cause flagged as evidence_error (ledger\u202f#1744).",
    "steps": [
     {
      "tool": "find_decisions",
@@ -252,35 +260,32 @@
       "limit": 3,
       "outcome": "default"
      },
-     "result_preview": "{\"total\": 4, \"rows\": [{\"applicant_id\": \"A00993\", \"month\": 8, \"decision\": \"APPROVE\", \"p_default\": 0.091, \"outcome\": \"default\", \"cause\": \"evidence_error\", \"decision_ledger_index\": 1464, \"attribution_ledger_index\": 2118}, {\"applicant_id\": \"A01069\", \"month\": 8, \"decision\": \"APPROVE\", \"p_default\": 0.0087"
+     "result_preview": "{\"total\": 8, \"rows\": [{\"applicant_id\": \"A00993\", \"month\": 8, \"decision\": \"APPROVE\", \"p_default\": 0.1547, \"outcome\": \"default\", \"cause\": \"evidence_error\", \"decision_ledger_index\": 1470, \"attribution_ledger_index\": 2128}, {\"applicant_id\": \"A01069\", \"month\": 8, \"decision\": \"APPROVE\", \"p_default\": 0.004"
     }
    ],
    "usage": {
-    "completion_tokens": 202,
-    "total_tokens": 2076,
-    "prompt_tokens": 1874
+    "completion_tokens": 198,
+    "total_tokens": 2073,
+    "prompt_tokens": 1875
    },
    "llm_calls": 2,
-   "llm_latency_ms": 3969.1,
-   "end_to_end_ms": 16770.8,
-   "cost_usd": 0.000402,
+   "llm_latency_ms": 4104.5,
+   "end_to_end_ms": 10000.3,
+   "cost_usd": 0.0004,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "find_decisions",
    "tool_ok": true,
    "content_ok": true,
    "citations_grounded": true,
    "ledger_numbers_cited": [
-    "1464",
-    "2118",
-    "1546",
-    "2335",
-    "1733",
-    "2549"
+    "1470",
+    "1552",
+    "1744"
    ]
   },
   {
    "question": "How reliable is the credit bureau when it reports lower debt than the other sources?",
-   "answer": "The credit bureau\u2019s reliability when it reports lower debt than other sources is about 0.32 (32%).",
+   "answer": "The credit bureau\u2019s reliability when it reports lower debt than other sources is about 0.28 (28\u202f%).",
    "steps": [
     {
      "tool": "source_reliability",
@@ -288,18 +293,18 @@
       "field": "debt",
       "source": "credit_bureau"
      },
-     "result_preview": "[{\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"overall\", \"reliability\": 0.9065, \"evidence\": 230.8}, {\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"higher\", \"reliability\": 0.3061, \"evidence\": 17.2}, {\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"lower\", \"reliability\": 0"
+     "result_preview": "[{\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"overall\", \"reliability\": 0.8964, \"evidence\": 235.6}, {\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"higher\", \"reliability\": 0.2896, \"evidence\": 18.2}, {\"source\": \"credit_bureau\", \"field\": \"debt\", \"context\": \"lower\", \"reliability\": 0"
     }
    ],
    "usage": {
-    "completion_tokens": 73,
-    "total_tokens": 1843,
+    "completion_tokens": 74,
+    "total_tokens": 1844,
     "prompt_tokens": 1770
    },
    "llm_calls": 2,
-   "llm_latency_ms": 2365.6,
-   "end_to_end_ms": 8479.3,
-   "cost_usd": 0.000309,
+   "llm_latency_ms": 2600.4,
+   "end_to_end_ms": 8569.7,
+   "cost_usd": 0.00031,
    "model": "openai/gpt-oss-120b",
    "expected_tool": "source_reliability",
    "tool_ok": true,

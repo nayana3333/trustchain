@@ -1,0 +1,572 @@
+{
+  "what": "Sealed held-out evaluation: engine frozen, run once on seeds never used in development",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "development_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "engine_fingerprint_sha256": "26b136d99888830e2a4b7905d1431c7b6ca949f6a2a089ee2c8576d48b9c4095",
+  "fingerprinted_files": [
+    "data/CreditScoring.csv",
+    "domains/credit.json",
+    "trustchain/attribution.py",
+    "trustchain/data.py",
+    "trustchain/engine.py",
+    "trustchain/evidence.py",
+    "trustchain/guard.py",
+    "trustchain/ledger.py",
+    "trustchain/metrics.py",
+    "trustchain/model.py",
+    "trustchain/policy.py",
+    "trustchain/reliability.py",
+    "trustchain/riskcontrol.py",
+    "trustchain/simulate.py"
+  ],
+  "run_at_utc": "2026-12-03T05:09:08+00:00",
+  "refer_rate_trustchain_mean": 0.0611,
+  "tests": [
+    {
+      "metric": "approved_default_rate",
+      "label": "Defaults among approved loans",
+      "better": "lower",
+      "fixed_mean": 0.122,
+      "trustchain_mean": 0.0828,
+      "mean_difference": -0.0392,
+      "ci95": [
+        -0.0457,
+        -0.034
+      ],
+      "trustchain_better": 20,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 1.9073486328125e-06
+    },
+    {
+      "metric": "auto_approved_default_rate_after_shock",
+      "label": "Defaults among auto-approvals after the downturn",
+      "better": "lower",
+      "fixed_mean": 0.1644,
+      "trustchain_mean": 0.0961,
+      "mean_difference": -0.0683,
+      "ci95": [
+        -0.0787,
+        -0.0601
+      ],
+      "trustchain_better": 20,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 1.9073486328125e-06
+    },
+    {
+      "metric": "months_over_target",
+      "label": "Months the 12% risk promise broke (of 18)",
+      "better": "lower",
+      "fixed_mean": 8.8,
+      "trustchain_mean": 2.9,
+      "mean_difference": -5.9,
+      "ci95": [
+        -6.8,
+        -5.05
+      ],
+      "trustchain_better": 20,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 8.234812230538902e-05
+    },
+    {
+      "metric": "fault_values_corrected_overall",
+      "label": "Planted bad evidence caught",
+      "better": "higher",
+      "fixed_mean": 0.4614,
+      "trustchain_mean": 0.7009,
+      "mean_difference": 0.2395,
+      "ci95": [
+        0.23,
+        0.2489
+      ],
+      "trustchain_better": 20,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 1.9073486328125e-06
+    },
+    {
+      "metric": "ece",
+      "label": "Calibration error (ECE)",
+      "better": "lower",
+      "fixed_mean": 0.0498,
+      "trustchain_mean": 0.03,
+      "mean_difference": -0.0198,
+      "ci95": [
+        -0.025,
+        -0.0139
+      ],
+      "trustchain_better": 19,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 3.62396240234375e-05
+    },
+    {
+      "metric": "profit",
+      "label": "Profit",
+      "better": "higher",
+      "fixed_mean": 53773.14,
+      "trustchain_mean": 60443.67,
+      "mean_difference": 6670.53,
+      "ci95": [
+        2604.525,
+        10900.03
+      ],
+      "trustchain_better": 16,
+      "ties": 0,
+      "seeds": 20,
+      "wilcoxon_p": 0.00365447998046875
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 1001,
+      "fixed": {
+        "approved_default_rate": 0.1149,
+        "auto_approved_default_rate_after_shock": 0.1669,
+        "months_over_target": 9,
+        "fault_values_corrected_overall": 0.4675,
+        "ece": 0.0313,
+        "profit": 60260.1,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0739,
+        "auto_approved_default_rate_after_shock": 0.1018,
+        "months_over_target": 2,
+        "fault_values_corrected_overall": 0.711,
+        "ece": 0.05,
+        "profit": 75309.8,
+        "refer_rate": 0.052
+      }
+    },
+    {
+      "seed": 1002,
+      "fixed": {
+        "approved_default_rate": 0.1322,
+        "auto_approved_default_rate_after_shock": 0.1744,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4568,
+        "ece": 0.0522,
+        "profit": 57737.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0891,
+        "auto_approved_default_rate_after_shock": 0.0892,
+        "months_over_target": 4,
+        "fault_values_corrected_overall": 0.6772,
+        "ece": 0.032,
+        "profit": 73024.6,
+        "refer_rate": 0.0417
+      }
+    },
+    {
+      "seed": 1003,
+      "fixed": {
+        "approved_default_rate": 0.1265,
+        "auto_approved_default_rate_after_shock": 0.1596,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4499,
+        "ece": 0.0428,
+        "profit": 56462.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0992,
+        "auto_approved_default_rate_after_shock": 0.1109,
+        "months_over_target": 5,
+        "fault_values_corrected_overall": 0.7056,
+        "ece": 0.0177,
+        "profit": 56293.2,
+        "refer_rate": 0.0897
+      }
+    },
+    {
+      "seed": 1004,
+      "fixed": {
+        "approved_default_rate": 0.1419,
+        "auto_approved_default_rate_after_shock": 0.2029,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4554,
+        "ece": 0.0686,
+        "profit": 45392.4,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0948,
+        "auto_approved_default_rate_after_shock": 0.1332,
+        "months_over_target": 5,
+        "fault_values_corrected_overall": 0.6635,
+        "ece": 0.0373,
+        "profit": 56727.7,
+        "refer_rate": 0.0389
+      }
+    },
+    {
+      "seed": 1005,
+      "fixed": {
+        "approved_default_rate": 0.1187,
+        "auto_approved_default_rate_after_shock": 0.1547,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4852,
+        "ece": 0.0345,
+        "profit": 54774.9,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0654,
+        "auto_approved_default_rate_after_shock": 0.0868,
+        "months_over_target": 3,
+        "fault_values_corrected_overall": 0.7086,
+        "ece": 0.0106,
+        "profit": 61143.0,
+        "refer_rate": 0.0496
+      }
+    },
+    {
+      "seed": 1006,
+      "fixed": {
+        "approved_default_rate": 0.1726,
+        "auto_approved_default_rate_after_shock": 0.231,
+        "months_over_target": 12,
+        "fault_values_corrected_overall": 0.4422,
+        "ece": 0.0489,
+        "profit": 23609.7,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0863,
+        "auto_approved_default_rate_after_shock": 0.0868,
+        "months_over_target": 1,
+        "fault_values_corrected_overall": 0.6899,
+        "ece": 0.0373,
+        "profit": 52732.6,
+        "refer_rate": 0.0615
+      }
+    },
+    {
+      "seed": 1007,
+      "fixed": {
+        "approved_default_rate": 0.115,
+        "auto_approved_default_rate_after_shock": 0.1537,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4798,
+        "ece": 0.0492,
+        "profit": 62611.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0886,
+        "auto_approved_default_rate_after_shock": 0.0854,
+        "months_over_target": 2,
+        "fault_values_corrected_overall": 0.694,
+        "ece": 0.0198,
+        "profit": 66964.0,
+        "refer_rate": 0.0929
+      }
+    },
+    {
+      "seed": 1008,
+      "fixed": {
+        "approved_default_rate": 0.1381,
+        "auto_approved_default_rate_after_shock": 0.1793,
+        "months_over_target": 13,
+        "fault_values_corrected_overall": 0.4703,
+        "ece": 0.0459,
+        "profit": 25205.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.087,
+        "auto_approved_default_rate_after_shock": 0.108,
+        "months_over_target": 4,
+        "fault_values_corrected_overall": 0.7042,
+        "ece": 0.0136,
+        "profit": 48434.4,
+        "refer_rate": 0.0671
+      }
+    },
+    {
+      "seed": 1009,
+      "fixed": {
+        "approved_default_rate": 0.1256,
+        "auto_approved_default_rate_after_shock": 0.1662,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4558,
+        "ece": 0.0423,
+        "profit": 39463.5,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0885,
+        "auto_approved_default_rate_after_shock": 0.1108,
+        "months_over_target": 5,
+        "fault_values_corrected_overall": 0.7056,
+        "ece": 0.0342,
+        "profit": 50225.2,
+        "refer_rate": 0.0667
+      }
+    },
+    {
+      "seed": 1010,
+      "fixed": {
+        "approved_default_rate": 0.1169,
+        "auto_approved_default_rate_after_shock": 0.1517,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4575,
+        "ece": 0.0473,
+        "profit": 54319.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0779,
+        "auto_approved_default_rate_after_shock": 0.0704,
+        "months_over_target": 1,
+        "fault_values_corrected_overall": 0.7162,
+        "ece": 0.0314,
+        "profit": 48426.8,
+        "refer_rate": 0.0679
+      }
+    },
+    {
+      "seed": 1011,
+      "fixed": {
+        "approved_default_rate": 0.1158,
+        "auto_approved_default_rate_after_shock": 0.1619,
+        "months_over_target": 7,
+        "fault_values_corrected_overall": 0.4628,
+        "ece": 0.0478,
+        "profit": 66150.9,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0814,
+        "auto_approved_default_rate_after_shock": 0.093,
+        "months_over_target": 3,
+        "fault_values_corrected_overall": 0.7198,
+        "ece": 0.0267,
+        "profit": 67472.1,
+        "refer_rate": 0.0683
+      }
+    },
+    {
+      "seed": 1012,
+      "fixed": {
+        "approved_default_rate": 0.1007,
+        "auto_approved_default_rate_after_shock": 0.1417,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4613,
+        "ece": 0.0579,
+        "profit": 60461.2,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0683,
+        "auto_approved_default_rate_after_shock": 0.0779,
+        "months_over_target": 0,
+        "fault_values_corrected_overall": 0.6853,
+        "ece": 0.0288,
+        "profit": 70631.0,
+        "refer_rate": 0.0833
+      }
+    },
+    {
+      "seed": 1013,
+      "fixed": {
+        "approved_default_rate": 0.1263,
+        "auto_approved_default_rate_after_shock": 0.1651,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4379,
+        "ece": 0.0506,
+        "profit": 44332.1,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0779,
+        "auto_approved_default_rate_after_shock": 0.0809,
+        "months_over_target": 3,
+        "fault_values_corrected_overall": 0.7159,
+        "ece": 0.0408,
+        "profit": 50449.8,
+        "refer_rate": 0.0433
+      }
+    },
+    {
+      "seed": 1014,
+      "fixed": {
+        "approved_default_rate": 0.0943,
+        "auto_approved_default_rate_after_shock": 0.135,
+        "months_over_target": 6,
+        "fault_values_corrected_overall": 0.4414,
+        "ece": 0.0542,
+        "profit": 82333.8,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0721,
+        "auto_approved_default_rate_after_shock": 0.097,
+        "months_over_target": 2,
+        "fault_values_corrected_overall": 0.7178,
+        "ece": 0.0501,
+        "profit": 84345.0,
+        "refer_rate": 0.0444
+      }
+    },
+    {
+      "seed": 1015,
+      "fixed": {
+        "approved_default_rate": 0.1084,
+        "auto_approved_default_rate_after_shock": 0.1447,
+        "months_over_target": 4,
+        "fault_values_corrected_overall": 0.4784,
+        "ece": 0.0425,
+        "profit": 55764.0,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0737,
+        "auto_approved_default_rate_after_shock": 0.0655,
+        "months_over_target": 0,
+        "fault_values_corrected_overall": 0.718,
+        "ece": 0.0168,
+        "profit": 41702.4,
+        "refer_rate": 0.0567
+      }
+    },
+    {
+      "seed": 1016,
+      "fixed": {
+        "approved_default_rate": 0.1156,
+        "auto_approved_default_rate_after_shock": 0.1529,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4745,
+        "ece": 0.0553,
+        "profit": 63821.4,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0845,
+        "auto_approved_default_rate_after_shock": 0.1,
+        "months_over_target": 3,
+        "fault_values_corrected_overall": 0.729,
+        "ece": 0.0265,
+        "profit": 66714.1,
+        "refer_rate": 0.0671
+      }
+    },
+    {
+      "seed": 1017,
+      "fixed": {
+        "approved_default_rate": 0.1034,
+        "auto_approved_default_rate_after_shock": 0.1465,
+        "months_over_target": 9,
+        "fault_values_corrected_overall": 0.4364,
+        "ece": 0.0591,
+        "profit": 74617.8,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0736,
+        "auto_approved_default_rate_after_shock": 0.0935,
+        "months_over_target": 2,
+        "fault_values_corrected_overall": 0.6971,
+        "ece": 0.0396,
+        "profit": 76079.4,
+        "refer_rate": 0.0393
+      }
+    },
+    {
+      "seed": 1018,
+      "fixed": {
+        "approved_default_rate": 0.1214,
+        "auto_approved_default_rate_after_shock": 0.1624,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4904,
+        "ece": 0.0421,
+        "profit": 53281.1,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0875,
+        "auto_approved_default_rate_after_shock": 0.1143,
+        "months_over_target": 5,
+        "fault_values_corrected_overall": 0.7107,
+        "ece": 0.0195,
+        "profit": 63766.6,
+        "refer_rate": 0.0687
+      }
+    },
+    {
+      "seed": 1019,
+      "fixed": {
+        "approved_default_rate": 0.1313,
+        "auto_approved_default_rate_after_shock": 0.1796,
+        "months_over_target": 10,
+        "fault_values_corrected_overall": 0.4568,
+        "ece": 0.0516,
+        "profit": 36287.8,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.0986,
+        "auto_approved_default_rate_after_shock": 0.1126,
+        "months_over_target": 5,
+        "fault_values_corrected_overall": 0.659,
+        "ece": 0.0365,
+        "profit": 33567.3,
+        "refer_rate": 0.0556
+      }
+    },
+    {
+      "seed": 1020,
+      "fixed": {
+        "approved_default_rate": 0.1195,
+        "auto_approved_default_rate_after_shock": 0.1579,
+        "months_over_target": 8,
+        "fault_values_corrected_overall": 0.4683,
+        "ece": 0.0721,
+        "profit": 58577.1,
+        "refer_rate": 0.0
+      },
+      "trustchain": {
+        "approved_default_rate": 0.087,
+        "auto_approved_default_rate_after_shock": 0.1033,
+        "months_over_target": 3,
+        "fault_values_corrected_overall": 0.6903,
+        "ece": 0.0309,
+        "profit": 64864.4,
+        "refer_rate": 0.0671
+      }
+    }
+  ]
+}

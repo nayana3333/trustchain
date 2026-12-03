@@ -30,7 +30,8 @@ def val(eng, key):
 lines = []
 if D:
     lines.append(f"Mean ± standard deviation over {D['seeds']} random seeds (each seed redraws the data splits, "
-                 f"the applicants and the faults).\n")
+                 f"the applicants and the faults). These are the development seeds, including the two variants with one part "
+                 "switched off; the sealed test below repeats the main comparison on 20 seeds never used in development.\n")
 lines.append("| | " + " | ".join(n for _, n in ENG) + " |")
 lines.append("|---|" + "---:|" * len(ENG))
 for label, key, f in ROWS:
@@ -53,8 +54,8 @@ for a in alerts:
     lines.append(f"* Month {a['month']}: {a['message']}")
 lines.append("")
 lines.append("**Reading the results honestly.** Against the fixed pipeline, TrustChain approves about a third fewer "
-             "bad loans, breaks its risk promise less than half as often, catches far more bad evidence, and explains and "
-             "audits every decision, while earning slightly more. Among its own variants it is best or tied-best on every "
+             "bad loans, breaks its risk promise in fewer months (4.2 instead of 7.6 of 18), catches far more bad evidence, and "
+             "explains and audits every decision, for about the same profit. Among its own variants it is best or tied-best on every "
              "risk measure; profit differences between the variants are smaller than the seed-to-seed spread. Each "
              "TrustChain variant pays for human reviews, and the full version also pays for a random 5% audit, which is "
              "what teaches it which sources to trust.")
@@ -147,3 +148,125 @@ readme = re.sub(r"<!-- GENAI:START -->.*<!-- GENAI:END -->", "<!-- GENAI:START -
                 readme, flags=re.S)
 (ROOT / "README.md").write_text(readme)
 print(block)
+
+
+# ---- Sealed held-out block
+
+
+def _fmt(metric, v):
+    if metric == "profit":
+        return f"{v:,.0f}"
+    if metric == "months_over_target":
+        return f"{v:.1f}"
+    if metric == "ece":
+        return f"{v:.3f}"
+    return f"{v:.1%}"
+
+
+def _p(p):
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def _put(marker, block):
+    text = (ROOT / "README.md").read_text()
+    text = re.sub(rf"<!-- {marker}:START -->.*<!-- {marker}:END -->",
+                  f"<!-- {marker}:START -->\n" + block + f"\n<!-- {marker}:END -->", text, flags=re.S)
+    (ROOT / "README.md").write_text(text)
+
+
+s_path = ROOT / "results" / "sealed.json"
+if s_path.exists():
+    sd = json.loads(s_path.read_text())
+    n = len(sd["seeds"])
+    b = [f"The decision code was frozen (SHA-256 `{sd['engine_fingerprint_sha256'][:16]}…` over every module on the path "
+         f"from documents to decision, the policy file and the data) and the comparison was run **once** on {n} random "
+         f"draws never used while building it (seeds {sd['seeds'][0]} to {sd['seeds'][-1]}; development used "
+         f"{', '.join(map(str, sd['development_seeds']))}). Each draw changes the training split, the replayed applicants "
+         "and every planted fault. A unit test fails if the frozen code changes.", "",
+         "| Measure | Typical pipeline | TrustChain | Difference (95% bootstrap range) | TrustChain better | Wilcoxon p |",
+         "|---|---:|---:|---:|---:|---:|"]
+    for t in sd["tests"]:
+        m = t["metric"]
+        b.append(f"| {t['label']} | {_fmt(m, t['fixed_mean'])} | **{_fmt(m, t['trustchain_mean'])}** | "
+                 f"{_fmt(m, t['mean_difference'])} ({_fmt(m, t['ci95'][0])} to {_fmt(m, t['ci95'][1])}) | "
+                 f"{t['trustchain_better']} of {t['seeds']} | {_p(t['wilcoxon_p'])} |")
+    b += ["", f"TrustChain sent {sd['refer_rate_trustchain_mean']:.1%} of applications to a person. "
+          "Reproduce with `python scripts/run_sealed.py --force` (same numbers)."]
+    _put("SEALED", "\n".join(b))
+
+e_path = ROOT / "results" / "external_lendingclub.json"
+if e_path.exists():
+    ex = json.loads(e_path.read_text())
+    L = ex["labels"]
+    keys = ["final_approve_rate", "approved_default_rate", "auto_approved_default_rate_after_shock", "months_over_target",
+            "fault_values_corrected_overall", "ece", "profit"]
+    L = dict(L, final_approve_rate="Approved automatically or after review",
+             months_over_target="Months the risk promise broke (of 18)")
+    b = [f"{ex['dataset']}, {ex['default_rate']:.1%} not repaid. The engine was never built or "
+         "tuned on this data; its code and policy file are unchanged, and the lender's own risk grade and interest rate "
+         f"are not used. Mean of {ex['seeds']} runs (`python scripts/run_external.py 5`).", ""]
+    for run in ex["runs"]:
+        A, B, tgt = run["aggregate"], run["trustchain_better_in"], run["target_default_rate_approved"]
+        b += [f"**Risk promise {tgt:.0%}**" + (" (the same as on the main data)" if abs(tgt - 0.12) < 1e-9 else
+                                                " (a level this data can support)"), "",
+              "| Measure | Typical pipeline | TrustChain | TrustChain better |", "|---|---:|---:|---:|"]
+        for k in keys:
+            f_, t_ = A["fixed"][k], A["trustchain"][k]
+            fv = "n/a" if f_ is None else _fmt(k, f_)
+            tv = "none approved" if t_ is None else _fmt(k, t_)
+            hi = k in ("profit", "fault_values_corrected_overall")
+            if k in B and f_ is not None and t_ is not None:
+                if (t_ > f_) == hi and t_ != f_:
+                    tv = f"**{tv}**"
+                else:
+                    fv = f"**{fv}**"
+            got = sum(r["trustchain"][k] is not None for r in run["per_seed"])
+            if got < ex["seeds"]:
+                tv = tv.replace("**", "") + f" (only {got} of {ex['seeds']} runs approved any)"
+                fv = fv.replace("**", "")
+            b.append(f"| {L[k]} | {fv} | {tv} | {('' if k not in B else f'{B[k]} of ' + str(ex['seeds']))} |")
+        b.append("")
+    r12, r18 = ex["runs"][0]["aggregate"], ex["runs"][1]["aggregate"]
+    b += [f"**Reading this honestly.** The engine transfers: on loans it has never seen it still catches more planted false "
+          f"evidence ({r12['trustchain']['fault_values_corrected_overall']:.0%} against "
+          f"{r12['fixed']['fault_values_corrected_overall']:.0%}) and breaks its risk promise in far fewer months. But it "
+          "gets there mostly by approving much less: with the 12% promise it can prove no group of applicants is that "
+          f"safe, so it approves only {r12['trustchain']['final_approve_rate']:.0%} (the typical pipeline approves "
+          f"{r12['fixed']['final_approve_rate']:.0%} and loses money). Its calibration error is not better here. A lender "
+          "using this data would first need a stronger risk model; TrustChain's part is to refuse to promise what the "
+          "data cannot support, and to say so.", ""]
+    aucs = [r["model_auc_on_calibration"] for r in ex["runs"][0]["per_seed"]]
+    b += [f"The risk model is weaker on this data (AUC about {sum(aucs) / len(aucs):.2f}, against about 0.8 on the main "
+          "dataset): there are fewer columns and the borrowers were already screened by the lender. How the columns were "
+          "mapped, including the assumptions, is written at the top of `scripts/run_external.py`."]
+    _put("EXTERNAL", "\n".join(b))
+
+
+# ---- Headline (from the sealed run when it exists)
+if s_path.exists():
+    T = {t["metric"]: t for t in json.loads(s_path.read_text())["tests"]}
+    d, c, m, pr = (T["approved_default_rate"], T["fault_values_corrected_overall"], T["months_over_target"], T["profit"])
+    n = d["seeds"]
+    h = ["| Defaults among approved loans | Planted false evidence caught | Months the risk promise broke (of 18) | Profit |",
+         "|:---:|:---:|:---:|:---:|",
+         f"| **{d['trustchain_mean']:.1%}** vs {d['fixed_mean']:.1%} for a typical pipeline | **{c['trustchain_mean']:.0%}** "
+         f"vs {c['fixed_mean']:.0%} | **{m['trustchain_mean']:.1f}** vs {m['fixed_mean']:.1f} | "
+         f"**{pr['trustchain_mean'] / pr['fixed_mean'] - 1:+.0%}** |", "",
+         f"*Sealed test on 4,454 real consumer loans with known repayment outcomes: the decision code was frozen, then run "
+         f"once on {n} random draws never used while building it, each replayed over 18 months. TrustChain was better on "
+         f"{d['trustchain_better']}/{n}, {c['trustchain_better']}/{n} and {m['trustchain_better']}/{n} of them "
+         f"(Wilcoxon p {_p(max(d['wilcoxon_p'], c['wilcoxon_p'], m['wilcoxon_p']))}) and earned more on "
+         f"{pr['trustchain_better']}/{n}. Also checked on a second real dataset and under three stress tests "
+         "([details](#sealed-test-was-it-tuned-until-it-won)).*"]
+    _put("HEADLINE", "\n".join(h))
+
+
+# ---- Impact (sealed run)
+if s_path.exists():
+    T = {t["metric"]: t for t in json.loads(s_path.read_text())["tests"]}
+    d, c, pr = T["approved_default_rate"], T["fault_values_corrected_overall"], T["profit"]
+    _put("IMPACT", f"In the sealed test, defaults among approved loans fall from {d['fixed_mean']:.1%} to "
+         f"{d['trustchain_mean']:.1%}: about **{round((d['fixed_mean'] - d['trustchain_mean']) * 1000)} fewer bad loans per "
+         f"1,000 approved**, with {pr['trustchain_mean'] / pr['fixed_mean'] - 1:.0%} more profit. Planted false evidence is "
+         f"caught {c['trustchain_mean']:.0%} of the time instead of {c['fixed_mean']:.0%}, and a rejected applicant is told "
+         "what would change the answer. Every one of those decisions can be traced, questioned and verified afterwards.")

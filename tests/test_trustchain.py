@@ -372,3 +372,16 @@ class Recourse(unittest.TestCase):
         self.assertTrue(opts)
         self.assertLess(opts[0]["p_default"], r["trace"]["confidence"]["approve_below"] + 1e-9)
         review.reset()
+
+
+class Sessions(unittest.TestCase):
+    def test_each_visitor_has_their_own_session(self):
+        from fastapi.testclient import TestClient
+        from trustchain.api import app
+        a, b = TestClient(app), TestClient(app)
+        c = a.get("/api/review/queue").json()["queue"][0]
+        b.get("/api/review/queue")
+        d = c["disputes"][0]
+        a.post(f"/api/review/{c['applicant_id']}", json={"decision": "REJECT", "right_source": {d["field"]: d["candidates"][0]["source"]}})
+        self.assertNotIn(c["applicant_id"], [x["applicant_id"] for x in a.get("/api/review/queue").json()["queue"]])
+        self.assertIn(c["applicant_id"], [x["applicant_id"] for x in b.get("/api/review/queue").json()["queue"]])
