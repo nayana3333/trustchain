@@ -84,6 +84,8 @@ async def protect(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    if not request.url.path.startswith("/api/") and request.url.path.endswith((".js", ".css", ".html", "/")):
+        response.headers["Cache-Control"] = "no-cache"   # browsers revalidate, so a new release shows at once
     return response
 _load_llm_records()   # load the recorded AI runs at start-up, not inside the first visitor's request
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

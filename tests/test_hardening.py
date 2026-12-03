@@ -365,6 +365,12 @@ class WebApi(unittest.TestCase):
         self.assertTrue(r["real_ledger"]["valid"])
         self.assertTrue(r["real_anchor_check"])
 
+    def test_page_and_scripts_are_revalidated_after_a_release(self):
+        for path in ("/", "/static/ui.js"):
+            r = self.c.get(path)
+            self.assertEqual(r.status_code, 200, path)
+            self.assertEqual(r.headers.get("Cache-Control"), "no-cache", path)
+
     def test_security_headers(self):
         r = self.c.get("/api/health")
         self.assertEqual(r.headers["X-Content-Type-Options"], "nosniff")
