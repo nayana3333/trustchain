@@ -332,6 +332,21 @@ class WebApi(unittest.TestCase):
         r = self.c.post("/api/check", content=b"x" * (10 * 1024 * 1024), headers={"content-type": "application/json"})
         self.assertEqual(r.status_code, 413)
 
+    def test_burst_of_visitors_is_queued_not_dropped(self):
+        import threading
+        from fastapi.testclient import TestClient
+        from trustchain.api import app
+        sample = self.c.get("/api/check/samples").json()[0]
+        codes = []
+        def visit():
+            with TestClient(app) as c:
+                codes.append(c.post("/api/check", json={"form": sample["form"], "documents": sample["documents"],
+                                                        "applicant_id": sample["applicant_id"]}).status_code)
+        ts = [threading.Thread(target=visit) for _ in range(6)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        self.assertEqual(codes, [200] * 6)
+
     def test_summary_has_every_results_section(self):
         s = self.c.get("/api/summary").json()
         for k in ["engines", "seeds", "stress", "fairness", "benchmark"]:

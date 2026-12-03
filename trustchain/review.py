@@ -35,7 +35,7 @@ def _s():
         sess = _sessions.get(sid)
         if sess is None:
             led = Ledger()
-            led.entries = copy.deepcopy(store.ledger().entries)
+            led.entries = list(store.ledger().entries)   # entries are never edited in place; new ones are appended
             sess = {"reliability": store.state()["reliability"].copy(), "ledger": led, "reviewed": {}, "live": {}}
             _sessions[sid] = sess
             while len(_sessions) > MAX_SESSIONS:

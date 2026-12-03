@@ -4,7 +4,7 @@ FROM python:3.12-slim
 RUN useradd -m -u 1000 app
 WORKDIR /home/app/trustchain
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 \
-    LLM_CACHE_WRITE=0 MAX_SESSIONS=40
+    LLM_CACHE_WRITE=0 MAX_SESSIONS=40 HEAVY_CONCURRENCY=2
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app:app . .

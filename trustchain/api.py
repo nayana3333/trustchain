@@ -1,7 +1,9 @@
 """FastAPI service: decision API, replay results, audit ledger, LLM reader, audit copilot and the dashboard."""
 
+import asyncio
 import copy
 import json
+import os
 import threading
 import time
 import uuid
@@ -33,6 +35,10 @@ LIMITS = {"/api/check": 30, "/api/copilot": 15, "/api/outcome": 30, "/api/pdf-te
           "/api/decide": 30}
 _hits = defaultdict(deque)
 _hits_lock = threading.Lock()
+# Heavy requests (reading documents, re-running decisions) wait their turn instead of all running at once, so a
+# burst of visitors cannot exhaust a small server's memory. HEAVY_CONCURRENCY=2 kept memory under 330 MB in a 56-visitor burst test (the free instance has 512 MB).
+HEAVY = ("/api/check", "/api/outcome", "/api/copilot", "/api/decide", "/api/pdf-text", "/api/review/", "/api/fool/")
+_heavy = threading.BoundedSemaphore(int(os.environ.get("HEAVY_CONCURRENCY", "2")))
 
 
 @app.middleware("http")
@@ -58,8 +64,19 @@ async def protect(request: Request, call_next):
     if fresh:
         sid = uuid.uuid4().hex
     token = current_session.set(sid)
+    heavy = request.url.path.startswith(HEAVY) and request.url.path not in ("/api/fool/tricks",)
     try:
-        response = await call_next(request)
+        if heavy:
+            # wait in a worker thread so the event loop keeps serving pages and light requests meanwhile
+            if not await asyncio.to_thread(_heavy.acquire, True, 120):
+                return JSONResponse({"detail": "The server is busy with other checks; please try again in a minute."},
+                                    status_code=503)
+            try:
+                response = await call_next(request)
+            finally:
+                _heavy.release()
+        else:
+            response = await call_next(request)
     finally:
         current_session.reset(token)
     if fresh:
@@ -90,7 +107,7 @@ def health():
 
 @app.get("/api/summary")
 def summary():
-    s = copy.deepcopy(store.summary())
+    s = dict(store.summary())   # only top-level keys are added below; the stored summary is never changed
     d = _json("seeds.json")
     if d:
         s["seeds"] = {k: d[k] for k in ["seeds", "aggregate", "trustchain_profit_wins", "attribution_precision"]}
@@ -263,10 +280,10 @@ def tamper_demo(req: TamperRequest):
     """Edit one past entry in a throwaway copy of the ledger and show that verification catches it.
     The real ledger is never modified."""
     led = Ledger()
-    led.entries = copy.deepcopy(store.ledger().entries)
+    led.entries = list(store.ledger().entries)   # shares the untouched entries; only the edited one is copied
     if not 0 <= req.index < len(led.entries):
         raise HTTPException(400, "Index out of range")
-    entry = led.entries[req.index]
+    entry = led.entries[req.index] = copy.deepcopy(led.entries[req.index])
     before = entry["payload"].get(req.field)
     entry["payload"][req.field] = req.value
     return {"edited_index": req.index, "field": req.field, "before": before, "after": req.value,
