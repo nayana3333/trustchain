@@ -264,6 +264,21 @@ class LLMLayer(unittest.TestCase):
         finally:
             os.environ.pop("LLM_MODE", None)
 
+    def test_recorded_runs_load_safely_from_parallel_readers(self):
+        import threading
+        from trustchain import llm
+        old = llm._cache
+        try:
+            llm._cache = None
+            sizes = []
+            ts = [threading.Thread(target=lambda: sizes.append(len(llm._load()))) for _ in range(8)]
+            [t.start() for t in ts]
+            [t.join() for t in ts]
+            self.assertEqual(len(set(sizes)), 1)
+            self.assertGreater(sizes[0], 0)
+        finally:
+            llm._cache = old
+
     def test_interactive_budget_is_scoped(self):
         from trustchain import llm
         self.assertIsNone(llm._budget.get())

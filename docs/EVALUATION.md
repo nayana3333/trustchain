@@ -1,0 +1,174 @@
+# Evaluation
+
+[← Back to the README](../README.md) · [Evaluation](EVALUATION.md) · [The AI layer](GENAI.md) · [Architecture](ARCHITECTURE.md)
+
+Everything here is reproducible from the repository. Loans and outcomes are real; the documents around them and the
+lies in them are simulated and labelled (see [What is real and what is simulated](#what-is-real-and-what-is-simulated-and-stress-tests)).
+
+## Sealed test: was it tuned until it won?
+
+
+<!-- SEALED:START -->
+The decision code was frozen (SHA-256 `26b136d99888830e…` over every module on the path from documents to decision, the policy file and the data) and the comparison was run **once** on 20 random draws never used while building it (seeds 1001 to 1020; development used 1, 2, 3, 4, 5, 7). Each draw changes the training split, the replayed applicants and every planted fault. A unit test fails if the frozen code changes.
+
+| Measure | Typical pipeline | TrustChain | Difference (95% bootstrap range) | TrustChain better | Wilcoxon p |
+|---|---:|---:|---:|---:|---:|
+| Defaults among approved loans | 12.2% | **8.3%** | -3.9% (-4.6% to -3.4%) | 20 of 20 | < 0.001 |
+| Defaults among auto-approvals after the downturn | 16.4% | **9.6%** | -6.8% (-7.9% to -6.0%) | 20 of 20 | < 0.001 |
+| Months the 12% risk promise broke (of 18) | 8.8 | **2.9** | -5.9 (-6.8 to -5.0) | 20 of 20 | < 0.001 |
+| Planted bad evidence caught | 46.1% | **70.1%** | 23.9% (23.0% to 24.9%) | 20 of 20 | < 0.001 |
+| Calibration error (ECE) | 0.050 | **0.030** | -0.020 (-0.025 to -0.014) | 19 of 20 | < 0.001 |
+| Profit | 53,773 | **60,444** | 6,671 (2,605 to 10,900) | 16 of 20 | 0.004 |
+
+TrustChain sent 6.1% of applications to a person. Reproduce with `python scripts/run_sealed.py --force` (same numbers).
+<!-- SEALED:END -->
+
+## Development results and ablations
+
+
+<!-- RESULTS:START -->
+Mean ± standard deviation over 5 random seeds (each seed redraws the data splits, the applicants and the faults). These are the development seeds, including the two variants with one part switched off; the sealed test above repeats the main comparison on 20 seeds never used in development.
+
+| | Fixed pipeline | TrustChain, no feedback | TrustChain, no provenance | **TrustChain** |
+|---|---:|---:|---:|---:|
+| Profit | 68,273 ± 12,381 | 71,222 ± 8,751 | 65,132 ± 12,335 | 68,493 ± 10,084 |
+| Defaults among approved loans | 10.8% ± 1.6% | 8.6% ± 1.9% | 7.1% ± 1.2% | 7.4% ± 1.4% |
+| Defaults among auto-approvals after the downturn | 15.4% ± 2.8% | 12.2% ± 3.1% | 10.3% ± 2.8% | 10.2% ± 2.1% |
+| Months the 12% risk promise was broken (of 18) | 7.6 ± 2.4 | 5.8 ± 2.3 | 4.4 ± 1.9 | 4.2 ± 1.5 |
+| Planted bad evidence caught | 46% ± 2% | 48% ± 0% | 56% ± 1% | 70% ± 1% |
+| Calibration error (ECE, lower is better) | 0.052 ± 0.012 | 0.064 ± 0.026 | 0.039 ± 0.004 | 0.040 ± 0.007 |
+| Sent to a human | 0.0% | 7.5% | 10.6% | 6.1% |
+
+**Error attribution.** Whenever the counterfactual audit blamed a specific source for a bad approval, it named the source we had planted a fault in: precision 100% on every seed. In the main replay 62 approved loans defaulted; causes: accepted risk 43, combined errors 4, evidence error 8, calibration drift 7.
+
+**What it noticed on its own (main replay).**
+* Month 4: Application form is now usually wrong for monthly income.
+* Month 4: Application form is now usually wrong when it reports a higher monthly income than the other sources.
+* Month 4: Application form is now usually wrong when it denies a prior default record that another source shows.
+* Month 5: Credit bureau is now usually wrong when it reports a higher existing debt than the other sources.
+* Month 11: Incoming applicants look riskier than before. Risk scores were raised before any defaults were observed.
+* Month 11: Observed defaults exceed what the model predicted at decision time.
+* Month 11: Credit bureau is now usually wrong when it reports a lower existing debt than the other sources.
+* Month 11: Credit bureau is now usually wrong when it denies a prior default record that another source shows.
+
+**Reading the results honestly.** Against the fixed pipeline, TrustChain approves about a third fewer bad loans, breaks its risk promise in fewer months (4.2 instead of 7.6 of 18), catches far more bad evidence, and explains and audits every decision, for about the same profit. Among its own variants it is best or tied-best on every risk measure; profit differences between the variants are smaller than the seed-to-seed spread. Each TrustChain variant pays for human reviews, and the full version also pays for a random 5% audit, which is what teaches it which sources to trust.
+<!-- RESULTS:END -->
+
+## Checked on a second real dataset
+
+
+<!-- EXTERNAL:START -->
+LendingClub public loan records, 4,454 finished loans (US, 2007-2016), 19.2% not repaid. The engine was never built or tuned on this data; its code and policy file are unchanged, and the lender's own risk grade and interest rate are not used. Mean of 5 runs (`python scripts/run_external.py 5`).
+
+**Risk promise 12%** (the same as on the main data)
+
+| Measure | Typical pipeline | TrustChain | TrustChain better |
+|---|---:|---:|---:|
+| Approved automatically or after review | 53.7% | 1.8% |  |
+| Defaults among approved loans | 25.5% | 17.6% (only 1 of 5 runs approved any) | 1 of 5 |
+| Defaults among auto-approvals after the downturn | 32.2% | 25.0% (only 1 of 5 runs approved any) | 1 of 5 |
+| Months the risk promise broke (of 18) | 17.0 | **0.6** | 5 of 5 |
+| Planted bad evidence caught | 57.0% | **69.5%** | 5 of 5 |
+| Calibration error (ECE) | **0.134** | 0.161 | 3 of 5 |
+| Profit (rescaled units) | -19,587 | **-3,580** | 5 of 5 |
+
+**Risk promise 18%** (a level this data can support)
+
+| Measure | Typical pipeline | TrustChain | TrustChain better |
+|---|---:|---:|---:|
+| Approved automatically or after review | 53.7% | 17.2% |  |
+| Defaults among approved loans | 25.5% | 20.6% (only 4 of 5 runs approved any) | 4 of 5 |
+| Defaults among auto-approvals after the downturn | 32.2% | 24.1% (only 4 of 5 runs approved any) | 3 of 5 |
+| Months the risk promise broke (of 18) | 13.4 | **3.8** | 5 of 5 |
+| Planted bad evidence caught | 57.0% | **70.2%** | 5 of 5 |
+| Calibration error (ECE) | **0.134** | 0.159 | 4 of 5 |
+| Profit (rescaled units) | -19,587 | **-7,955** | 4 of 5 |
+
+**Reading this honestly.** The engine transfers: on loans it has never seen it still catches more planted false evidence (69% against 57%) and breaks its risk promise in far fewer months. But it gets there mostly by approving much less: with the 12% promise it can prove no group of applicants is that safe, so it approves only 2% (the typical pipeline approves 54% and loses money). Its calibration error is not better here. A lender using this data would first need a stronger risk model; TrustChain's part is to refuse to promise what the data cannot support, and to say so.
+
+The risk model is weaker on this data (AUC about 0.65, against about 0.8 on the main dataset): there are fewer columns and the borrowers were already screened by the lender. How the columns were mapped, including the assumptions, is written at the top of `scripts/run_external.py`.
+<!-- EXTERNAL:END -->
+
+## What is real and what is simulated, and stress tests
+
+
+* **Real:** 4,454 consumer loans from the public CreditScoring dataset: each applicant's income, expenses, debt, assets,
+  job, tenure, prior default record, and whether the loan was actually repaid. Every outcome in the evaluation is real.
+* **Simulated, and labelled:** the documents around each loan (form, bank statement, employer letter, bureau report)
+  and the lies in them. No public dataset has real loan documents with known frauds, so the documents are generated
+  from each loan's true values, with noise and labelled faults in both directions. The engine never sees the labels;
+  they are used only to score it.
+* **Amounts** are in the dataset's own units (a typical monthly income there is about 120), not rupees.
+* **To avoid testing only what it was built for**, it is also tested on document layouts the LLM reader never saw, on
+  prompt-injection attacks written to slip past its guard, and on three changes to the world it was never tuned for:
+
+| Stress test (3 runs each) | Defaults among approved: typical | TrustChain | Lies caught: typical | TrustChain | Months promise broke: typical | TrustChain | Profit: typical | TrustChain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Twice as much fraud | 10.8% | **8.3%** | 35% | **67%** | 7.3 | **4.7** | 70,556 | **73,359** |
+| Fraudsters switch to forging two documents that agree | 10.5% | **8.2%** | 32% | **63%** | 7.7 | **2.7** | **68,294** | 68,159 |
+| The credit bureau breaks earlier and worse | 11.5% | **7.6%** | 56% | **74%** | 9.0 | **3.3** | 66,875 | **77,896** |
+
+The model, calibration and approval guarantee were fitted under the default conditions and left unchanged; TrustChain
+adapts from reviews and outcomes as they arrive (`python scripts/run_stress.py 3`).
+
+## Fairness
+
+
+Are approvals and mistakes spread fairly across groups? For each age band and marital status in the main replay we
+measure the approval rate, defaults among approved loans, and the share of applicants who would have repaid but were
+turned away; the gap is the largest difference between groups (`python scripts/run_fairness.py`).
+
+| Largest gap between groups | Typical pipeline | TrustChain |
+|---|---:|---:|
+| Age: approval rate | 33.3% | **26.3%** |
+| Age: defaults among approved | 18.2% | **15.0%** |
+| Age: good applicants turned away | 29.4% | **24.2%** |
+| Marital status: approval rate | 16.8% | **14.3%** |
+| Marital status: defaults among approved | 27.8% | **25.7%** |
+| Marital status: good applicants turned away | **10.9%** | 12.3% |
+
+TrustChain's gaps are smaller on 5 of 6 measures. The exception: the gap in good applicants turned away
+between marital-status groups is slightly wider (12.3% against 10.9%). Marital status is not an input to the risk model
+(it was removed on purpose, in line with the RBI FREE-AI fairness principle); it is kept in the data only so the gap
+can be measured. TrustChain is also more cautious overall, so it turns away more applicants who would have repaid,
+the price of a third fewer defaults. These gaps should keep being monitored in any real deployment.
+
+## How the evaluation works
+
+
+* **Data.** The public CreditScoring dataset: 4,454 consumer loans, each with income, expenses, debt, assets, job,
+  tenure, prior default record and whether the loan was repaid. Training (1,600), calibration (600) and replay (2,254)
+  loans are disjoint.
+* **Evidence.** Each replayed loan becomes four documents: application form, bank statement, credit bureau report and
+  employer letter. They are generated from the loan's true values with realistic noise and labelled faults in **both
+  directions**:
+  * against the lender: inflated income, hidden debt, a forged bank statement, a denied prior default, stale bureau records;
+  * against the applicant: a bureau still listing a repaid loan, an employer quoting base salary only;
+  * missing employer replies.
+* **Shocks.** In month 6 the bureau starts returning stale records for 45% of applicants. In month 9 the share of risky
+  applicants rises from 22% to 40%.
+* **Ground truth.** Fault labels and true values are never visible to the engine. They are used only to score it, and
+  to simulate a human reviewer who checks original documents.
+* **Baselines.** A fixed pipeline (application form values, one model, one cutoff) and two ablations: TrustChain
+  without provenance (all sources equally reliable) and TrustChain without feedback (never learns).
+* **Model.** Gradient boosting with isotonic calibration. The whole pipeline, not just the model, is calibrated on the
+  held-out calibration loans run through the same evidence process.
+* **Sealed test.** `python scripts/run_sealed.py` fingerprints the decision code, then runs the comparison once on 20
+  seeds never used in development and reports paired differences, bootstrap ranges and Wilcoxon tests
+  (`results/sealed.json`). It refuses to run a second time unless forced.
+* **Outside check.** `python scripts/run_external.py 5` runs the unchanged engine on 4,454 real LendingClub loans
+  (`results/external_lendingclub.json`); `scripts/build_external_sample.py` shows how the sample was drawn.
+
+## Speed
+
+
+On one CPU core the engine makes **414 decisions per second** (2.22 ms each, p95
+3.42 ms; 16.38 ms with the explanation of top risk factors), including the full trace
+and its ledger entry. Verifying the ledger takes about 3.87 ms per 1,000 entries. The LLM reader adds about
+about 4 s per application and is network-bound, so requests run in parallel; the API keeps only the ledger and per-visitor
+sessions, and runs in one Docker container (`python scripts/benchmark.py`).
+
+Under load, the full web pipeline (guard, document reading, engine, decision-change search, ledger) served
+**18.4 applications per second** for 16 simultaneous users on a 2-core machine with 4 server workers, all
+200 of 200 requests successful, median 503 ms (`python scripts/load_test.py`). More cores or more containers
+add capacity, since requests share nothing but the ledger and the visitor sessions (see below).

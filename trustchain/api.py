@@ -16,7 +16,7 @@ from . import store
 from .engine import decide
 from .evidence import extract
 from .ledger import Ledger
-from .llm import LLMUnavailable, mode as llm_mode
+from .llm import LLMUnavailable, _load as _load_llm_records, mode as llm_mode
 from .messy import render_messy
 from .narrative import explain
 
@@ -68,6 +68,7 @@ async def protect(request: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
+_load_llm_records()   # load the recorded AI runs at start-up, not inside the first visitor's request
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 

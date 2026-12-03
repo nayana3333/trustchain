@@ -36,19 +36,27 @@ class LLMUnavailable(RuntimeError):
     pass
 
 
+_load_lock = threading.Lock()
+
+
 def _key(body):
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
 
 
 def _load():
+    """Load the recorded calls once. Built fully before it is published, under a lock, so the parallel document
+    readers of the first request after a restart never see a half-loaded cache."""
     global _cache
     if _cache is None:
-        _cache = {}
-        if CACHE.exists():
-            for line in CACHE.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    e = json.loads(line)
-                    _cache[e["key"]] = e
+        with _load_lock:
+            if _cache is None:
+                loaded = {}
+                if CACHE.exists():
+                    for line in CACHE.read_text(encoding="utf-8").splitlines():
+                        if line.strip():
+                            e = json.loads(line)
+                            loaded[e["key"]] = e
+                _cache = loaded
     return _cache
 
 

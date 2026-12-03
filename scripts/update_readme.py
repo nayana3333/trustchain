@@ -9,6 +9,19 @@ S = json.loads((ROOT / "results" / "summary.json").read_text())
 seeds_path = ROOT / "results" / "seeds.json"
 D = json.loads(seeds_path.read_text()) if seeds_path.exists() else None
 
+DOCS = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
+
+
+def _put(marker, block):
+    """Write a generated block between its markers, in whichever document holds them."""
+    for f in DOCS:
+        text = f.read_text()
+        if f"<!-- {marker}:START -->" in text:
+            text = re.sub(rf"<!-- {marker}:START -->.*<!-- {marker}:END -->",
+                          lambda _: f"<!-- {marker}:START -->\n" + block + f"\n<!-- {marker}:END -->", text, flags=re.S)
+            f.write_text(text)
+
+
 ENG = [("fixed", "Fixed pipeline"), ("no_learning", "TrustChain, no feedback"),
        ("no_provenance", "TrustChain, no provenance"), ("trustchain", "**TrustChain**")]
 ROWS = [("Profit", "profit", lambda v: f"{v:,.0f}"),
@@ -31,7 +44,7 @@ lines = []
 if D:
     lines.append(f"Mean ± standard deviation over {D['seeds']} random seeds (each seed redraws the data splits, "
                  f"the applicants and the faults). These are the development seeds, including the two variants with one part "
-                 "switched off; the sealed test below repeats the main comparison on 20 seeds never used in development.\n")
+                 "switched off; the sealed test above repeats the main comparison on 20 seeds never used in development.\n")
 lines.append("| | " + " | ".join(n for _, n in ENG) + " |")
 lines.append("|---|" + "---:|" * len(ENG))
 for label, key, f in ROWS:
@@ -60,10 +73,7 @@ lines.append("**Reading the results honestly.** Against the fixed pipeline, Trus
              "TrustChain variant pays for human reviews, and the full version also pays for a random 5% audit, which is "
              "what teaches it which sources to trust.")
 block = "\n".join(lines)
-readme = (ROOT / "README.md").read_text()
-readme = re.sub(r"<!-- RESULTS:START -->.*<!-- RESULTS:END -->",
-                "<!-- RESULTS:START -->\n" + block + "\n<!-- RESULTS:END -->", readme, flags=re.S)
-(ROOT / "README.md").write_text(readme)
+_put("RESULTS", block)
 print(block)
 
 
@@ -143,10 +153,7 @@ g.append("")
 g.append("Hardware: no GPU of our own; LLM inference runs on Groq. The risk model trains on a laptop CPU in about 5 "
          "seconds; the full 18-month replay of four engines takes about one minute.")
 block = "\n".join(g)
-readme = (ROOT / "README.md").read_text()
-readme = re.sub(r"<!-- GENAI:START -->.*<!-- GENAI:END -->", "<!-- GENAI:START -->\n" + block + "\n<!-- GENAI:END -->",
-                readme, flags=re.S)
-(ROOT / "README.md").write_text(readme)
+_put("GENAI", block)
 print(block)
 
 
@@ -167,11 +174,6 @@ def _p(p):
     return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
 
-def _put(marker, block):
-    text = (ROOT / "README.md").read_text()
-    text = re.sub(rf"<!-- {marker}:START -->.*<!-- {marker}:END -->",
-                  f"<!-- {marker}:START -->\n" + block + f"\n<!-- {marker}:END -->", text, flags=re.S)
-    (ROOT / "README.md").write_text(text)
 
 
 s_path = ROOT / "results" / "sealed.json"
@@ -257,7 +259,7 @@ if s_path.exists():
          f"{d['trustchain_better']}/{n}, {c['trustchain_better']}/{n} and {m['trustchain_better']}/{n} of them "
          f"(Wilcoxon p {_p(max(d['wilcoxon_p'], c['wilcoxon_p'], m['wilcoxon_p']))}) and earned more on "
          f"{pr['trustchain_better']}/{n}. Also checked on a second real dataset and under three stress tests "
-         "([details](#sealed-test-was-it-tuned-until-it-won)).*"]
+         "([details](docs/EVALUATION.md#sealed-test-was-it-tuned-until-it-won)).*"]
     _put("HEADLINE", "\n".join(h))
 
 

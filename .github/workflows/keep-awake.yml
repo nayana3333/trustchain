@@ -1,0 +1,18 @@
+name: keep demo awake
+
+# The live demo runs on a free plan that sleeps after 15 idle minutes. During judging
+# (5 to 14 December 2026) this visits it every 10 minutes so nobody waits for it to wake up.
+on:
+  schedule:
+    - cron: "*/10 * 5-14 12 *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Visit the live demo
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then echo "Judging is over."; exit 0; fi
+          curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://trustchain-nv05.onrender.com/api/health
