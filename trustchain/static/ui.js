@@ -357,6 +357,7 @@ async function initLedger(el) {
       <div class="ledger-actions">
         <label class="small">Pretend to edit entry <select id="pick"></select></label>
         <button class="btn no" id="tamper">Change its decision</button>
+        <button class="btn no" id="rewrite" title="Edit the entry and recompute every later fingerprint, as someone with full control of the server could">Edit and recompute every hash</button>
         <button class="btn ghost" id="verify">Check the real chain</button>
       </div><div id="lstatus"></div></div>`;
   const d = await api("/api/ledger?limit=5");
@@ -375,7 +376,18 @@ async function initLedger(el) {
   draw(es);
   $("#verify").addEventListener("click", async () => {
     const v = await api("/api/ledger/verify"); draw(es);
-    $("#lstatus").innerHTML = `<div class="status ${v.valid ? "good" : "bad"}">${v.valid ? `Intact: all ${num(v.entries)} fingerprints match.` : `Broken at entry #${v.broken_at}.`}</div>`;
+    const ac = v.anchor_check, a = ac && ac.anchors[ac.anchors.length - 1];
+    const anc = a ? ` The latest published fingerprint (entry #${a.index}, ${esc(a.hash.slice(0, 12))}…, kept in the public Git history) ${a.matches ? "matches" : "does not match"}.` : "";
+    $("#lstatus").innerHTML = `<div class="status ${v.valid && (!ac || ac.valid) ? "good" : "bad"}">${v.valid ? `Intact: all ${num(v.entries)} fingerprints match.` : `Broken at entry #${v.broken_at}.`}${anc}</div>`;
+  });
+  $("#rewrite").addEventListener("click", async () => {
+    const idx = +$("#pick").value;
+    const r = await post("/api/ledger/tamper-demo", { index: idx, field: "decision", value: $("#tamper").dataset.to, rewrite: true });
+    const a = r.anchor_check.anchors.find(x => !x.matches) || r.anchor_check.anchors[0];
+    draw(es);
+    $("#lstatus").innerHTML = `<div class="status bad">In a copy, entry #${idx} was changed from ${esc(r.before)} to ${esc(r.after)} and every later fingerprint was recomputed, so the chain on its own looks ${r.verification.valid ? "intact" : "broken"}.
+      ${a ? `But entry #${a.index} no longer has the fingerprint published outside the system (${esc(a.hash.slice(0, 12))}…), so the rewrite is caught.` : "No outside fingerprint has been published yet, so this rewrite would not be caught."}
+      The real ledger is untouched: ${r.real_ledger.valid && r.real_anchor_check ? "yes" : "no"}.</div>`;
   });
   $("#tamper").addEventListener("click", async () => {
     const idx = +$("#pick").value;

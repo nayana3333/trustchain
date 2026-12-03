@@ -72,6 +72,32 @@ class LedgerIntegrity(unittest.TestCase):
         from trustchain import store
         self.assertTrue(store.ledger().verify()["valid"])
 
+    def test_published_anchor_matches_the_recorded_ledger(self):
+        from trustchain import store
+        from trustchain.anchor import check, load_anchors
+        anchors = load_anchors()
+        self.assertTrue(anchors, "anchors/ledger_anchors.jsonl must hold at least one published hash")
+        self.assertTrue(check(store.ledger(), anchors)["valid"])
+
+    def test_full_rewrite_passes_the_chain_but_fails_the_anchor(self):
+        from trustchain.anchor import check, make_anchor, rewrite_chain
+        led = self.make()
+        anchor = make_anchor(led)
+        forged, before = rewrite_chain(led, 2, "decision", "REJECT")
+        self.assertEqual(before, "APPROVE")
+        self.assertTrue(forged.verify()["valid"])           # the chain alone cannot see a consistent rewrite
+        result = check(forged, [anchor])
+        self.assertFalse(result["valid"])                   # the outside copy of the hash can
+        self.assertFalse(result["anchors"][0]["matches"])
+        self.assertTrue(check(led, [anchor])["valid"])      # the original was not changed
+
+    def test_truncated_ledger_fails_the_anchor(self):
+        from trustchain.anchor import check, make_anchor
+        led = self.make()
+        anchor = make_anchor(led)
+        del led.entries[-2:]
+        self.assertFalse(check(led, [anchor])["valid"])
+
 
 # ---------------------------------------------------------------- policy evaluator
 
@@ -231,6 +257,18 @@ class Sealed(unittest.TestCase):
         sealed = json.loads(p.read_text())
         self.assertFalse(set(sealed["seeds"]) & set(sealed["development_seeds"]))
 
+    def test_audit_checks_used_the_frozen_engine_and_add_up(self):
+        p, q = ROOT / "results" / "audit_checks.json", ROOT / "results" / "sealed.json"
+        if not p.exists():
+            self.skipTest("audit checks not recorded")
+        a, sealed = json.loads(p.read_text()), json.loads(q.read_text())
+        self.assertEqual(a["engine_fingerprint_sha256"], sealed["engine_fingerprint_sha256"])
+        self.assertEqual(a["seeds"], sealed["seeds"])
+        c = a["attribution"]["counts"]
+        self.assertEqual(sum(c.values()), a["attribution"]["audited_defaults"])
+        self.assertEqual(c["named_exact_document"] + c["several_errors_together"] + c["missed_evidence_error"],
+                         a["attribution"]["evidence_to_blame"])
+
 
 # ---------------------------------------------------------------- LLM layer
 
@@ -313,6 +351,19 @@ class WebApi(unittest.TestCase):
         from fastapi.testclient import TestClient
         from trustchain.api import app
         cls.c = TestClient(app)
+
+    def test_verify_reports_the_published_anchor(self):
+        v = self.c.get("/api/ledger/verify").json()
+        self.assertTrue(v["valid"])
+        self.assertTrue(v["anchor_check"]["valid"])
+        self.assertGreaterEqual(v["anchor_check"]["anchors_checked"], 1)
+
+    def test_insider_rewrite_demo_is_caught_by_the_anchor(self):
+        r = self.c.post("/api/ledger/tamper-demo", json={"index": 5, "rewrite": True}).json()
+        self.assertTrue(r["verification"]["valid"])
+        self.assertFalse(r["anchor_check"]["valid"])
+        self.assertTrue(r["real_ledger"]["valid"])
+        self.assertTrue(r["real_anchor_check"])
 
     def test_security_headers(self):
         r = self.c.get("/api/health")

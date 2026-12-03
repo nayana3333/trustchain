@@ -266,28 +266,37 @@ def ledger_entries(kind: str | None = None, offset: int = 0, limit: int = 50):
 
 @app.get("/api/ledger/verify")
 def ledger_verify():
-    return store.ledger().verify()
+    from .anchor import check, load_anchors
+    led = store.ledger()
+    return {**led.verify(), "anchor_check": check(led, load_anchors())}
 
 
 class TamperRequest(BaseModel):
     index: int
     field: str = "decision"
     value: str = "APPROVE"
+    rewrite: bool = False   # also recompute every later hash, as an insider with full control could
 
 
 @app.post("/api/ledger/tamper-demo")
 def tamper_demo(req: TamperRequest):
     """Edit one past entry in a throwaway copy of the ledger and show that verification catches it.
     The real ledger is never modified."""
-    led = Ledger()
-    led.entries = list(store.ledger().entries)   # shares the untouched entries; only the edited one is copied
-    if not 0 <= req.index < len(led.entries):
+    from .anchor import check, load_anchors, rewrite_chain
+    if not 0 <= req.index < len(store.ledger().entries):
         raise HTTPException(400, "Index out of range")
-    entry = led.entries[req.index] = copy.deepcopy(led.entries[req.index])
-    before = entry["payload"].get(req.field)
-    entry["payload"][req.field] = req.value
+    if req.rewrite:
+        led, before = rewrite_chain(store.ledger(), req.index, req.field, req.value)
+    else:
+        led = Ledger()
+        led.entries = list(store.ledger().entries)   # shares the untouched entries; only the edited one is copied
+        entry = led.entries[req.index] = copy.deepcopy(led.entries[req.index])
+        before = entry["payload"].get(req.field)
+        entry["payload"][req.field] = req.value
+    anchors = load_anchors()
     return {"edited_index": req.index, "field": req.field, "before": before, "after": req.value,
-            "verification": led.verify(), "real_ledger": store.ledger().verify()}
+            "rewrite": req.rewrite, "verification": led.verify(), "anchor_check": check(led, anchors),
+            "real_ledger": store.ledger().verify(), "real_anchor_check": check(store.ledger(), anchors)["valid"]}
 
 
 # --------------------------------------------------------------------------- try to fool the AI

@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-88-0f5c40" alt="88 tests">
+    <img src="https://img.shields.io/badge/tests-94-0f5c40" alt="94 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -66,6 +66,8 @@ decision record was changed later.
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
+| The 12% approval promise, 20 sealed draws | Kept over all 18 months in 20 of 20 draws (typical pipeline: 11 of 20); after the downturn in 19 of 20 (typical: 0 of 20) |
+| Audit of 1,013 bad loans | When wrong evidence caused the loan, found it in 193 of 194; never blamed a document that held no planted lie |
 | Fairness | Gaps between age and marital-status groups smaller on 5 of 6 measures; marital status is not a model input |
 | Speed | 414 decisions per second per CPU core; about 4 s per application for the LLM reading (in parallel) |
 
@@ -151,10 +153,11 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (88) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (94) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
+| Promise and audit checks on the sealed draws | `python scripts/run_audit_checks.py` | about 22 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
@@ -169,22 +172,22 @@ stated gap; **not built** = do not assume it.
 | 1 | Approves fewer loans that go bad than a typical pipeline | built | [`results/sealed.json`](results/sealed.json) (20 unseen draws), `results/seeds.json` | Measured on simulated documents around real loans |
 | 2 | Catches more planted false evidence | built | `results/sealed.json`, `results/faults.json` | The planted faults are the kinds we designed for |
 | 3 | The win is not from tuning on the test draws | built | `scripts/run_sealed.py`; test `Sealed` fails if the frozen code changes | The 20 draws reuse the same 4,454 loans in new splits |
-| 4 | Holds on a second real dataset | partial | `results/external_lendingclub.json` | Weaker risk model there; at the 12% promise it approves nothing (see above) |
-| 5 | Approval limit with a stated confidence | partial | `trustchain/riskcontrol.py`, tests `Guarantee` | Assumes new applicants resemble recent ones; after a shock it is restored by the label-shift correction, not instantly |
+| 4 | Holds on a second real dataset | partial | `results/external_lendingclub.json` | Weaker risk model there (AUC about 0.65); at the 12% promise it approves only about 2%, and calibration is not better |
+| 5 | Keeps its 12% approval promise | built | [`results/audit_checks.json`](results/audit_checks.json): within 12% over 18 months in 20 of 20 sealed draws (typical pipeline 11 of 20), and after the downturn in 19 of 20 (typical 0 of 20); `trustchain/riskcontrol.py`, tests `Guarantee` | A 90%-confidence promise, not a certainty: one draw reached 13.3% after the downturn, and single months can go over (2.9 of 18) |
 | 6 | LLM reader reads unfamiliar document layouts | built | `results/reader_eval.json` (held-out layouts) | 40 applications; layouts written by us |
 | 7 | No unchecked LLM value reaches a decision | built | `trustchain/reader.py` `verify`; tests `Reader`, `LLMLayer` | A quote that is real but misleading is caught by the cross-checks, not by the verifier |
 | 8 | Prompt injection cannot get a loan auto-approved | built | `results/injection_eval.json` (48 attacks); tests `GuardCoverage` | The guard is pattern-based: "stealth" attacks pass it by design and are stopped by the later layers |
-| 9 | Tamper-evident record of every step | built | `trustchain/ledger.py`; tests `LedgerIntegrity` | A complete, consistent rewrite of the whole chain needs an outside copy of the latest hash (not built) |
-| 10 | Names the document that caused a bad approval | partial | `results/seeds.json` (attribution precision) | Scored only when it blames a source; most defaults are accepted risk, not evidence errors |
+| 9 | Tamper-evident record of every step, even against an insider | built | `trustchain/ledger.py`, `trustchain/anchor.py`, [`anchors/ledger_anchors.jsonl`](anchors/ledger_anchors.jsonl); tests `LedgerIntegrity`, `WebApi` | The outside copy of the latest hash lives in the public Git history; a bank would also send it daily to an independent party |
+| 10 | Finds the document that caused a bad approval | built | [`results/audit_checks.json`](results/audit_checks.json): 1,013 defaults audited; when the evidence was to blame it found it in 193 of 194, and never blamed a document that held no planted lie | 31 of the 193 are reported as several errors together rather than one document; scored on planted lies |
 | 11 | Learns which documents to trust from outcomes and reviews | built | alerts in the results above; test `test_learning_flips_which_source_wins` | Needs outcomes, which arrive months later |
 | 12 | Tells a rejected applicant what would change the answer | built | `trustchain/recourse.py`; test `Recourse` | Each option is a real re-run of the engine, not advice on whether the borrower can afford it |
 | 13 | Does not use marital status | built | `trustchain/model.py`; tests `Fairness` | Age is still a model input; gaps are measured, not removed |
 | 14 | Answers audit questions from the ledger | built | `results/copilot_eval.json` (10 questions) | Small question set |
-| 15 | Safe to put on a public link | partial | per-visitor sessions, rate limits, size limits, security headers; tests `WebApi`, `Sessions` | One server process; no accounts or login |
+| 15 | Safe to put on a public link | built | per-visitor sessions, rate limits, size limits, security headers, a queue for heavy requests; [`results/live_burst.json`](results/live_burst.json): 12 full checks and 12 page loads at once on the free 512 MB server, all answered, no crash; tests `WebApi`, `Sessions` | Demo scale: one small server and no logins, since visitors' documents are not stored; bank scale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#scaling-to-production) |
 
 **Not built:** real bank documents (the documents are simulated from real loans; real PDFs can be uploaded in the app
-but were not part of the evaluation), an outside anchor for the ledger, a shared session store for several servers, and
-user accounts.
+but were not part of the evaluation), a shared session store for several servers, and user
+accounts.
 
 ### Further limitations
 

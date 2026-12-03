@@ -23,6 +23,28 @@ The decision code was frozen (SHA-256 `26b136d99888830e…` over every module on
 TrustChain sent 6.1% of applications to a person. Reproduce with `python scripts/run_sealed.py --force` (same numbers).
 <!-- SEALED:END -->
 
+## Sealed draws: does the promise hold, and does the audit blame the right thing?
+
+<!-- AUDIT:START -->
+Two more questions on the same 20 sealed draws, with the same frozen engine (fingerprint `26b136d99888830e…`). Reproduce with `python scripts/run_audit_checks.py`.
+
+**Does the 12% approval promise hold?** Default rate among loans approved automatically:
+
+| Period | Typical pipeline: draws within 12% | TrustChain: draws within 12% | TrustChain mean | TrustChain worst draw |
+|---|---:|---:|---:|---:|
+| All 18 months | 11 of 20 | **20 of 20** | 7.5% | 9.2% |
+| Before the downturn | 20 of 20 | **20 of 20** | 5.6% | 7.8% |
+| After the downturn | 0 of 20 | **19 of 20** | 9.6% | 13.3% |
+
+**Does the audit blame the right thing?** Every approved loan that defaulted was audited by deciding it again with the true facts. If that would have rejected it, the evidence was to blame.
+
+| Audited defaults | Evidence to blame | Named the exact document | Several errors together | Missed | Blamed a document with no planted lie |
+|---:|---:|---:|---:|---:|---:|
+| 1,013 | 194 | 162 | 31 | 1 | 0 |
+
+When the evidence was to blame, the audit found it 99% of the time (84% with the exact document, the rest as several errors that only together flip the decision). When it named a document, that document held a planted lie 100% of the time. The other 819 defaults were risk the engine accepted knowingly or calibration drift, and were reported as such.
+<!-- AUDIT:END -->
+
 ## Development results and ablations
 
 

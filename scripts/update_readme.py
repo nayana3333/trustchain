@@ -196,6 +196,35 @@ if s_path.exists():
           "Reproduce with `python scripts/run_sealed.py --force` (same numbers)."]
     _put("SEALED", "\n".join(b))
 
+a_path = ROOT / "results" / "audit_checks.json"
+if a_path.exists():
+    ad = json.loads(a_path.read_text())
+    tgt = ad["target_default_rate"]
+    g, at = ad["guarantee"], ad["attribution"]
+    b = [f"Two more questions on the same {len(ad['seeds'])} sealed draws, with the same frozen engine "
+         f"(fingerprint `{ad['engine_fingerprint_sha256'][:16]}…`). Reproduce with `python scripts/run_audit_checks.py`.", "",
+         f"**Does the {tgt:.0%} approval promise hold?** Default rate among loans approved automatically:", "",
+         f"| Period | Typical pipeline: draws within {tgt:.0%} | TrustChain: draws within {tgt:.0%} | TrustChain mean | TrustChain worst draw |",
+         "|---|---:|---:|---:|---:|"]
+    for key, label in (("whole_period", "All 18 months"), ("before_downturn", "Before the downturn"),
+                       ("after_downturn", "After the downturn")):
+        f_, t_ = g["fixed"][key], g["trustchain"][key]
+        b.append(f"| {label} | {f_['draws_within_promise']} of {f_['draws']} | **{t_['draws_within_promise']} of {t_['draws']}** "
+                 f"| {t_['mean']:.1%} | {t_['worst']:.1%} |")
+    c = at["counts"]
+    b += ["", "**Does the audit blame the right thing?** Every approved loan that defaulted was audited by deciding it "
+          "again with the true facts. If that would have rejected it, the evidence was to blame.", "",
+          "| Audited defaults | Evidence to blame | Named the exact document | Several errors together | Missed | Blamed a document with no planted lie |",
+          "|---:|---:|---:|---:|---:|---:|",
+          f"| {at['audited_defaults']:,} | {at['evidence_to_blame']} | {c['named_exact_document']} | "
+          f"{c['several_errors_together']} | {c['missed_evidence_error']} | {c['wrongly_blamed_document']} |", "",
+          f"When the evidence was to blame, the audit found it {at['found_when_evidence_to_blame']:.0%} of the time "
+          f"({at['named_exact_document_share']:.0%} with the exact document, the rest as several errors that only "
+          f"together flip the decision). When it named a document, that document held a planted lie "
+          f"{at['precision_when_naming_a_document']:.0%} of the time. The other {c['not_evidence']:,} defaults were "
+          "risk the engine accepted knowingly or calibration drift, and were reported as such."]
+    _put("AUDIT", "\n".join(b))
+
 e_path = ROOT / "results" / "external_lendingclub.json"
 if e_path.exists():
     ex = json.loads(e_path.read_text())

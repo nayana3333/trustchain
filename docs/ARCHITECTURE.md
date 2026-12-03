@@ -43,7 +43,7 @@ flowchart LR
 | Slowest step | LLM reading, about 4 s per application, network-bound | A queue of reader workers; cache readings by document fingerprint; the rule parser and the human queue cover an LLM outage |
 | Cost | About $0.0002 of LLM tokens per application | About $220 of LLM tokens per million applications |
 | Visitor state | Per-visitor sessions in one process's memory | Move sessions and the review queue to Redis so any container can serve any visitor |
-| Ledger | One hash-chained file | Append-only table; publish the latest hash outside the system every day so even a full rewrite is detectable |
+| Ledger | One hash-chained file; its latest hash is published in the public Git history (`anchors/`), so even a full rewrite is caught | Append-only table; publish the latest hash outside the system every day so even a full rewrite is detectable |
 | Versions | Every decision records the model version and the policy rules it used | A registry of models and policy files; a new version is released only after the sealed test passes |
 | Monitoring | Drift and label-shift alerts, the approval guarantee monitor, fairness gaps | The same signals on a dashboard, with alerts to the risk team |
 | Personal data | Visitors' documents are never written to disk on the public server; the ledger stores a fingerprint of each application | The same, plus retention limits under India's Digital Personal Data Protection Act, 2023 |
@@ -55,8 +55,8 @@ flowchart LR
 |---|---|---|
 | POST | `/api/decide` | Decide a new application from its documents (one fact per line) with the engine's learned state |
 | GET | `/api/decisions`, `/api/decisions/{id}` | Replayed decisions; full trace, outcome, counterfactual audit, ledger entries |
-| GET | `/api/ledger`, `/api/ledger/verify` | Audit ledger entries and chain verification |
-| POST | `/api/ledger/tamper-demo` | Edits a throwaway copy of the ledger and shows verification catching it |
+| GET | `/api/ledger`, `/api/ledger/verify` | Audit ledger entries; chain verification plus the check against the published hash |
+| POST | `/api/ledger/tamper-demo` | Edits a throwaway copy of the ledger (optionally recomputing every later hash, as an insider could) and shows which check catches it |
 | GET | `/api/summary`, `/api/reliability`, `/api/scenarios` | Evaluation results, learned reliability, demo cases |
 | GET, POST | `/api/check/form`, `/api/check/samples`, `/api/check`, `/api/pdf-text` | Check a new application from typed or uploaded documents |
 | POST | `/api/outcome/{id}` | Report the real outcome of a checked application: attribution, learning, re-check |
@@ -78,6 +78,7 @@ trustchain/model.py      risk model, label-shift estimation, outcome recalibrati
 trustchain/riskcontrol.py Learn-then-Test thresholds
 trustchain/engine.py     the decision engine and its trace
 trustchain/ledger.py     hash-chained audit ledger
+trustchain/anchor.py       outside copies of the ledger's latest hash; catches a full rewrite of the chain
 trustchain/attribution.py counterfactual error attribution
 trustchain/simulate.py   18-month replay, feedback loop, baselines
 trustchain/messy.py      free-text document generator (several formats, some held out)
@@ -94,5 +95,6 @@ trustchain/check.py      'Check an application': typed or uploaded documents thr
 trustchain/static/       the web app (no build step)
 scripts/                 evaluation scripts
 tests/                   unit and API tests
+anchors/                 published ledger hashes (the outside copy)
 results/                 committed evaluation outputs (traces, ledger, learned state)
 ```
