@@ -8,6 +8,12 @@ On each of the 20 sealed draws (frozen engine), both systems are made to approve
 * At the typical pipeline's approval rate: TrustChain approves as many applicants as the typical pipeline did,
   taking those with its lowest risk scores (its risk is averaged over the competing versions of the evidence).
 
+* Same approvals and the same review budget: the typical pipeline also gets as many human reviews as TrustChain
+  used. It sends the applicants whose form-based score is closest to its approval cut-off; the reviewer sees the
+  true values (exactly as TrustChain's reviewer does) and the applicant is re-scored on them. Then it approves as
+  many applicants as TrustChain did, lowest risk first. Reported per 1,000 applicants: approved, defaults among
+  them, applicants who would have repaid but were turned away, and reviews used.
+
 Defaults and profit are then computed from the real outcomes. Profit uses the same economics as the replay; the
 re-ranked selections leave out review costs, so the TrustChain-as-run profit (which pays for reviews) is also shown.
 
@@ -44,6 +50,29 @@ def pick(rows, k, econ):
     return {"approved": k, "approval_rate": round(k / len(rows), 4),
             "default_rate": round(sum(r["y"] for r in chosen) / max(k, 1), 4),
             "profit": round(sum(value(r, econ) for r in chosen), 1)}
+
+
+def counts(chosen_ids, rows, reviews, n):
+    by = {r["applicant_id"]: r for r in rows}
+    chosen = [by[i] for i in chosen_ids]
+    scale = 1000 / n
+    return {"approved": round(len(chosen) * scale, 1),
+            "defaults": round(sum(r["y"] for r in chosen) * scale, 1),
+            "repayers_turned_away": round(sum(1 for r in rows if r["y"] == 0 and r["applicant_id"] not in chosen_ids) * scale, 1),
+            "reviews": round(reviews * scale, 1),
+            "default_rate": round(sum(r["y"] for r in chosen) / max(len(chosen), 1), 4)}
+
+
+def typical_with_reviews(fixed, apps, k, reviews):
+    """The typical pipeline with the same review budget, approving k applicants."""
+    rows = fixed.rows
+    cut = sorted(r["p"] for r in rows)[k - 1] if k else 0.0
+    nearest = sorted(rows, key=lambda r: abs(r["p"] - cut))[:reviews]
+    p_final = {r["applicant_id"]: r["p"] for r in rows}
+    for r in nearest:   # the reviewer pulls the original documents and sees the true values
+        p_final[r["applicant_id"]] = float(fixed.model.predict([apps[r["applicant_id"]].truth])[0])
+    chosen = set(sorted(p_final, key=p_final.get)[:k])
+    return chosen
 
 
 def as_run(rows):
@@ -83,14 +112,22 @@ def main():
         model = RiskModel(seed=seed).fit(train)
         fixed = FixedRun(config, model)
         tc = TrustChainRun("TrustChain", config, model, calib, learn=True)
-        by_month = defaultdict(list)
+        by_month, apps = defaultdict(list), {}
         for app in replay(pool, scen):
             by_month[app.month].append(app)
+            apps[app.applicant_id] = app
         for m in range(1, scen.months + 1):
             fixed.step(m, by_month[m])
             tc.step(m, by_month[m])
         f_run, t_run = as_run(fixed.rows), as_run(tc.rows)
-        row = {"seed": seed,
+        n, k = len(tc.rows), t_run["approved"]
+        reviews = sum(1 for r in tc.rows if r["decided_by"] == "human")
+        tc_ids = {r["applicant_id"] for r in tc.rows if r["final"] == "APPROVE"}
+        equal = {"trustchain": counts(tc_ids, tc.rows, reviews, n),
+                 "typical_same_reviews": counts(typical_with_reviews(fixed, apps, k, reviews), fixed.rows, reviews, n),
+                 "typical_no_reviews": counts({r["applicant_id"] for r in sorted(fixed.rows, key=lambda r: r["p"])[:k]},
+                                              fixed.rows, 0, n)}
+        row = {"seed": seed, "same_approvals_and_reviews_per_1000": equal,
                "typical_as_run": f_run, "trustchain_as_run": t_run,
                "at_trustchain_rate": {"typical": pick(fixed.rows, t_run["approved"], econ),
                                       "trustchain": pick(tc.rows, t_run["approved"], econ)},
@@ -114,6 +151,15 @@ def main():
     summary["trustchain_as_run_vs_typical_same_count"] = {
         "default_rate": compare(flat, "typical", "trustchain", "default_rate", "lower"),
         "profit": compare(flat, "typical", "trustchain", "profit", "higher")}
+    eq = {}
+    for who in ("trustchain", "typical_same_reviews", "typical_no_reviews"):
+        eq[who] = {key: round(statistics.mean(r["same_approvals_and_reviews_per_1000"][who][key] for r in out_rows), 1)
+                   for key in ("approved", "defaults", "repayers_turned_away", "reviews")}
+    flat = [{"typical": r["same_approvals_and_reviews_per_1000"]["typical_same_reviews"],
+             "trustchain": r["same_approvals_and_reviews_per_1000"]["trustchain"]} for r in out_rows]
+    eq["defaults_compared"] = compare(flat, "typical", "trustchain", "defaults", "lower")
+    eq["repayers_turned_away_compared"] = compare(flat, "typical", "trustchain", "repayers_turned_away", "lower")
+    summary["same_approvals_and_reviews_per_1000"] = eq
     summary["as_run_approval_rate"] = {
         "typical": round(statistics.mean(r["typical_as_run"]["approval_rate"] for r in out_rows), 4),
         "trustchain": round(statistics.mean(r["trustchain_as_run"]["approval_rate"] for r in out_rows), 4)}

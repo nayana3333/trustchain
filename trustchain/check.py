@@ -23,7 +23,7 @@ from .engine import decide
 from .evidence import Fact
 from .guard import sanitize
 from .llm import LLMUnavailable
-from .reader import llm_read, rule_read
+from .reader import llm_read, rule_read_cited
 
 FORM = [  # key, label, kind, options/placeholder
     ("amount", "Loan amount requested", "number", "1000"),
@@ -117,10 +117,11 @@ def check(form, documents, applicant_id=None):
             fs, log = llm_read(s, lines)
             return s, lines, fs, log, "llm"
         except LLMUnavailable:
-            vals = rule_read(s, lines)
-            fs = [Fact(k, s, v, 1, lines[0]) for k, v in vals.items()]
-            log = {"source": s, "reader": "rules", "accepted": [{"field": k, "value": v, "check": "rule-based parser"}
-                                                               for k, v in vals.items()], "rejected": []}
+            vals = rule_read_cited(s, lines)
+            fs = [Fact(k, s, v, line, lines[line - 1]) for k, (v, line) in vals.items()]
+            log = {"source": s, "reader": "rules", "accepted": [{"field": k, "value": v, "line": line,
+                                                                "quotes": [lines[line - 1]], "check": "rule-based parser"}
+                                                               for k, (v, line) in vals.items()], "rejected": []}
             return s, lines, fs, log, "rules"
 
     # the three documents are read in parallel (the LLM calls are network-bound)

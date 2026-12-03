@@ -1,0 +1,493 @@
+{
+  "what": "TrustChain with a reviewer who is sometimes fooled (frozen engine, first 10 sealed draws)",
+  "engine_fingerprint_sha256": "26b136d99888830e2a4b7905d1431c7b6ca949f6a2a089ee2c8576d48b9c4095",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "error_rates": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "review_cost": 25,
+  "summary": {
+    "0.0": {
+      "defaults_among_approved": 0.0851,
+      "profit": 58928.1,
+      "draws_fewer_defaults_than_typical": 10,
+      "draws_more_profit_than_typical": 8,
+      "approval_rate": 0.3849,
+      "break_even_review_cost_median": 68.25
+    },
+    "0.1": {
+      "defaults_among_approved": 0.0847,
+      "profit": 57927.3,
+      "draws_fewer_defaults_than_typical": 10,
+      "draws_more_profit_than_typical": 8,
+      "approval_rate": 0.3837,
+      "break_even_review_cost_median": 55.8
+    },
+    "0.25": {
+      "defaults_among_approved": 0.0843,
+      "profit": 58530.8,
+      "draws_fewer_defaults_than_typical": 10,
+      "draws_more_profit_than_typical": 8,
+      "approval_rate": 0.3886,
+      "break_even_review_cost_median": 54.85
+    },
+    "0.5": {
+      "defaults_among_approved": 0.0838,
+      "profit": 57997.3,
+      "draws_fewer_defaults_than_typical": 10,
+      "draws_more_profit_than_typical": 8,
+      "approval_rate": 0.3865,
+      "break_even_review_cost_median": 52.05
+    },
+    "typical": {
+      "defaults_among_approved": 0.1302,
+      "profit": 47983.6
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "typical": {
+        "approved_default_rate": 0.1149,
+        "profit": 60260.1
+      },
+      "0.0": {
+        "approved_default_rate": 0.0739,
+        "profit": 75309.8,
+        "refer_rate": 0.052,
+        "final_approve_rate": 0.4508,
+        "reviews": 131,
+        "audits": 124,
+        "break_even_review_cost": 84.0
+      },
+      "0.1": {
+        "approved_default_rate": 0.0726,
+        "profit": 75173.9,
+        "refer_rate": 0.0976,
+        "final_approve_rate": 0.4536,
+        "reviews": 246,
+        "audits": 121,
+        "break_even_review_cost": 65.6
+      },
+      "0.25": {
+        "approved_default_rate": 0.0742,
+        "profit": 74229.4,
+        "refer_rate": 0.1294,
+        "final_approve_rate": 0.4599,
+        "reviews": 326,
+        "audits": 117,
+        "break_even_review_cost": 56.5
+      },
+      "0.5": {
+        "approved_default_rate": 0.0762,
+        "profit": 72869.2,
+        "refer_rate": 0.1302,
+        "final_approve_rate": 0.4635,
+        "reviews": 328,
+        "audits": 118,
+        "break_even_review_cost": 53.3
+      }
+    },
+    {
+      "seed": 1002,
+      "typical": {
+        "approved_default_rate": 0.1322,
+        "profit": 57737.2
+      },
+      "0.0": {
+        "approved_default_rate": 0.0891,
+        "profit": 73024.6,
+        "refer_rate": 0.0417,
+        "final_approve_rate": 0.3921,
+        "reviews": 105,
+        "audits": 133,
+        "break_even_review_cost": 89.2
+      },
+      "0.1": {
+        "approved_default_rate": 0.0852,
+        "profit": 72915.8,
+        "refer_rate": 0.0651,
+        "final_approve_rate": 0.3817,
+        "reviews": 164,
+        "audits": 131,
+        "break_even_review_cost": 76.5
+      },
+      "0.25": {
+        "approved_default_rate": 0.0859,
+        "profit": 73396.5,
+        "refer_rate": 0.0988,
+        "final_approve_rate": 0.402,
+        "reviews": 249,
+        "audits": 125,
+        "break_even_review_cost": 66.9
+      },
+      "0.5": {
+        "approved_default_rate": 0.0859,
+        "profit": 73265.5,
+        "refer_rate": 0.1107,
+        "final_approve_rate": 0.4067,
+        "reviews": 279,
+        "audits": 124,
+        "break_even_review_cost": 63.5
+      }
+    },
+    {
+      "seed": 1003,
+      "typical": {
+        "approved_default_rate": 0.1265,
+        "profit": 56462.2
+      },
+      "0.0": {
+        "approved_default_rate": 0.0992,
+        "profit": 56293.2,
+        "refer_rate": 0.0897,
+        "final_approve_rate": 0.444,
+        "reviews": 226,
+        "audits": 125,
+        "break_even_review_cost": 24.5
+      },
+      "0.1": {
+        "approved_default_rate": 0.1005,
+        "profit": 52069.5,
+        "refer_rate": 0.1091,
+        "final_approve_rate": 0.4341,
+        "reviews": 275,
+        "audits": 126,
+        "break_even_review_cost": 14.0
+      },
+      "0.25": {
+        "approved_default_rate": 0.0994,
+        "profit": 51066.6,
+        "refer_rate": 0.1218,
+        "final_approve_rate": 0.427,
+        "reviews": 307,
+        "audits": 124,
+        "break_even_review_cost": 12.5
+      },
+      "0.5": {
+        "approved_default_rate": 0.0983,
+        "profit": 50879.2,
+        "refer_rate": 0.1242,
+        "final_approve_rate": 0.4238,
+        "reviews": 313,
+        "audits": 122,
+        "break_even_review_cost": 12.2
+      }
+    },
+    {
+      "seed": 1004,
+      "typical": {
+        "approved_default_rate": 0.1419,
+        "profit": 45392.4
+      },
+      "0.0": {
+        "approved_default_rate": 0.0948,
+        "profit": 56727.7,
+        "refer_rate": 0.0389,
+        "final_approve_rate": 0.381,
+        "reviews": 98,
+        "audits": 129,
+        "break_even_review_cost": 74.9
+      },
+      "0.1": {
+        "approved_default_rate": 0.0938,
+        "profit": 55358.7,
+        "refer_rate": 0.0746,
+        "final_approve_rate": 0.3849,
+        "reviews": 188,
+        "audits": 124,
+        "break_even_review_cost": 56.9
+      },
+      "0.25": {
+        "approved_default_rate": 0.1004,
+        "profit": 57399.2,
+        "refer_rate": 0.1036,
+        "final_approve_rate": 0.419,
+        "reviews": 261,
+        "audits": 116,
+        "break_even_review_cost": 56.8
+      },
+      "0.5": {
+        "approved_default_rate": 0.0991,
+        "profit": 58532.2,
+        "refer_rate": 0.1103,
+        "final_approve_rate": 0.4206,
+        "reviews": 278,
+        "audits": 115,
+        "break_even_review_cost": 58.4
+      }
+    },
+    {
+      "seed": 1005,
+      "typical": {
+        "approved_default_rate": 0.1187,
+        "profit": 54774.9
+      },
+      "0.0": {
+        "approved_default_rate": 0.0654,
+        "profit": 61143.0,
+        "refer_rate": 0.0496,
+        "final_approve_rate": 0.3278,
+        "reviews": 125,
+        "audits": 132,
+        "break_even_review_cost": 49.8
+      },
+      "0.1": {
+        "approved_default_rate": 0.0656,
+        "profit": 62148.4,
+        "refer_rate": 0.0508,
+        "final_approve_rate": 0.3329,
+        "reviews": 128,
+        "audits": 132,
+        "break_even_review_cost": 53.4
+      },
+      "0.25": {
+        "approved_default_rate": 0.0638,
+        "profit": 63275.9,
+        "refer_rate": 0.0679,
+        "final_approve_rate": 0.3361,
+        "reviews": 171,
+        "audits": 130,
+        "break_even_review_cost": 53.2
+      },
+      "0.5": {
+        "approved_default_rate": 0.0527,
+        "profit": 59779.7,
+        "refer_rate": 0.079,
+        "final_approve_rate": 0.2937,
+        "reviews": 199,
+        "audits": 129,
+        "break_even_review_cost": 40.3
+      }
+    },
+    {
+      "seed": 1006,
+      "typical": {
+        "approved_default_rate": 0.1726,
+        "profit": 23609.7
+      },
+      "0.0": {
+        "approved_default_rate": 0.0863,
+        "profit": 52732.6,
+        "refer_rate": 0.0615,
+        "final_approve_rate": 0.3127,
+        "reviews": 155,
+        "audits": 125,
+        "break_even_review_cost": 129.0
+      },
+      "0.1": {
+        "approved_default_rate": 0.0862,
+        "profit": 52620.1,
+        "refer_rate": 0.0639,
+        "final_approve_rate": 0.3131,
+        "reviews": 161,
+        "audits": 125,
+        "break_even_review_cost": 126.4
+      },
+      "0.25": {
+        "approved_default_rate": 0.0867,
+        "profit": 50504.1,
+        "refer_rate": 0.0742,
+        "final_approve_rate": 0.3067,
+        "reviews": 187,
+        "audits": 124,
+        "break_even_review_cost": 111.5
+      },
+      "0.5": {
+        "approved_default_rate": 0.0971,
+        "profit": 46503.5,
+        "refer_rate": 0.0976,
+        "final_approve_rate": 0.327,
+        "reviews": 246,
+        "audits": 124,
+        "break_even_review_cost": 86.9
+      }
+    },
+    {
+      "seed": 1007,
+      "typical": {
+        "approved_default_rate": 0.115,
+        "profit": 62611.2
+      },
+      "0.0": {
+        "approved_default_rate": 0.0886,
+        "profit": 66964.0,
+        "refer_rate": 0.0929,
+        "final_approve_rate": 0.4254,
+        "reviews": 234,
+        "audits": 123,
+        "break_even_review_cost": 37.2
+      },
+      "0.1": {
+        "approved_default_rate": 0.0867,
+        "profit": 67512.0,
+        "refer_rate": 0.1032,
+        "final_approve_rate": 0.421,
+        "reviews": 260,
+        "audits": 122,
+        "break_even_review_cost": 37.8
+      },
+      "0.25": {
+        "approved_default_rate": 0.0893,
+        "profit": 67389.8,
+        "refer_rate": 0.1175,
+        "final_approve_rate": 0.4357,
+        "reviews": 296,
+        "audits": 122,
+        "break_even_review_cost": 36.4
+      },
+      "0.5": {
+        "approved_default_rate": 0.0839,
+        "profit": 68682.2,
+        "refer_rate": 0.1214,
+        "final_approve_rate": 0.421,
+        "reviews": 306,
+        "audits": 122,
+        "break_even_review_cost": 39.2
+      }
+    },
+    {
+      "seed": 1008,
+      "typical": {
+        "approved_default_rate": 0.1381,
+        "profit": 25205.2
+      },
+      "0.0": {
+        "approved_default_rate": 0.087,
+        "profit": 48434.4,
+        "refer_rate": 0.0671,
+        "final_approve_rate": 0.3738,
+        "reviews": 169,
+        "audits": 123,
+        "break_even_review_cost": 104.6
+      },
+      "0.1": {
+        "approved_default_rate": 0.0908,
+        "profit": 44512.9,
+        "refer_rate": 0.0869,
+        "final_approve_rate": 0.3758,
+        "reviews": 219,
+        "audits": 123,
+        "break_even_review_cost": 81.5
+      },
+      "0.25": {
+        "approved_default_rate": 0.0762,
+        "profit": 52409.4,
+        "refer_rate": 0.0909,
+        "final_approve_rate": 0.354,
+        "reviews": 229,
+        "audits": 123,
+        "break_even_review_cost": 102.3
+      },
+      "0.5": {
+        "approved_default_rate": 0.0784,
+        "profit": 51300.4,
+        "refer_rate": 0.1044,
+        "final_approve_rate": 0.3643,
+        "reviews": 263,
+        "audits": 118,
+        "break_even_review_cost": 93.5
+      }
+    },
+    {
+      "seed": 1009,
+      "typical": {
+        "approved_default_rate": 0.1256,
+        "profit": 39463.5
+      },
+      "0.0": {
+        "approved_default_rate": 0.0885,
+        "profit": 50225.2,
+        "refer_rate": 0.0667,
+        "final_approve_rate": 0.3901,
+        "reviews": 168,
+        "audits": 126,
+        "break_even_review_cost": 61.6
+      },
+      "0.1": {
+        "approved_default_rate": 0.0881,
+        "profit": 48777.2,
+        "refer_rate": 0.075,
+        "final_approve_rate": 0.3873,
+        "reviews": 189,
+        "audits": 125,
+        "break_even_review_cost": 54.7
+      },
+      "0.25": {
+        "approved_default_rate": 0.0893,
+        "profit": 48222.2,
+        "refer_rate": 0.0964,
+        "final_approve_rate": 0.3909,
+        "reviews": 243,
+        "audits": 119,
+        "break_even_review_cost": 49.2
+      },
+      "0.5": {
+        "approved_default_rate": 0.0883,
+        "profit": 49170.2,
+        "refer_rate": 0.1004,
+        "final_approve_rate": 0.3865,
+        "reviews": 253,
+        "audits": 123,
+        "break_even_review_cost": 50.8
+      }
+    },
+    {
+      "seed": 1010,
+      "typical": {
+        "approved_default_rate": 0.1169,
+        "profit": 54319.2
+      },
+      "0.0": {
+        "approved_default_rate": 0.0779,
+        "profit": 48426.8,
+        "refer_rate": 0.0679,
+        "final_approve_rate": 0.3516,
+        "reviews": 171,
+        "audits": 132,
+        "break_even_review_cost": 5.6
+      },
+      "0.1": {
+        "approved_default_rate": 0.0777,
+        "profit": 48184.2,
+        "refer_rate": 0.079,
+        "final_approve_rate": 0.3524,
+        "reviews": 199,
+        "audits": 129,
+        "break_even_review_cost": 6.3
+      },
+      "0.25": {
+        "approved_default_rate": 0.0782,
+        "profit": 47415.2,
+        "refer_rate": 0.0913,
+        "final_approve_rate": 0.3552,
+        "reviews": 230,
+        "audits": 126,
+        "break_even_review_cost": 5.6
+      },
+      "0.5": {
+        "approved_default_rate": 0.0776,
+        "profit": 48990.7,
+        "refer_rate": 0.0968,
+        "final_approve_rate": 0.3579,
+        "reviews": 244,
+        "audits": 126,
+        "break_even_review_cost": 10.6
+      }
+    }
+  ]
+}

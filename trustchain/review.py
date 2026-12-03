@@ -55,10 +55,32 @@ def live_trace(applicant_id):
     return _s()["live"].get(applicant_id)
 
 
+KEEP_DECISION_STATES = 10   # decision-time trust tables kept per visitor (about 60 KB each)
+
+
 def remember_live(trace, app_in=None):
-    _s()["live"][trace["applicant_id"]] = trace
+    sess = _s()
+    sess["live"][trace["applicant_id"]] = trace
     if app_in is not None:
-        _s().setdefault("inputs", {})[trace["applicant_id"]] = app_in
+        sess.setdefault("inputs", {})[trace["applicant_id"]] = app_in
+    # keep the source trust exactly as it was when this decision was made, so a later outcome report re-runs the
+    # decision as it was made (the replay keeps the same kind of decision-time snapshot)
+    with _lock:
+        kept = sess.setdefault("decided_with", {})
+        kept.pop(trace["applicant_id"], None)
+        kept[trace["applicant_id"]] = sess["reliability"].copy()
+        while len(kept) > KEEP_DECISION_STATES:
+            kept.pop(next(iter(kept)))
+
+
+def decision_state(applicant_id):
+    """The engine as it stood when this application was decided, or None if that snapshot is no longer kept."""
+    from .engine import EngineSettings, EngineState
+    rel = _s().get("decided_with", {}).get(applicant_id)
+    if rel is None:
+        return None
+    st = store.state()
+    return EngineState(store.config(), st["model"], rel, st["thresholds"], EngineSettings())
 
 
 def live_input(applicant_id):

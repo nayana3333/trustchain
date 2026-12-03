@@ -376,6 +376,7 @@ textarea { width: 100%; min-height: 160px; resize: vertical; padding: 10px 12px;
 .status { padding: 12px 14px; border-radius: 10px; font-weight: 600; margin-top: 14px; }
 .status.good { background: var(--ok-bg); color: var(--ok); }
 .status.bad { background: var(--bad-bg); color: var(--bad); }
+.status.warn { background: var(--warn-bg, #fff4e0); color: var(--warn); }
 select { background: var(--surface); border: 1px solid var(--line-2); border-radius: 9px; padding: 9px 10px; }
 .ledger-panel { padding: 18px; }
 

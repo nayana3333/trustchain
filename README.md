@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-96-0f5c40" alt="96 tests">
+    <img src="https://img.shields.io/badge/tests-101-0f5c40" alt="101 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -58,6 +58,8 @@ decision record was changed later.
 | **8.3%** vs 12.2% for a typical pipeline | **70%** vs 46% | **2.9** vs 8.8 | **+12%** |
 
 *Sealed test on 4,454 real consumer loans with known repayment outcomes: the decision code was frozen, then run once on 20 random draws never used while building it, each replayed over 18 months. TrustChain was better on 20/20, 20/20 and 20/20 of them (Wilcoxon p < 0.001) and earned more on 16/20. Also checked on a second real dataset and under three stress tests ([details](docs/EVALUATION.md#sealed-test-was-it-tuned-until-it-won)).*
+
+*TrustChain approves 37.5% of applicants and the typical pipeline 50.8%; most of the gap in defaults comes from that, because TrustChain works out how many it can approve within its 12% promise and the typical pipeline, trusting the form, overshoots it. How the two compare when made to approve the same number is [measured here](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer).*
 <!-- HEADLINE:END -->
 
 | Also measured | Result |
@@ -66,7 +68,8 @@ decision record was changed later.
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
-| Same approval rate for both | Approves 37.5% against the typical pipeline's 50.8%, and most of the default gap comes from that. Made to approve as many as the typical pipeline, it still picks better loans: 11.5% vs 12.2% defaults (20 of 20 draws), 16% more profit ([details](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer)) |
+| Same approval rate for both | Approves 37.5% against the typical pipeline's 50.8%, and most of the default gap comes from that. At the typical pipeline's volume it still picks better loans: 11.5% vs 12.2% defaults (20 of 20 draws), 16% more profit. At its own volume, with the same review budget for both, the two are about equal ([details](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer)) |
+| Human reviewer fooled half the time | Defaults among approved stay at 8.4% (typical pipeline 13.0%), profit almost unchanged ([details](docs/EVALUATION.md#what-if-the-human-reviewer-is-sometimes-fooled)) |
 | The 12% approval promise, 20 sealed draws | Kept over all 18 months in 20 of 20 draws (typical pipeline: 11 of 20); after the downturn in 19 of 20 (typical: 0 of 20) |
 | Audit of 1,013 bad loans | When wrong evidence caused the loan, found it in 193 of 194; never blamed a document that held no planted lie |
 | Fairness | Gaps between age and marital-status groups smaller on 5 of 6 measures; marital status is not a model input |
@@ -154,12 +157,13 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (96) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (101) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
 | Promise and audit checks on the sealed draws | `python scripts/run_audit_checks.py` | about 22 min |
 | Same approval rate comparison | `python scripts/run_same_approval.py` | about 6 min |
+| Reviewer who is sometimes fooled | `python scripts/run_reviewer_errors.py` | about 5 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
@@ -171,7 +175,7 @@ stated gap; **not built** = do not assume it.
 
 | # | Claim | Status | Evidence | Limit |
 |---|---|---|---|---|
-| 1 | Approves fewer loans that go bad than a typical pipeline | built | [`results/sealed.json`](results/sealed.json) (20 unseen draws), [`results/same_approval.json`](results/same_approval.json) | Measured on simulated documents around real loans. Most of the gap comes from approving fewer (37.5% vs 50.8%); at the same approval rate the gap is smaller (11.5% vs 12.2%) |
+| 1 | Approves fewer loans that go bad than a typical pipeline | built | [`results/sealed.json`](results/sealed.json) (20 unseen draws), [`results/same_approval.json`](results/same_approval.json) | Measured on simulated documents around real loans. Most of the gap comes from approving fewer (37.5% vs 50.8%). At the typical pipeline's volume TrustChain still has fewer defaults (11.5% vs 12.2%, 20 of 20 draws); at TrustChain's volume with the same review budget the two are about equal (31.1 vs 32.5 defaults per 1,000 applicants, not statistically clear) |
 | 2 | Catches more planted false evidence | built | `results/sealed.json`, `results/faults.json` | The planted faults are the kinds we designed for |
 | 3 | The win is not from tuning on the test draws | built | `scripts/run_sealed.py`; test `Sealed` fails if the frozen code changes | The 20 draws reuse the same 4,454 loans in new splits |
 | 4 | Holds on a second real dataset | partial | `results/external_lendingclub.json` | Weaker risk model there (AUC about 0.65); at the 12% promise it approves only about 2%, and calibration is not better |
@@ -193,7 +197,17 @@ accounts.
 
 ### Further limitations
 
-* The human reviewer is simulated as someone who sees the true values and applies the same break-even rule.
+* The human reviewer is simulated as someone who sees the true values and applies the same break-even rule. The
+  result barely changes when half the reviews go wrong ([measured](docs/EVALUATION.md#what-if-the-human-reviewer-is-sometimes-fooled)),
+  but no real reviewer was involved.
+* The risk-control module also computes a rejection boundary (a cap on good applicants turned away). The frozen
+  engine does not use it: below the approval line it approves, above it rejects, and it refers a case to a person only
+  when a policy rule, a security flag or the value of a review calls for it. Routing the band between the two
+  boundaries to people was not evaluated, so it was left out of the sealed engine.
+* When no single corrected document flips a bad approval but correcting all of them does, the audit reports
+  "several errors together" (31 of 194 cases); it does not yet search for the smallest set of corrections.
+* The outside copy of the ledger hash lives in the public Git history. Anyone who cloned the repository earlier, or
+  received the hash another way, can detect a later rewrite; a lender would also send it to an independent party.
 * Label-shift estimation assumes a downturn changes how many risky applicants arrive, not what a risky applicant looks
   like. TrustChain lets unlabeled data only tighten risk; loosening needs real outcomes.
 

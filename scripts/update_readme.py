@@ -244,6 +244,23 @@ if q_path.exists():
          f"{tc['default_rate']['trustchain_better']} of {tc['default_rate']['draws']} (p = {tc['default_rate']['wilcoxon_p']:.2f}) | "
          f"**{tc['profit']['typical_mean']:,.0f}** | {tc['profit']['trustchain_mean']:,.0f} | "
          f"{tc['profit']['trustchain_better']} of {tc['profit']['draws']} |", "",
+         "", "**Same approvals and the same review budget**, per 1,000 applicants (the typical pipeline sends its "
+         "borderline cases to the same kind of reviewer, who sees the true values):", "",
+         "| Per 1,000 applicants | Approved | Defaults among them | Would-be repayers turned away | Reviews used |",
+         "|---|---:|---:|---:|---:|"]
+    eq = qd.get("same_approvals_and_reviews_per_1000")
+    if eq:
+        for who, label in (("typical_no_reviews", "Typical pipeline, no reviews"),
+                           ("typical_same_reviews", "Typical pipeline, same reviews as TrustChain"),
+                           ("trustchain", "**TrustChain**")):
+            e = eq[who]
+            b.append(f"| {label} | {e['approved']:.0f} | {e['defaults']:.1f} | {e['repayers_turned_away']:.1f} | {e['reviews']:.0f} |")
+        dc = eq["defaults_compared"]
+        b += ["", f"At the same volume and review budget TrustChain had fewer defaults in {dc['trustchain_better']} of "
+              f"{dc['draws']} draws, {abs(dc['mean_difference']):.1f} fewer per 1,000 applicants (95% range "
+              f"{dc['ci95'][0]:.1f} to {dc['ci95'][1]:.1f}, p = {dc['wilcoxon_p']:.2f}): a small difference that is not "
+              "statistically clear. At this volume the two systems choose almost the same loans."]
+    b += ["",
          "**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical "
          f"pipeline trusts the application form, so it believes about {ar['typical']:.0%} of applicants are safe and ends at "
          f"{ty['default_rate']['typical_mean']:.1%} defaults, over its own 12% target. TrustChain works out by itself, from "
@@ -251,8 +268,30 @@ if q_path.exists():
          f"At the same approval rate its ranking is still better (first row: {ty['default_rate']['trustchain_better']} of 20 draws). "
          "A typical pipeline told the right approval rate in hindsight reaches about the same default rate "
          "and more profit, partly because TrustChain pays for human reviews (second row). A lender does not have that "
-         "hindsight; finding the safe approval rate without it is what the approval guarantee is for."]
+         "hindsight; finding the safe approval rate without it is what the approval guarantee is for. The measured gains "
+         "that do not depend on volume are the ones above it: lies caught, the promise kept, and every decision traceable."]
     _put("SAME", "\n".join(b))
+
+r_path = ROOT / "results" / "reviewer_errors.json"
+if r_path.exists():
+    rd = json.loads(r_path.read_text())
+    sm = rd["summary"]
+    n = len(rd["seeds"])
+    b = [f"In the main evaluation the human reviewer sees the true values. Here a share of reviews and audits goes wrong: "
+         "the reviewer believes the applicant's own form, and TrustChain also learns the wrong lesson from it. Frozen "
+         f"engine, first {n} sealed draws (`python scripts/run_reviewer_errors.py`).", "",
+         "| Reviews that go wrong | Defaults among approved | Profit | Fewer defaults than typical | More profit than typical | Review cost at which profit falls to typical's |",
+         "|---:|---:|---:|---:|---:|---:|"]
+    for k in [str(x) for x in rd["error_rates"]]:
+        e = sm[k]
+        b.append(f"| {float(k):.0%} | {e['defaults_among_approved']:.1%} | {e['profit']:,.0f} | {e['draws_fewer_defaults_than_typical']} of {n} "
+                 f"| {e['draws_more_profit_than_typical']} of {n} | {e['break_even_review_cost_median']:.0f} (assumed: {rd['review_cost']}) |")
+    t = sm["typical"]
+    b += ["", f"Typical pipeline on the same draws: {t['defaults_among_approved']:.1%} defaults, profit {t['profit']:,.0f}. "
+          "The result barely depends on the reviewer, even when half the reviews go wrong: only about 6% of applications "
+          "are reviewed and 5% audited, and the learned trust in each source comes from many cases. Profit stays above the "
+          "typical pipeline's until a review costs more than twice the assumed amount."]
+    _put("REVIEWER", "\n".join(b))
 
 e_path = ROOT / "results" / "external_lendingclub.json"
 if e_path.exists():
@@ -318,6 +357,13 @@ if s_path.exists():
          f"(Wilcoxon p {_p(max(d['wilcoxon_p'], c['wilcoxon_p'], m['wilcoxon_p']))}) and earned more on "
          f"{pr['trustchain_better']}/{n}. Also checked on a second real dataset and under three stress tests "
          "([details](docs/EVALUATION.md#sealed-test-was-it-tuned-until-it-won)).*"]
+    sq = ROOT / "results" / "same_approval.json"
+    if sq.exists():
+        ar = json.loads(sq.read_text())["summary"]["as_run_approval_rate"]
+        h += ["", f"*TrustChain approves {ar['trustchain']:.1%} of applicants and the typical pipeline {ar['typical']:.1%}; "
+              "most of the gap in defaults comes from that, because TrustChain works out how many it can approve within its "
+              "12% promise and the typical pipeline, trusting the form, overshoots it. How the two compare when made to "
+              "approve the same number is [measured here](docs/EVALUATION.md#does-it-choose-better-loans-or-just-approve-fewer).*"]
     _put("HEADLINE", "\n".join(h))
 
 

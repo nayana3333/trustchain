@@ -91,6 +91,13 @@ class LedgerIntegrity(unittest.TestCase):
         self.assertFalse(result["anchors"][0]["matches"])
         self.assertTrue(check(led, [anchor])["valid"])      # the original was not changed
 
+    def test_no_published_hash_is_never_reported_as_full_assurance(self):
+        from trustchain.anchor import check
+        r = check(self.make(), [])
+        self.assertFalse(r["valid"])
+        self.assertTrue(r["chain"]["valid"])
+        self.assertTrue(r["assurance"].startswith("chain only"))
+
     def test_truncated_ledger_fails_the_anchor(self):
         from trustchain.anchor import check, make_anchor
         led = self.make()
@@ -257,6 +264,18 @@ class Sealed(unittest.TestCase):
         sealed = json.loads(p.read_text())
         self.assertFalse(set(sealed["seeds"]) & set(sealed["development_seeds"]))
 
+    def test_reviewer_error_check_used_the_frozen_engine_and_reproduces_the_sealed_run(self):
+        p = ROOT / "results" / "reviewer_errors.json"
+        if not p.exists():
+            self.skipTest("reviewer-error check not recorded")
+        a = json.loads(p.read_text())
+        sealed = json.loads((ROOT / "results" / "sealed.json").read_text())
+        self.assertEqual(a["engine_fingerprint_sha256"], sealed["engine_fingerprint_sha256"])
+        tc = {r["seed"]: r["trustchain"] for r in sealed["per_seed"]}
+        for r in a["per_seed"]:   # with a perfect reviewer the numbers are exactly the sealed run's
+            self.assertEqual(r["0.0"]["approved_default_rate"], tc[r["seed"]]["approved_default_rate"])
+            self.assertEqual(r["0.0"]["profit"], tc[r["seed"]]["profit"])
+
     def test_same_approval_check_used_the_frozen_engine(self):
         p = ROOT / "results" / "same_approval.json"
         if not p.exists():
@@ -285,6 +304,25 @@ class Sealed(unittest.TestCase):
 
 
 class LLMLayer(unittest.TestCase):
+
+    def test_fallback_parser_cites_the_line_the_value_came_from(self):
+        """With the LLM unavailable, each fact must point at the line that holds it, not at line 1."""
+        import re
+        from trustchain.check import samples
+        from trustchain.reader import rule_read_cited
+        must = {"income": r"SAL|salary|pay|remuneration|payroll", "expenses": r"RENT|outgoings|debits",
+                "debt": r"outstanding|credit facilities|accounts|tradelines", "records": r"default|adverse|written off",
+                "seniority": r"since|joined|year", "job": r"permanent|part-time|consultant|temporary"}
+        checked = 0
+        for smp in samples():
+            for src in ("bank_statement", "employer", "credit_bureau"):
+                lines = smp["documents"][src]
+                lines = lines.splitlines() if isinstance(lines, str) else lines
+                for field, (value, line) in rule_read_cited(src, lines).items():
+                    self.assertTrue(re.search(must[field], lines[line - 1], re.I),
+                                    f"{smp['id']} {src} {field} cites line {line}: {lines[line - 1]!r}")
+                    checked += 1
+        self.assertGreater(checked, 30)
     def test_replay_mode_without_a_key(self):
         import os
         from trustchain import llm
@@ -476,3 +514,51 @@ class ExternalData(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutcomeReports(unittest.TestCase):
+    """Reported outcomes re-run the decision as it was made, and are learned from once."""
+
+    def setUp(self):
+        from trustchain import review
+        review.reset()
+
+    tearDown = setUp
+
+    def _checked(self, sample="forged_statement"):
+        from trustchain.check import check, samples
+        s = next(x for x in samples() if x["id"] == sample)
+        check(s["form"], s["documents"], s["applicant_id"])
+        return s["applicant_id"]
+
+    def test_second_report_of_the_same_outcome_changes_nothing(self):
+        from trustchain.outcome import report
+        from trustchain.review import _s
+        aid = self._checked()
+        first = report(aid, "default", {"income": "employer"})
+        entries, trust = len(_s()["ledger"].entries), _s()["reliability"].mean("employer", "income")
+        again = report(aid, "default", {"income": "employer"})
+        self.assertTrue(again["already_reported"])
+        self.assertEqual(again["ledger_entries"], first["ledger_entries"])
+        self.assertEqual(len(_s()["ledger"].entries), entries)
+        self.assertEqual(_s()["reliability"].mean("employer", "income"), trust)
+
+    def test_counterfactuals_use_the_trust_from_decision_time(self):
+        from trustchain.engine import decide
+        from trustchain.outcome import report
+        from trustchain.evidence import Fact
+        from trustchain.review import _s, decision_state, live_input, live_trace
+        aid = self._checked()
+        at_decision = decision_state(aid)
+        for _ in range(40):   # later learning: the session now distrusts the employer letter
+            _s()["reliability"].update("employer", "income", False)
+        self.assertNotAlmostEqual(_s()["reliability"].mean("employer", "income"),
+                                  at_decision.reliability.mean("employer", "income"), places=3)
+        r = report(aid, "default", {"income": "employer"})
+        self.assertTrue(r["counterfactuals_used"].startswith("the source trust used when"))
+        app, month = live_input(aid), live_trace(aid)["month"]
+        wrong = {c["source"] for c in r["causes"]}
+        facts = [Fact(f.field, f.source, 95.0 if (f.field == "income" and f.source in wrong) else f.value, f.line, f.quote)
+                 for f in app["facts"]]
+        expected = decide({**app, "facts": facts}, at_decision, month=month, explain=False)
+        self.assertEqual({c["counterfactual_decision"] for c in r["causes"]}, {expected["decision"]})

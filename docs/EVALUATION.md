@@ -55,8 +55,34 @@ In the sealed test the typical pipeline approves 50.8% of applicants and TrustCh
 | As many as the typical pipeline approves; TrustChain takes its lowest-risk applicants | 50.8% | 12.2% | **11.5%** | 20 of 20 | 53,773 | **62,366** | 19 of 20 |
 | As many as TrustChain approves; the typical pipeline's cut-off is picked with hindsight | 37.5% | 8.6% | 8.3% | 12 of 20 (p = 0.16) | **64,959** | 60,444 | 6 of 20 |
 
-**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical pipeline trusts the application form, so it believes about 51% of applicants are safe and ends at 12.2% defaults, over its own 12% target. TrustChain works out by itself, from checked evidence and its approval guarantee, that only about 38% can be approved within the promise. At the same approval rate its ranking is still better (first row: 20 of 20 draws). A typical pipeline told the right approval rate in hindsight reaches about the same default rate and more profit, partly because TrustChain pays for human reviews (second row). A lender does not have that hindsight; finding the safe approval rate without it is what the approval guarantee is for.
+
+**Same approvals and the same review budget**, per 1,000 applicants (the typical pipeline sends its borderline cases to the same kind of reviewer, who sees the true values):
+
+| Per 1,000 applicants | Approved | Defaults among them | Would-be repayers turned away | Reviews used |
+|---|---:|---:|---:|---:|
+| Typical pipeline, no reviews | 375 | 32.5 | 336.6 | 0 |
+| Typical pipeline, same reviews as TrustChain | 375 | 32.5 | 336.5 | 61 |
+| **TrustChain** | 375 | 31.1 | 335.2 | 61 |
+
+At the same volume and review budget TrustChain had fewer defaults in 13 of 20 draws, 1.3 fewer per 1,000 applicants (95% range -2.8 to 0.1, p = 0.12): a small difference that is not statistically clear. At this volume the two systems choose almost the same loans.
+
+**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical pipeline trusts the application form, so it believes about 51% of applicants are safe and ends at 12.2% defaults, over its own 12% target. TrustChain works out by itself, from checked evidence and its approval guarantee, that only about 38% can be approved within the promise. At the same approval rate its ranking is still better (first row: 20 of 20 draws). A typical pipeline told the right approval rate in hindsight reaches about the same default rate and more profit, partly because TrustChain pays for human reviews (second row). A lender does not have that hindsight; finding the safe approval rate without it is what the approval guarantee is for. The measured gains that do not depend on volume are the ones above it: lies caught, the promise kept, and every decision traceable.
 <!-- SAME:END -->
+
+## What if the human reviewer is sometimes fooled?
+
+<!-- REVIEWER:START -->
+In the main evaluation the human reviewer sees the true values. Here a share of reviews and audits goes wrong: the reviewer believes the applicant's own form, and TrustChain also learns the wrong lesson from it. Frozen engine, first 10 sealed draws (`python scripts/run_reviewer_errors.py`).
+
+| Reviews that go wrong | Defaults among approved | Profit | Fewer defaults than typical | More profit than typical | Review cost at which profit falls to typical's |
+|---:|---:|---:|---:|---:|---:|
+| 0% | 8.5% | 58,928 | 10 of 10 | 8 of 10 | 68 (assumed: 25) |
+| 10% | 8.5% | 57,927 | 10 of 10 | 8 of 10 | 56 (assumed: 25) |
+| 25% | 8.4% | 58,531 | 10 of 10 | 8 of 10 | 55 (assumed: 25) |
+| 50% | 8.4% | 57,997 | 10 of 10 | 8 of 10 | 52 (assumed: 25) |
+
+Typical pipeline on the same draws: 13.0% defaults, profit 47,984. The result barely depends on the reviewer, even when half the reviews go wrong: only about 6% of applications are reviewed and 5% audited, and the learned trust in each source comes from many cases. Profit stays above the typical pipeline's until a review costs more than twice the assumed amount.
+<!-- REVIEWER:END -->
 
 ## Development results and ablations
 

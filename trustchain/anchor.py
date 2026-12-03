@@ -47,8 +47,16 @@ def check(ledger, anchors):
             results.append({**a, "matches": False, "why": f"entry #{i} no longer has the published hash"})
         else:
             results.append({**a, "matches": True, "why": None})
-    ok = chain["valid"] and all(r["matches"] for r in results)
-    return {"valid": ok, "chain": chain, "anchors": results, "anchors_checked": len(results)}
+    if not chain["valid"]:
+        assurance = "broken: the chain itself does not verify"
+    elif not results:
+        assurance = "chain only: no outside copy of the hash was available, so a full rewrite would not be detected"
+    elif all(r["matches"] for r in results):
+        assurance = "chain and outside copy: the chain verifies and matches every published hash"
+    else:
+        assurance = "rewritten: the chain is consistent but no longer matches a published hash"
+    ok = chain["valid"] and bool(results) and all(r["matches"] for r in results)
+    return {"valid": ok, "assurance": assurance, "chain": chain, "anchors": results, "anchors_checked": len(results)}
 
 
 def rewrite_chain(ledger, index, field, value):

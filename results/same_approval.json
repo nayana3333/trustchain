@@ -104,6 +104,50 @@
         "wilcoxon_p": 0.01068878173828125
       }
     },
+    "same_approvals_and_reviews_per_1000": {
+      "trustchain": {
+        "approved": 375.0,
+        "defaults": 31.1,
+        "repayers_turned_away": 335.2,
+        "reviews": 61.1
+      },
+      "typical_same_reviews": {
+        "approved": 375.0,
+        "defaults": 32.5,
+        "repayers_turned_away": 336.5,
+        "reviews": 61.1
+      },
+      "typical_no_reviews": {
+        "approved": 375.0,
+        "defaults": 32.5,
+        "repayers_turned_away": 336.6,
+        "reviews": 0.0
+      },
+      "defaults_compared": {
+        "typical_mean": 32.455,
+        "trustchain_mean": 31.12,
+        "mean_difference": -1.335,
+        "ci95": [
+          -2.815,
+          0.085
+        ],
+        "trustchain_better": 13,
+        "draws": 20,
+        "wilcoxon_p": 0.11650501053370277
+      },
+      "repayers_turned_away_compared": {
+        "typical_mean": 336.49,
+        "trustchain_mean": 335.185,
+        "mean_difference": -1.305,
+        "ci95": [
+          -2.78,
+          0.11
+        ],
+        "trustchain_better": 13,
+        "draws": 20,
+        "wilcoxon_p": 0.1349483246763156
+      }
+    },
     "as_run_approval_rate": {
       "typical": 0.5079,
       "trustchain": 0.375
@@ -112,6 +156,29 @@
   "per_seed": [
     {
       "seed": 1001,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 450.8,
+          "defaults": 33.3,
+          "repayers_turned_away": 261.9,
+          "reviews": 52.0,
+          "default_rate": 0.0739
+        },
+        "typical_same_reviews": {
+          "approved": 450.8,
+          "defaults": 42.5,
+          "repayers_turned_away": 271.0,
+          "reviews": 52.0,
+          "default_rate": 0.0942
+        },
+        "typical_no_reviews": {
+          "approved": 450.8,
+          "defaults": 42.1,
+          "repayers_turned_away": 270.6,
+          "reviews": 0.0,
+          "default_rate": 0.0933
+        }
+      },
       "typical_as_run": {
         "approved": 1305,
         "approval_rate": 0.5179,
@@ -155,6 +222,29 @@
     },
     {
       "seed": 1002,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 392.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 323.8,
+          "reviews": 41.7,
+          "default_rate": 0.0891
+        },
+        "typical_same_reviews": {
+          "approved": 392.1,
+          "defaults": 33.7,
+          "repayers_turned_away": 322.6,
+          "reviews": 41.7,
+          "default_rate": 0.086
+        },
+        "typical_no_reviews": {
+          "approved": 392.1,
+          "defaults": 33.7,
+          "repayers_turned_away": 322.6,
+          "reviews": 0.0,
+          "default_rate": 0.086
+        }
+      },
       "typical_as_run": {
         "approved": 1331,
         "approval_rate": 0.5282,
@@ -198,6 +288,29 @@
     },
     {
       "seed": 1003,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 444.0,
+          "defaults": 44.0,
+          "repayers_turned_away": 284.5,
+          "reviews": 89.7,
+          "default_rate": 0.0992
+        },
+        "typical_same_reviews": {
+          "approved": 444.0,
+          "defaults": 44.8,
+          "repayers_turned_away": 285.3,
+          "reviews": 89.7,
+          "default_rate": 0.101
+        },
+        "typical_no_reviews": {
+          "approved": 444.0,
+          "defaults": 45.2,
+          "repayers_turned_away": 285.7,
+          "reviews": 0.0,
+          "default_rate": 0.1019
+        }
+      },
       "typical_as_run": {
         "approved": 1391,
         "approval_rate": 0.552,
@@ -241,6 +354,29 @@
     },
     {
       "seed": 1004,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 381.0,
+          "defaults": 36.1,
+          "repayers_turned_away": 334.9,
+          "reviews": 38.9,
+          "default_rate": 0.0948
+        },
+        "typical_same_reviews": {
+          "approved": 381.0,
+          "defaults": 40.5,
+          "repayers_turned_away": 339.3,
+          "reviews": 38.9,
+          "default_rate": 0.1062
+        },
+        "typical_no_reviews": {
+          "approved": 381.0,
+          "defaults": 40.5,
+          "repayers_turned_away": 339.3,
+          "reviews": 0.0,
+          "default_rate": 0.1062
+        }
+      },
       "typical_as_run": {
         "approved": 1318,
         "approval_rate": 0.523,
@@ -284,6 +420,29 @@
     },
     {
       "seed": 1005,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 327.8,
+          "defaults": 21.4,
+          "repayers_turned_away": 391.3,
+          "reviews": 49.6,
+          "default_rate": 0.0654
+        },
+        "typical_same_reviews": {
+          "approved": 327.8,
+          "defaults": 19.0,
+          "repayers_turned_away": 388.9,
+          "reviews": 49.6,
+          "default_rate": 0.0581
+        },
+        "typical_no_reviews": {
+          "approved": 327.8,
+          "defaults": 19.4,
+          "repayers_turned_away": 389.3,
+          "reviews": 0.0,
+          "default_rate": 0.0593
+        }
+      },
       "typical_as_run": {
         "approved": 1382,
         "approval_rate": 0.5484,
@@ -327,6 +486,29 @@
     },
     {
       "seed": 1006,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 312.7,
+          "defaults": 27.0,
+          "repayers_turned_away": 385.3,
+          "reviews": 61.5,
+          "default_rate": 0.0863
+        },
+        "typical_same_reviews": {
+          "approved": 312.7,
+          "defaults": 24.6,
+          "repayers_turned_away": 382.9,
+          "reviews": 61.5,
+          "default_rate": 0.0787
+        },
+        "typical_no_reviews": {
+          "approved": 312.7,
+          "defaults": 24.2,
+          "repayers_turned_away": 382.5,
+          "reviews": 0.0,
+          "default_rate": 0.0774
+        }
+      },
       "typical_as_run": {
         "approved": 1535,
         "approval_rate": 0.6091,
@@ -370,6 +552,29 @@
     },
     {
       "seed": 1007,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 425.4,
+          "defaults": 37.7,
+          "repayers_turned_away": 292.9,
+          "reviews": 92.9,
+          "default_rate": 0.0886
+        },
+        "typical_same_reviews": {
+          "approved": 425.4,
+          "defaults": 40.5,
+          "repayers_turned_away": 295.6,
+          "reviews": 92.9,
+          "default_rate": 0.0951
+        },
+        "typical_no_reviews": {
+          "approved": 425.4,
+          "defaults": 38.5,
+          "repayers_turned_away": 293.7,
+          "reviews": 0.0,
+          "default_rate": 0.0905
+        }
+      },
       "typical_as_run": {
         "approved": 1252,
         "approval_rate": 0.4968,
@@ -413,6 +618,29 @@
     },
     {
       "seed": 1008,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 373.8,
+          "defaults": 32.5,
+          "repayers_turned_away": 350.4,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_reviews": {
+          "approved": 373.8,
+          "defaults": 29.0,
+          "repayers_turned_away": 346.8,
+          "reviews": 67.1,
+          "default_rate": 0.0775
+        },
+        "typical_no_reviews": {
+          "approved": 373.8,
+          "defaults": 29.8,
+          "repayers_turned_away": 347.6,
+          "reviews": 0.0,
+          "default_rate": 0.0796
+        }
+      },
       "typical_as_run": {
         "approved": 1412,
         "approval_rate": 0.5603,
@@ -456,6 +684,29 @@
     },
     {
       "seed": 1009,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 390.1,
+          "defaults": 34.5,
+          "repayers_turned_away": 325.0,
+          "reviews": 66.7,
+          "default_rate": 0.0885
+        },
+        "typical_same_reviews": {
+          "approved": 390.1,
+          "defaults": 35.3,
+          "repayers_turned_away": 325.8,
+          "reviews": 66.7,
+          "default_rate": 0.0905
+        },
+        "typical_no_reviews": {
+          "approved": 390.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 325.4,
+          "reviews": 0.0,
+          "default_rate": 0.0895
+        }
+      },
       "typical_as_run": {
         "approved": 1282,
         "approval_rate": 0.5087,
@@ -499,6 +750,29 @@
     },
     {
       "seed": 1010,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 351.6,
+          "defaults": 27.4,
+          "repayers_turned_away": 371.0,
+          "reviews": 67.9,
+          "default_rate": 0.0779
+        },
+        "typical_same_reviews": {
+          "approved": 351.6,
+          "defaults": 27.0,
+          "repayers_turned_away": 370.6,
+          "reviews": 67.9,
+          "default_rate": 0.0767
+        },
+        "typical_no_reviews": {
+          "approved": 351.6,
+          "defaults": 27.0,
+          "repayers_turned_away": 370.6,
+          "reviews": 0.0,
+          "default_rate": 0.0767
+        }
+      },
       "typical_as_run": {
         "approved": 1275,
         "approval_rate": 0.506,
@@ -542,6 +816,29 @@
     },
     {
       "seed": 1011,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 394.8,
+          "defaults": 32.1,
+          "repayers_turned_away": 318.3,
+          "reviews": 68.3,
+          "default_rate": 0.0814
+        },
+        "typical_same_reviews": {
+          "approved": 394.8,
+          "defaults": 38.5,
+          "repayers_turned_away": 324.6,
+          "reviews": 68.3,
+          "default_rate": 0.0975
+        },
+        "typical_no_reviews": {
+          "approved": 394.8,
+          "defaults": 38.9,
+          "repayers_turned_away": 325.0,
+          "reviews": 0.0,
+          "default_rate": 0.0985
+        }
+      },
       "typical_as_run": {
         "approved": 1269,
         "approval_rate": 0.5036,
@@ -585,6 +882,29 @@
     },
     {
       "seed": 1012,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 377.4,
+          "defaults": 25.8,
+          "repayers_turned_away": 316.7,
+          "reviews": 83.3,
+          "default_rate": 0.0683
+        },
+        "typical_same_reviews": {
+          "approved": 377.4,
+          "defaults": 31.0,
+          "repayers_turned_away": 321.8,
+          "reviews": 83.3,
+          "default_rate": 0.082
+        },
+        "typical_no_reviews": {
+          "approved": 377.4,
+          "defaults": 32.9,
+          "repayers_turned_away": 323.8,
+          "reviews": 0.0,
+          "default_rate": 0.0873
+        }
+      },
       "typical_as_run": {
         "approved": 1102,
         "approval_rate": 0.4373,
@@ -628,6 +948,29 @@
     },
     {
       "seed": 1013,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 321.0,
+          "defaults": 25.0,
+          "repayers_turned_away": 377.8,
+          "reviews": 43.3,
+          "default_rate": 0.0779
+        },
+        "typical_same_reviews": {
+          "approved": 321.0,
+          "defaults": 26.2,
+          "repayers_turned_away": 379.0,
+          "reviews": 43.3,
+          "default_rate": 0.0816
+        },
+        "typical_no_reviews": {
+          "approved": 321.0,
+          "defaults": 26.2,
+          "repayers_turned_away": 379.0,
+          "reviews": 0.0,
+          "default_rate": 0.0816
+        }
+      },
       "typical_as_run": {
         "approved": 1219,
         "approval_rate": 0.4837,
@@ -671,6 +1014,29 @@
     },
     {
       "seed": 1014,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 407.5,
+          "defaults": 29.4,
+          "repayers_turned_away": 290.5,
+          "reviews": 44.4,
+          "default_rate": 0.0721
+        },
+        "typical_same_reviews": {
+          "approved": 407.5,
+          "defaults": 32.9,
+          "repayers_turned_away": 294.0,
+          "reviews": 44.4,
+          "default_rate": 0.0808
+        },
+        "typical_no_reviews": {
+          "approved": 407.5,
+          "defaults": 33.3,
+          "repayers_turned_away": 294.4,
+          "reviews": 0.0,
+          "default_rate": 0.0818
+        }
+      },
       "typical_as_run": {
         "approved": 1219,
         "approval_rate": 0.4837,
@@ -714,6 +1080,29 @@
     },
     {
       "seed": 1015,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 253.2,
+          "defaults": 18.7,
+          "repayers_turned_away": 442.5,
+          "reviews": 56.7,
+          "default_rate": 0.0737
+        },
+        "typical_same_reviews": {
+          "approved": 253.2,
+          "defaults": 21.8,
+          "repayers_turned_away": 445.6,
+          "reviews": 56.7,
+          "default_rate": 0.0862
+        },
+        "typical_no_reviews": {
+          "approved": 253.2,
+          "defaults": 21.8,
+          "repayers_turned_away": 445.6,
+          "reviews": 0.0,
+          "default_rate": 0.0862
+        }
+      },
       "typical_as_run": {
         "approved": 1042,
         "approval_rate": 0.4135,
@@ -757,6 +1146,29 @@
     },
     {
       "seed": 1016,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 394.4,
+          "defaults": 33.3,
+          "repayers_turned_away": 311.1,
+          "reviews": 67.1,
+          "default_rate": 0.0845
+        },
+        "typical_same_reviews": {
+          "approved": 394.4,
+          "defaults": 34.1,
+          "repayers_turned_away": 311.9,
+          "reviews": 67.1,
+          "default_rate": 0.0865
+        },
+        "typical_no_reviews": {
+          "approved": 394.4,
+          "defaults": 36.1,
+          "repayers_turned_away": 313.9,
+          "reviews": 0.0,
+          "default_rate": 0.0915
+        }
+      },
       "typical_as_run": {
         "approved": 1246,
         "approval_rate": 0.4944,
@@ -800,6 +1212,29 @@
     },
     {
       "seed": 1017,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 393.7,
+          "defaults": 29.0,
+          "repayers_turned_away": 306.0,
+          "reviews": 39.3,
+          "default_rate": 0.0736
+        },
+        "typical_same_reviews": {
+          "approved": 393.7,
+          "defaults": 31.3,
+          "repayers_turned_away": 308.3,
+          "reviews": 39.3,
+          "default_rate": 0.0796
+        },
+        "typical_no_reviews": {
+          "approved": 393.7,
+          "defaults": 30.6,
+          "repayers_turned_away": 307.5,
+          "reviews": 0.0,
+          "default_rate": 0.0776
+        }
+      },
       "typical_as_run": {
         "approved": 1190,
         "approval_rate": 0.4722,
@@ -843,6 +1278,29 @@
     },
     {
       "seed": 1018,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 390.1,
+          "defaults": 34.1,
+          "repayers_turned_away": 331.3,
+          "reviews": 68.7,
+          "default_rate": 0.0875
+        },
+        "typical_same_reviews": {
+          "approved": 390.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 332.1,
+          "reviews": 68.7,
+          "default_rate": 0.0895
+        },
+        "typical_no_reviews": {
+          "approved": 390.1,
+          "defaults": 34.1,
+          "repayers_turned_away": 331.3,
+          "reviews": 0.0,
+          "default_rate": 0.0875
+        }
+      },
       "typical_as_run": {
         "approved": 1252,
         "approval_rate": 0.4968,
@@ -886,6 +1344,29 @@
     },
     {
       "seed": 1019,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 321.8,
+          "defaults": 31.7,
+          "repayers_turned_away": 379.4,
+          "reviews": 55.6,
+          "default_rate": 0.0986
+        },
+        "typical_same_reviews": {
+          "approved": 321.8,
+          "defaults": 27.8,
+          "repayers_turned_away": 375.4,
+          "reviews": 55.6,
+          "default_rate": 0.0863
+        },
+        "typical_no_reviews": {
+          "approved": 321.8,
+          "defaults": 27.4,
+          "repayers_turned_away": 375.0,
+          "reviews": 0.0,
+          "default_rate": 0.0851
+        }
+      },
       "typical_as_run": {
         "approved": 1272,
         "approval_rate": 0.5048,
@@ -929,6 +1410,29 @@
     },
     {
       "seed": 1020,
+      "same_approvals_and_reviews_per_1000": {
+        "trustchain": {
+          "approved": 396.8,
+          "defaults": 34.5,
+          "repayers_turned_away": 309.1,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_reviews": {
+          "approved": 396.8,
+          "defaults": 33.7,
+          "repayers_turned_away": 308.3,
+          "reviews": 67.1,
+          "default_rate": 0.085
+        },
+        "typical_no_reviews": {
+          "approved": 396.8,
+          "defaults": 33.7,
+          "repayers_turned_away": 308.3,
+          "reviews": 0.0,
+          "default_rate": 0.085
+        }
+      },
       "typical_as_run": {
         "approved": 1305,
         "approval_rate": 0.5179,

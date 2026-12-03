@@ -377,8 +377,10 @@ async function initLedger(el) {
   $("#verify").addEventListener("click", async () => {
     const v = await api("/api/ledger/verify"); draw(es);
     const ac = v.anchor_check, a = ac && ac.anchors[ac.anchors.length - 1];
-    const anc = a ? ` The latest published fingerprint (entry #${a.index}, ${esc(a.hash.slice(0, 12))}…, kept in the public Git history) ${a.matches ? "matches" : "does not match"}.` : "";
-    $("#lstatus").innerHTML = `<div class="status ${v.valid && (!ac || ac.valid) ? "good" : "bad"}">${v.valid ? `Intact: all ${num(v.entries)} fingerprints match.` : `Broken at entry #${v.broken_at}.`}${anc}</div>`;
+    const anc = a ? ` The latest published fingerprint (entry #${a.index}, ${esc(a.hash.slice(0, 12))}…, kept in the public Git history) ${a.matches ? "matches" : "does not match"}.`
+      : " No outside copy of the fingerprint was available, so only the chain itself was checked: a full rewrite would not be caught.";
+    const cls = !v.valid || (a && !a.matches) ? "bad" : a ? "good" : "warn";
+    $("#lstatus").innerHTML = `<div class="status ${cls}">${v.valid ? `Chain intact: all ${num(v.entries)} fingerprints match.` : `Broken at entry #${v.broken_at}.`}${anc}</div>`;
   });
   $("#rewrite").addEventListener("click", async () => {
     const idx = +$("#pick").value;

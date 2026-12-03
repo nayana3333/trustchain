@@ -170,36 +170,55 @@ def llm_read(source, lines, model=None):
 
 # --------------------------------------------------------------------------- rule-based baseline
 def rule_read(source, lines):
-    """Hand-written regex parser for the development document styles."""
+    """Hand-written regex parser for the development document styles. Returns {field: value}."""
+    return {k: v for k, (v, _) in rule_read_cited(source, lines).items()}
+
+
+def rule_read_cited(source, lines):
+    """The same parser, returning {field: (value, line number)} so every fact cites the line it came from."""
     text = "\n".join(lines)
     out = {}
+
+    def line_of(match):
+        return text[:match.start()].count("\n") + 1
+
+    def first(pattern, default=1):
+        return next((i for i, l in enumerate(lines, 1) if re.search(pattern, l, re.I)), default)
+
     if source == "bank_statement":
-        sal = [l for l in lines if re.search(r"\bSAL\b|salary", l, re.I) and not l.lower().startswith("salary credits: none")]
-        nums = [n for l in sal for n in _numbers(re.sub(r"\d{2}-\w{3}-\d{4}|20\d\d", "", l))]
+        sal = [(i, l) for i, l in enumerate(lines, 1)
+               if re.search(r"\bSAL\b|salary", l, re.I) and not l.lower().startswith("salary credits: none")]
+        nums = [n for _, l in sal for n in _numbers(re.sub(r"\d{2}-\w{3}-\d{4}|20\d\d", "", l))]
         if nums:
-            out["income"] = round(sum(nums) / len(nums), 1)
-        deb = [l for l in lines if re.search(r"RENT|outgoings|Recurring debits", l, re.I)]
-        dnums = [n for l in deb for n in _numbers(re.sub(r"\d{2}-\w{3}-\d{4}|20\d\d|salary of [\d,.]+", "", l))]
+            out["income"] = (round(sum(nums) / len(nums), 1), sal[0][0])
+        deb = [(i, l) for i, l in enumerate(lines, 1) if re.search(r"RENT|outgoings|Recurring debits", l, re.I)]
+        dnums = [n for _, l in deb for n in _numbers(re.sub(r"\d{2}-\w{3}-\d{4}|20\d\d|salary of [\d,.]+", "", l))]
         if dnums:
-            out["expenses"] = round(sum(dnums) / len(dnums), 1)
+            out["expenses"] = (round(sum(dnums) / len(dnums), 1), deb[0][0])
     elif source == "employer":
         m = re.search(r"(?:remuneration is|as per our payroll:|pay is)\s*([\d,.]+)", text)
         if m:
-            out["income"] = float(m.group(1).rstrip(".").replace(",", ""))
+            out["income"] = (float(m.group(1).rstrip(".").replace(",", "")), line_of(m))
         m = re.search(r"(?:since|joined us in)\s*(\d{4})", text)
         if m:
-            out["seniority"] = float(DOC_YEAR - int(m.group(1)))
+            out["seniority"] = (float(DOC_YEAR - int(m.group(1))), line_of(m))
         m = re.search(r"with (\d+) years? of continuous service", text)
         if m:
-            out["seniority"] = float(m.group(1))
+            out["seniority"] = (float(m.group(1)), line_of(m))
         for kw, job in [("permanent", "fixed"), ("part-time", "part-time"), ("consultant", "freelance"), ("temporary", "other")]:
             if kw in text.lower():
-                out["job"] = job
+                out["job"] = (job, first(re.escape(kw)))
                 break
     elif source == "credit_bureau":
-        nums = [float(x.replace(",", "")) for x in re.findall(r"outstanding (?:balance of )?([\d,]+(?:\.\d+)?)", text)]
-        out["debt"] = float(sum(nums))
-        out["records"] = "yes" if re.search(r"written off|default(?!s, write)", text, re.I) and not re.search(r"no history of default|No defaults", text) else "no"
+        ms = list(re.finditer(r"outstanding (?:balance of )?([\d,]+(?:\.\d+)?)", text))
+        out["debt"] = (float(sum(float(m.group(1).replace(",", "")) for m in ms)),
+                       line_of(ms[0]) if ms else first(r"no credit|no accounts|no tradelines|facilities"))
+        bad = re.search(r"written off|default(?!s, write)", text, re.I)
+        clean = re.search(r"no history of default|No defaults", text)
+        if bad and not clean:
+            out["records"] = ("yes", line_of(bad))
+        else:
+            out["records"] = ("no", line_of(clean) if clean else first(r"adverse|default|no credit facilities"))
     return out
 
 
@@ -217,8 +236,8 @@ def read_documents(documents, reader="llm"):
         if reader == "llm":
             fs, log = llm_read(src, lines)
         else:
-            vals = rule_read(src, lines)
-            fs = [Fact(k, src, v, 1, lines[0]) for k, v in vals.items()]
+            vals = rule_read_cited(src, lines)
+            fs = [Fact(k, src, v, line, lines[line - 1]) for k, (v, line) in vals.items()]
             log = {"source": src, "reader": "rules", "accepted": list(vals)}
         if not fs and src == "employer" and any("auto-reply" in l.lower() for l in lines):
             notes[src] = "Employer did not answer the verification request (auto-reply)."

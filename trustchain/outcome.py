@@ -11,20 +11,28 @@ optionally which document told the truth about each disputed figure). TrustChain
   4. records the outcome and the attribution in the hash-chained ledger;
   5. re-checks the same application with what it has just learned.
 
-Changes live in the session copy, so later checks in the same session use them too.
+Changes live in the session copy, so later checks in the same session use them too. The counterfactual re-runs
+use the source trust as it was when the application was decided, and each application's outcome is learned from
+once: reporting it again returns the first result and changes nothing.
 """
 
 from . import store
 from .attribution import fact_correct
 from .engine import decide
 from .evidence import Fact, directions
-from .review import _lock, _s, live_input, live_trace, session_state
+from .review import _lock, _s, decision_state, live_input, live_trace, session_state
 
 
 def _summary(t):
     return {"decision": t["decision"], "p_default": t["model"]["p_default"],
             "confidence": {c["field"]: c["confidence"] for c in t["conflicts"]},
             "believed": {c["field"]: c["trusted"] for c in t["conflicts"]}}
+
+
+def _again(earlier):
+    if earlier.get("pending"):
+        raise ValueError("This outcome is already being recorded; it is learned from once.")
+    return {**earlier, "already_reported": True}
 
 
 def report(applicant_id, outcome, right=None):
@@ -34,6 +42,10 @@ def report(applicant_id, outcome, right=None):
     t, app = live_trace(applicant_id), live_input(applicant_id)
     if not t or not app:
         raise KeyError(applicant_id)
+    with _lock:
+        earlier = _s().get("reported", {}).get(applicant_id)
+    if earlier:
+        return _again(earlier)
     cfg = store.config()
     right = {f: s for f, s in (right or {}).items() if s}
     p, y = t["model"]["p_default"], 1 if outcome == "default" else 0
@@ -60,7 +72,10 @@ def report(applicant_id, outcome, right=None):
             truths[fld] = (vals[good], vals, [s_ for s_, v in vals.items() if not fact_correct(v, vals[good], spec)])
 
     # 2. counterfactual attribution: correct one disputed figure at a time
-    state = session_state()
+    state = decision_state(applicant_id)
+    replayed_with = "the source trust used when the application was decided"
+    if state is None:
+        state, replayed_with = session_state(), "the current source trust (the decision-time copy is no longer kept)"
     causes = []
     for fld, (true_val, vals, wrong_srcs) in truths.items():
         if not wrong_srcs:
@@ -83,6 +98,10 @@ def report(applicant_id, outcome, right=None):
     # 3. learn: who was right on each disputed figure
     changes = []
     with _lock:
+        earlier = _s().get("reported", {}).get(applicant_id)
+        if earlier:   # a second report of the same outcome arrived meanwhile: learn once
+            return _again(earlier)
+        _s().setdefault("reported", {})[applicant_id] = {"pending": True}
         rel = _s()["reliability"]
         for fld, (truth, vals, _w) in truths.items():
             spec = cfg["fields"][fld]
@@ -112,8 +131,12 @@ def report(applicant_id, outcome, right=None):
     # 5. re-check the same application with what was just learned
     again = decide(app, session_state(), month=month, explain=False)
     n = len(log)
-    return {"applicant_id": applicant_id, "verdict": verdict, "predicted_p_default": p, "actual": outcome,
+    result = {"applicant_id": applicant_id, "verdict": verdict, "predicted_p_default": p, "actual": outcome,
             "brier": round((p - y) ** 2, 4), "causes": causes, "changes": changes,
             "before": _summary(t), "after": _summary(again),
             "session_calibration": {"reports": n, "mean_brier": round(sum((a - b) ** 2 for a, b in log) / n, 4)},
-            "ledger_entries": [e1["index"], e2["index"]], "ledger_valid": verify["valid"]}
+            "ledger_entries": [e1["index"], e2["index"]], "ledger_valid": verify["valid"],
+            "counterfactuals_used": replayed_with}
+    with _lock:
+        _s()["reported"][applicant_id] = result
+    return result
