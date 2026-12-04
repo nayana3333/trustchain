@@ -84,7 +84,7 @@ who check them; and applicants, who deserve clear reasons.
 
 | Also measured | Result |
 |---|---|
-| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (70% vs 57%) and breaks its risk promise far less often, but only by approving much less; [full results](docs/EVALUATION.md#checked-on-a-second-real-dataset) |
+| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (70% vs 57%) and breaks its risk promise far less often. With the same 12% promise it approves only 2%, because this data cannot support that promise; with an 18% promise it approves 17% and has fewer defaults than the typical pipeline (20.6% vs 25.5%) with far smaller losses ([full results](docs/EVALUATION.md#checked-on-a-second-real-dataset)) |
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
