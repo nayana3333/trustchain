@@ -98,6 +98,28 @@ class LedgerIntegrity(unittest.TestCase):
         self.assertTrue(r["chain"]["valid"])
         self.assertTrue(r["assurance"].startswith("chain only"))
 
+    def test_export_reproduces_every_hash_and_the_standalone_verifier_agrees(self):
+        import hashlib
+        import importlib.util
+        from trustchain import store
+        from trustchain.anchor import export_text, load_anchors
+        text = export_text(store.ledger())
+        for line in text.splitlines()[:200]:
+            h, _, body = line.partition(" ")
+            self.assertEqual(hashlib.sha256(body.encode()).hexdigest(), h)
+            self.assertTrue(body.isascii())   # the same bytes in every language, so a browser can re-hash them
+        spec = importlib.util.spec_from_file_location("verify_ledger", ROOT / "scripts" / "verify_ledger.py")
+        vl = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vl)
+        hashes, problem = vl.verify(text)
+        self.assertIsNone(problem)
+        a = load_anchors()[-1]
+        self.assertEqual(hashes[a["index"]], a["hash"])
+        lines = text.splitlines()
+        lines[40] = lines[40].replace('"month": ', '"month": 1', 1)
+        _, problem = vl.verify("\n".join(lines))
+        self.assertIn("#40", problem)
+
     def test_truncated_ledger_fails_the_anchor(self):
         from trustchain.anchor import check, make_anchor
         led = self.make()
@@ -413,6 +435,13 @@ class WebApi(unittest.TestCase):
         from trustchain.api import app
         cls.c = TestClient(app)
 
+    def test_ledger_export_is_plain_text_exactly_as_hashed(self):
+        r = self.c.get("/api/ledger/export")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.headers["content-type"].startswith("text/plain"))
+        first = r.text.splitlines()[0]
+        self.assertEqual(len(first.split(" ", 1)[0]), 64)
+
     def test_verify_reports_the_published_anchor(self):
         v = self.c.get("/api/ledger/verify").json()
         self.assertTrue(v["valid"])
@@ -583,3 +612,44 @@ class OutcomeReports(unittest.TestCase):
                  for f in app["facts"]]
         expected = decide({**app, "facts": facts}, at_decision, month=month, explain=False)
         self.assertEqual({c["counterfactual_decision"] for c in r["causes"]}, {expected["decision"]})
+
+
+class WhatIf(unittest.TestCase):
+    """Live what-if: re-decide a checked application with a few figures changed, without touching the ledger."""
+
+    def setUp(self):
+        from fastapi.testclient import TestClient
+        from trustchain import review
+        from trustchain.api import app
+        from trustchain.check import samples
+        review.reset()
+        self.c = TestClient(app)
+        self.s = next(x for x in samples() if x["id"] == "forged_statement")
+        self.c.post("/api/check", json={"form": self.s["form"], "documents": self.s["documents"],
+                                        "applicant_id": self.s["applicant_id"]})
+
+    def wi(self, body):
+        return self.c.post(f"/api/whatif/{self.s['applicant_id']}", json=body).json()
+
+    def test_no_change_reproduces_the_real_decision(self):
+        w = self.wi({})
+        self.assertEqual(w["decision"], w["original"])
+        self.assertAlmostEqual(w["p_default"], w["original_p_default"], places=6)
+        self.assertFalse(w["recorded"])
+
+    def test_smaller_loan_with_proven_income_changes_the_decision_and_writes_nothing(self):
+        from trustchain.review import _s
+        before = len(_s()["ledger"].entries)
+        w = self.wi({"amount": 300, "income": 120})
+        self.assertEqual((w["original"], w["decision"]), ("REJECT", "APPROVE"))
+        self.assertEqual(len(_s()["ledger"].entries), before)
+
+    def test_unknown_application_and_bad_values_are_refused(self):
+        self.assertEqual(self.c.post("/api/whatif/NOPE", json={}).status_code, 404)
+        self.assertEqual(self.c.post(f"/api/whatif/{self.s['applicant_id']}", json={"amount": -5}).status_code, 422)
+
+    def test_flagged_documents_get_no_what_if(self):
+        from trustchain.check import samples
+        s = next(x for x in samples() if x["id"] == "prompt_injection")
+        self.c.post("/api/check", json={"form": s["form"], "documents": s["documents"], "applicant_id": s["applicant_id"]})
+        self.assertIn("blocked", self.c.post(f"/api/whatif/{s['applicant_id']}", json={"amount": 100}).json())

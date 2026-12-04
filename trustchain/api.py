@@ -10,9 +10,9 @@ import uuid
 from collections import defaultdict, deque
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import store
 from .engine import decide
@@ -32,7 +32,7 @@ app = FastAPI(title="TrustChain AI", version="1.2",
 # Endpoints that call the LLM provider or change session state are rate-limited per client address,
 # so a public link cannot be used to exhaust the API key. Limits are generous for a person clicking.
 LIMITS = {"/api/check": 30, "/api/copilot": 15, "/api/outcome": 30, "/api/pdf-text": 20, "/api/review": 60,
-          "/api/decide": 30}
+          "/api/decide": 30, "/api/ledger/export": 20, "/api/whatif": 240}
 _hits = defaultdict(deque)
 _hits_lock = threading.Lock()
 # Heavy requests (reading documents, re-running decisions) wait their turn instead of all running at once, so a
@@ -205,6 +205,38 @@ class DecideRequest(BaseModel):
     free_text: bool = False
 
 
+class WhatIfRequest(BaseModel):
+    amount: float | None = Field(None, ge=0, le=1e7)
+    time: float | None = Field(None, ge=1, le=600)
+    debt: float | None = Field(None, ge=0, le=1e7)
+    income: float | None = Field(None, ge=0, le=1e7)   # as if independently proven: every document reports it
+
+
+@app.post("/api/whatif/{applicant_id}")
+def what_if(applicant_id: str, req: WhatIfRequest):
+    """Re-decide an application already checked in this session with a few figures changed. Uses the facts the AI
+    already read (no new AI call) and the engine as it stood at decision time; nothing is written to the ledger."""
+    from .engine import decide
+    from .recourse import _with
+    from .review import decision_state, live_input, live_trace, session_state
+    app_in, t = live_input(applicant_id), live_trace(applicant_id)
+    if not app_in or not t:
+        raise HTTPException(404, "Check this application first.")
+    if (t.get("security") or {}).get("flags"):
+        return {"blocked": "A document tried to instruct the AI, so a person must review the case before any what-if."}
+    facts, changed = app_in["facts"], {}
+    for field in ("amount", "time", "debt", "income"):
+        value = getattr(req, field)
+        if value is not None:
+            facts, changed[field] = _with(facts, field, float(value)), float(value)
+    state = decision_state(applicant_id) or session_state()
+    t2 = decide({**app_in, "facts": facts}, state, month=t["month"], explain=False)
+    return {"decision": t2["decision"], "p_default": t2["model"]["p_default"],
+            "approve_below": t2["confidence"]["approve_below"], "original": t["decision"],
+            "original_p_default": t["model"]["p_default"], "changed": changed,
+            "triggers": [x["detail"] for x in t2.get("triggers", [])][:3], "recorded": False}
+
+
 @app.post("/api/decide")
 def live_decide(req: DecideRequest):
     """Decide a new application with the engine as it stands after 18 months of learning.
@@ -274,6 +306,21 @@ def ledger_verify():
     from .anchor import check, load_anchors
     led = store.ledger()
     return {**led.verify(), "anchor_check": check(led, load_anchors())}
+
+
+_EXPORT = {}
+
+
+@app.get("/api/ledger/export")
+def ledger_export():
+    """The recorded ledger exactly as hashed, for independent verification (in the browser or with
+    scripts/verify_ledger.py). The recorded ledger never changes while the server runs, so the text is built once."""
+    from .anchor import export_text
+    led = store.ledger()
+    key = (len(led.entries), led.entries[-1]["hash"] if led.entries else "")
+    if _EXPORT.get("key") != key:
+        _EXPORT.update(key=key, text=export_text(led))
+    return Response(_EXPORT["text"], media_type="text/plain; charset=utf-8")
 
 
 class TamperRequest(BaseModel):

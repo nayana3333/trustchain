@@ -250,6 +250,43 @@ async function renderProof() {
   } catch (e) { host.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
+const PUBLISHED_ANCHORS = "https://raw.githubusercontent.com/nayana3333/trustchain/main/anchors/ledger_anchors.jsonl";
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+
+async function verifyInBrowser(out) {
+  if (!(window.crypto && crypto.subtle)) { out.innerHTML = `<div class="status bad">This browser has no built-in SHA-256, so it cannot check the ledger itself.</div>`; return; }
+  out.innerHTML = `<div class="status">Downloading the ledger exactly as it was hashed…</div>`;
+  let text;
+  try { const r = await fetch("/api/ledger/export"); if (!r.ok) throw new Error(r.status); text = await r.text(); }
+  catch (e) { out.innerHTML = `<div class="status bad">Could not download the ledger (${esc(e.message)}).</div>`; return; }
+  const lines = text.split("\n").filter(Boolean), enc = new TextEncoder(), hashes = [];
+  let prev = "0".repeat(64), problem = null;
+  const t0 = performance.now();
+  for (let i = 0; i < lines.length; i++) {
+    const sp = lines[i].indexOf(" "), claimed = lines[i].slice(0, sp), body = lines[i].slice(sp + 1);
+    if (hex(await crypto.subtle.digest("SHA-256", enc.encode(body))) !== claimed) { problem = `entry #${i}: its text does not match its fingerprint`; break; }
+    let e; try { e = JSON.parse(body); } catch (_) { problem = `entry #${i} is not valid`; break; }
+    if (e.index !== i || e.prev_hash !== prev) { problem = `entry #${i} does not point to entry #${i - 1}`; break; }
+    hashes.push(claimed); prev = claimed;
+    if (i % 400 === 0) { out.innerHTML = `<div class="status">Re-computing fingerprints in your browser: ${num(i)} of ${num(lines.length)}…</div>`; await sleep(0); }
+  }
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  if (problem) { out.innerHTML = `<div class="status bad">Broken: ${esc(problem)}.</div>`; return; }
+  let anc = "", cls = "warn";
+  try {
+    const raw = await fetch(PUBLISHED_ANCHORS, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    const a = raw.split("\n").filter(Boolean).map(l => JSON.parse(l)).pop();
+    const match = a && hashes[a.index] === a.hash;
+    cls = match ? "good" : "bad";
+    anc = match ? ` Entry #${a.index} matches the fingerprint published on GitHub on ${esc(String(a.anchored_at_utc).slice(0, 10))} (${esc(a.hash.slice(0, 12))}…), fetched by your browser straight from GitHub, not from this server. So the history has not been rewritten since.`
+      : ` But entry #${a.index} does not match the fingerprint published on GitHub: history has been rewritten.`;
+  } catch (_) {
+    anc = ` Your browser could not fetch the published fingerprint from GitHub just now, so compare it by hand: entry #3677 here is <span class="mono">${esc((hashes[3677] || "").slice(0, 16))}…</span>, and the published copy is in <a href="https://github.com/nayana3333/trustchain/blob/main/anchors/ledger_anchors.jsonl" target="_blank" rel="noopener">anchors/ledger_anchors.jsonl</a>.`;
+  }
+  out.innerHTML = `<div class="status ${cls}">Your browser re-computed all ${num(hashes.length)} fingerprints itself in ${secs} s, and every entry points to the one before it.${anc}
+    <br><span class="muted small">Do it without this page: <span class="mono">python scripts/verify_ledger.py</span> (standard library only).</span></div>`;
+}
+
 async function renderLearning(S) {
   let L;
   try { L = await api("/api/learning-demo"); } catch (_) { return; }
@@ -402,6 +439,7 @@ async function initLedger(el) {
         <button class="btn no" id="tamper">Change its decision</button>
         <button class="btn no" id="rewrite" title="Edit the entry and recompute every later fingerprint, as someone with full control of the server could">Edit and recompute every hash</button>
         <button class="btn ghost" id="verify">Check the real chain</button>
+        <button class="btn" id="selfverify" title="Your browser downloads the ledger exactly as hashed, re-computes every fingerprint itself and compares the last one with the copy published on GitHub">Verify it in your browser</button>
       </div><div id="lstatus"></div></div>`;
   const d = await api("/api/ledger?limit=5");
   const es = d.entries.slice().reverse();
@@ -425,6 +463,7 @@ async function initLedger(el) {
     const cls = !v.valid || (a && !a.matches) ? "bad" : a ? "good" : "warn";
     $("#lstatus").innerHTML = `<div class="status ${cls}">${v.valid ? `Chain intact: all ${num(v.entries)} fingerprints match.` : `Broken at entry #${v.broken_at}.`}${anc}</div>`;
   });
+  $("#selfverify").addEventListener("click", () => verifyInBrowser($("#lstatus")));
   $("#rewrite").addEventListener("click", async () => {
     const idx = +$("#pick").value;
     const r = await post("/api/ledger/tamper-demo", { index: idx, field: "decision", value: $("#tamper").dataset.to, rewrite: true });
@@ -612,6 +651,59 @@ function gauge(p, line) {
     <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${ly2.toFixed(1)}" stroke="var(--text)" stroke-width="2.5"/>
     </svg><b>${pct(p)}</b><span>chance of not being repaid<br>approval limit ${pct(line, 0)}</span></div>`;
 }
+const WI = [
+  { f: "amount", label: "Loan amount", span: v => [Math.max(50, Math.round(v * 0.2 / 5) * 5), Math.round(v * 1.5 / 5) * 5], step: 5, fmt: v => num(v) },
+  { f: "time", label: "Repayment period (months)", span: () => [6, 72], step: 6, fmt: v => `${v} months` },
+  { f: "debt", label: "Existing debt", span: v => [0, Math.max(500, Math.round(v * 2 / 10) * 10)], step: 10, fmt: v => num(v) },
+  { f: "income", label: "Monthly income, if proven by an independent document", span: (v, t) => {
+      const c = (t.conflicts || []).find(x => x.field === "income"), vals = c ? c.candidates.map(x => x.value) : [v];
+      return [Math.max(10, Math.round(Math.min(...vals) * 0.6)), Math.round(Math.max(...vals) * 1.4)]; }, step: 1, fmt: v => num(v) },
+];
+function whatIfPanel(r) {
+  const t = r.trace;
+  if ((t.security || {}).flags && t.security.flags.length) return "";
+  const rows = WI.map(w => {
+    const v = (t.reconciled[w.f] || {}).value;
+    if (typeof v !== "number") return "";
+    const [lo, hi] = w.span(v, t), start = Math.min(hi, Math.max(lo, Math.round(v / w.step) * w.step));
+    return `<label class="wi-row"><span>${w.label}</span><input type="range" min="${lo}" max="${hi}" step="${w.step}" value="${start}" data-f="${w.f}" data-orig="${start}" aria-label="${w.label}"><b data-v="${w.f}">${w.fmt(start)}</b></label>`;
+  }).join("");
+  return rows ? `<div class="panel box whatif" id="whatif"><h3>Try a what-if</h3>
+    <p class="muted small" style="margin:0 0 10px">Move a slider and the engine decides again at once, using the figures the AI already read. Nothing is saved and the ledger is not touched.</p>
+    ${rows}<div class="wi-out" aria-live="polite"></div><button type="button" class="btn ghost" id="wi-reset">Back to the real application</button></div>` : "";
+}
+function bindWhatIf(r, host) {
+  const box = $("#whatif", host);
+  if (!box) return;
+  const touched = new Set(), out = $(".wi-out", box);
+  let timer = null, seq = 0;
+  const show = (w, orig) => {
+    if (w.blocked) { out.innerHTML = `<p class="small">${esc(w.blocked)}</p>`; return; }
+    const same = w.decision === w.original;
+    out.innerHTML = `<div class="wi-res"><span class="dec ${w.decision}">${decWord(w.decision)}</span>
+      <span>${pct(w.p_default)} chance of not being repaid (limit ${pct(w.approve_below, 0)})</span></div>
+      <p class="small">${orig ? "This is the real application." : same ? `Same decision as the real application (${pct(w.original_p_default)} risk before).` : `<b>Changes the decision</b> from ${decWord(w.original).toLowerCase()} to ${decWord(w.decision).toLowerCase()}.`}
+      ${w.triggers && w.triggers.length ? ` Still applies: ${esc(w.triggers[0].split(":")[0])}.` : ""}</p>`;
+  };
+  const run = async () => {
+    const body = {}, my = ++seq;
+    $$("input[type=range]", box).forEach(i => { if (touched.has(i.dataset.f)) body[i.dataset.f] = +i.value; });
+    try { const w = await post(`/api/whatif/${encodeURIComponent(r.applicant_id)}`, body); if (my === seq) show(w, !Object.keys(body).length); }
+    catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  };
+  $$("input[type=range]", box).forEach(i => i.addEventListener("input", () => {
+    touched.add(i.dataset.f);
+    const w = WI.find(x => x.f === i.dataset.f);
+    $(`[data-v="${i.dataset.f}"]`, box).textContent = w.fmt(+i.value);
+    clearTimeout(timer); timer = setTimeout(run, 120);
+  }));
+  $("#wi-reset", box).addEventListener("click", () => {
+    touched.clear();
+    $$("input[type=range]", box).forEach(i => { i.value = i.dataset.orig; $(`[data-v="${i.dataset.f}"]`, box).textContent = WI.find(x => x.f === i.dataset.f).fmt(+i.value); });
+    run();
+  });
+  run();
+}
 function renderCase(r, sample) {
   const t = r.trace, S = signals(r), host = $("#result");
   const rules = Object.values(r.readers || {}).includes("rules");
@@ -640,6 +732,7 @@ function renderCase(r, sample) {
       <p class="muted small" style="margin:0 0 8px">The engine re-ran this application with one realistic change at a time and kept the smallest change that leads to approval.</p>
       ${r.recourse.options.length ? r.recourse.options.map(o => `<div class="sig ok">${SVG_SIG.ok}<div><b>${esc(o.text)}</b><p>Then: approved, with a ${pct(o.p_default)} chance of not being repaid.</p></div></div>`).join("")
         : `<p class="small" style="margin:0">${esc(r.recourse.note || "")}</p>`}</div>` : ""}
+    ${whatIfPanel(r)}
     <div class="next"><button type="button" class="btn" id="letter">Download the decision letter</button>
       ${t.decision === "REFER" ? `<a class="btn ghost" href="#review">Review this case in the queue</a>` : ""}
       ${window.LLM_MODE === "live" ? `<button type="button" class="btn ghost" id="askthis">Ask the auditor about ${esc(r.applicant_id)}</button>` : ""}</div>
@@ -659,6 +752,7 @@ function renderCase(r, sample) {
         <span>Reader <b>${r.usage.origin.includes("live") ? "live Groq call" : r.usage.origin.includes("replay") ? "recorded Groq call" : "rule-based"}</b></span></div></details>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const g = $(".g-val", host); if (g) g.style.strokeDashoffset = g.dataset.off; }));
   $("#oc-go", host).addEventListener("click", () => reportOutcome(r));
+  bindWhatIf(r, host);
   $("#letter", host).addEventListener("click", () => downloadLetter(r));
   const at = $("#askthis", host);
   if (at) at.addEventListener("click", () => { window.PENDING_Q = `Why did applicant ${r.applicant_id} get the decision it got?`; location.hash = "#ask"; });

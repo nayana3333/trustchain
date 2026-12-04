@@ -499,3 +499,12 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
 .hash { overflow-wrap: anywhere; }
 .paper, .egwrap { overflow-x: auto; }
 .chain { overflow-x: auto; }
+.whatif .wi-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem; gap: 12px; align-items: center; margin: 6px 0; font-size: 14px; color: var(--text-2); }
+.whatif .wi-row input[type=range] { width: 100%; accent-color: var(--brand-2); }
+.whatif .wi-row b { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.whatif .wi-out { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--sunk); border: 1px solid var(--line); min-height: 64px; }
+.whatif .wi-res { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-size: 14.5px; }
+.whatif .wi-out p { margin: 6px 0 0; color: var(--text-2); }
+.whatif #wi-reset { margin-top: 10px; }
+@media (max-width: 640px) { .whatif .wi-row { grid-template-columns: 1fr 5.5rem; } .whatif .wi-row span { grid-column: 1 / -1; } }
+

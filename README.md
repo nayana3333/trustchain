@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-103-0f5c40" alt="103 tests">
+    <img src="https://img.shields.io/badge/tests-109-0f5c40" alt="109 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -45,10 +45,12 @@ decision record was changed later.
 * **Decides with a tested limit.** Lending rules run as code, a calibrated risk model estimates the chance of default,
   and automatic approvals carry a stated statistical guarantee. A person is asked only when their answer is worth more
   than the review costs.
-* **Explains itself.** Plain-language reasons, the evidence graph, what would change the decision, and a decision letter
-  for the applicant and the auditor.
-* **Proves and learns.** Every step goes into a hash-chained ledger that nobody can quietly edit. When the real outcome
-  arrives months later, it works out which document misled it and adjusts how much it trusts each source.
+* **Explains itself.** Plain-language reasons, the evidence graph, what would change the decision, live what-if sliders
+  that re-decide in milliseconds, and a decision letter for the applicant and the auditor.
+* **Proves and learns.** Every step goes into a hash-chained ledger that nobody can quietly edit, and anyone can
+  re-verify it in their own browser (or with `scripts/verify_ledger.py`) against the fingerprint published in this
+  repository, without trusting the server. When the real outcome arrives months later, it works out which document
+  misled it and adjusts how much it trusts each source.
 
 ## Results at a glance
 
@@ -161,7 +163,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (103) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (109) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
@@ -189,7 +191,7 @@ stated gap; **not built** = do not assume it.
 | 6 | LLM reader reads unfamiliar document layouts | built | `results/reader_eval.json` (held-out layouts) | 40 applications; layouts written by us |
 | 7 | No unchecked LLM value reaches a decision | built | `trustchain/reader.py` `verify`; tests `Reader`, `LLMLayer` | A quote that is real but misleading is caught by the cross-checks, not by the verifier |
 | 8 | Prompt injection cannot get a loan auto-approved | built | `results/injection_eval.json` (48 attacks); tests `GuardCoverage` | The guard is pattern-based: "stealth" attacks pass it by design and are stopped by the later layers |
-| 9 | Tamper-evident record of every step, even against an insider | built | `trustchain/ledger.py`, `trustchain/anchor.py`, [`anchors/ledger_anchors.jsonl`](anchors/ledger_anchors.jsonl); tests `LedgerIntegrity`, `WebApi` | The outside copy of the latest hash lives in the public Git history; a bank would also send it daily to an independent party |
+| 9 | Tamper-evident record of every step, even against an insider | built | `trustchain/ledger.py`, `trustchain/anchor.py`, [`anchors/ledger_anchors.jsonl`](anchors/ledger_anchors.jsonl); tests `LedgerIntegrity`, `WebApi`; re-verify it yourself: **Verify it in your browser** on the Results page, or `python scripts/verify_ledger.py` (standard library only) | The outside copy of the latest hash lives in the public Git history; a bank would also send it daily to an independent party |
 | 10 | Finds the document that caused a bad approval | built | [`results/audit_checks.json`](results/audit_checks.json): 1,013 defaults audited; when the evidence was to blame it found it in 193 of 194, and never blamed a document that held no planted lie | 31 of the 193 are reported as several errors together rather than one document; scored on planted lies |
 | 11 | Learns which documents to trust from outcomes and reviews | built | alerts in the results above; test `test_learning_flips_which_source_wins` | Needs outcomes, which arrive months later |
 | 12 | Tells a rejected applicant what would change the answer | built | `trustchain/recourse.py`; test `Recourse` | Each option is a real re-run of the engine, not advice on whether the borrower can afford it |

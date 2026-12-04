@@ -19,6 +19,21 @@ ROOT = Path(__file__).resolve().parent.parent
 ANCHORS = ROOT / "anchors" / "ledger_anchors.jsonl"
 
 
+PUBLISHED_ANCHORS_URL = "https://raw.githubusercontent.com/nayana3333/trustchain/main/anchors/ledger_anchors.jsonl"
+
+
+def canonical(entry):
+    """The exact text an entry's hash covers (the same bytes trustchain.ledger hashes)."""
+    body = {k: entry[k] for k in ("index", "type", "month", "payload", "prev_hash")}
+    return json.dumps(body, sort_keys=True, default=str)
+
+
+def export_text(ledger):
+    """The ledger exactly as hashed, one entry per line: '<hash> <canonical text>'. Anyone can re-compute every
+    hash from these bytes with any SHA-256 tool, without trusting the server that produced them."""
+    return "\n".join(f"{e['hash']} {canonical(e)}" for e in ledger.entries) + "\n"
+
+
 def load_anchors(path=ANCHORS):
     p = Path(path)
     if not p.exists():
