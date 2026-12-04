@@ -1,12 +1,19 @@
-fastapi>=0.110,<1
-uvicorn>=0.25,<1
-pydantic>=2,<3
-httpx>=0.27,<1
-numpy>=2.2,<3
-pandas>=2.2
-scipy>=1.14
+# Exact versions, tested together (Python 3.12 and 3.13). Newer releases are not picked up silently:
+# a later fastapi / opentelemetry-api pair broke the test client on 4 Dec 2026.
+fastapi==0.165.0
+starlette==1.7.0
+opentelemetry-api==1.45.0
+uvicorn==0.54.0
+pydantic==2.13.5
+anyio==4.15.1
+httpx==0.29.0
+httpx2==2.13.1
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
 # results/state.pkl (the learned model) was saved with this exact version
 scikit-learn==1.9.1
-langgraph>=1.0,<2
-rank_bm25>=0.2
-pypdf>=4,<7
+langgraph==1.2.25
+langchain-core==1.8.5
+rank_bm25==0.2.2
+pypdf==6.17.0
