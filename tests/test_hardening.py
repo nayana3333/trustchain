@@ -470,6 +470,11 @@ class WebApi(unittest.TestCase):
         self.assertTrue(d["defaulted"])
         self.assertIn("same_approval", self.c.get("/api/summary").json())
 
+    def test_first_screen_says_what_it_is_and_where_to_start(self):
+        js = self.c.get("/static/ui.js").text
+        for needle in ('id="welcome"', "Take the 2-minute tour", 'id="w-forged"', "How this was measured"):
+            self.assertIn(needle, js)
+
     def test_security_headers(self):
         r = self.c.get("/api/health")
         self.assertEqual(r.headers["X-Content-Type-Options"], "nosniff")

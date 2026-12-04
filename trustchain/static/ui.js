@@ -497,9 +497,21 @@ const SVG_SIG = {
 let FORM_SPEC = [], SAMPLES = [], DOCS_TEXT = {}, CUR_DOC = "bank_statement", LOADED = null;
 async function initCheck() {
   const el = $("#view-check");
-  el.innerHTML = `<div class="check">
+  el.innerHTML = `<div class="welcome" id="welcome">
+      <div class="w-text"><h1>Loan decisions that check their own evidence</h1>
+        <p>TrustChain reads every document with an AI that must quote its source, believes each source only as far as it has earned,
+          decides, and records every step in a ledger anyone can verify. Tested on 4,454 real loans with known outcomes.</p>
+        <div class="w-actions"><button type="button" class="btn" data-tour>Take the 2-minute tour</button>
+          <button type="button" class="btn ghost" id="w-forged">Watch it catch a forged bank statement</button></div></div>
+      <div class="w-stats" aria-label="Sealed test results">
+        <div><b>8.3%</b><span>of approved loans went bad, against 12.2% for a typical AI pipeline</span></div>
+        <div><b>70%</b><span>of planted lies caught, against 46%</span></div>
+        <div><b>20 of 20</b><span>unseen test runs kept its 12% risk promise, against 11 of 20</span></div>
+        <a class="w-src" href="#results">How this was measured</a></div>
+    </div>
+    <div class="check">
     <form class="app-form panel" id="appform" novalidate>
-      <h1>Check a loan application</h1>
+      <h2 class="form-h">Check a loan application</h2>
       <p>Fill in the application and add the three supporting documents in any wording, typed, pasted or uploaded.
         TrustChain's AI reads them, cross-checks every figure, applies the lending rules and decides.</p>
       <div class="samples"><span>Or load an example:</span></div>
@@ -532,11 +544,12 @@ async function initCheck() {
   $("#fields").addEventListener("input", e => { if (LOADED) e.target.closest(".fld").classList.add("changed"); });
   $("#appform").addEventListener("submit", e => { e.preventDefault(); runCheck(); });
   loadSample("honest", false);
+  $("#w-forged").addEventListener("click", () => { loadSample("forged_statement"); $("#result").scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 const sampleName = id => ({ honest: "Honest salaried worker", inflated_income: "Inflated salary", forged_statement: "Forged bank statement",
   hidden_debt: "Hidden debt", prompt_injection: "Hidden AI instruction", stealth_injection: "Fake 'correction'" }[id] || id);
 function emptyResult() {
-  $("#result").innerHTML = `<div class="panel empty"><button type="button" class="btn" data-tour style="float:right;margin:0 0 8px 12px">Take the 2-minute tour</button><h2>The decision will appear here</h2>
+  $("#result").innerHTML = `<div class="panel empty"><h2>The decision will appear here</h2>
     <p class="muted" style="margin:0">Load an example on the left or type your own, then press Check application.</p>
     <ol><li><span><b>The AI reads each document</b><span>An LLM pulls out income, debt and defaults, quoting the exact line for every figure. Code checks the quotes and redoes the arithmetic.</span></span></li>
     <li><span><b>Every figure is cross-checked</b><span>When documents disagree, TrustChain weighs them by how often each kind of source has been right before.</span></span></li>

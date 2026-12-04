@@ -85,7 +85,22 @@ main { max-width: 1360px; margin: 0 auto; padding: 0 28px; }
 /* ---------- check page ---------- */
 .check { display: grid; grid-template-columns: minmax(420px, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; padding-top: 28px; }
 .app-form { padding: 22px 22px 24px; }
-.app-form h1 { margin: 0 0 4px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.app-form h1, .app-form .form-h { margin: 0 0 4px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.welcome { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center;
+  background: linear-gradient(135deg, #0c3d2b, #0f5c40); color: #eef6f1; border-radius: var(--r); padding: 28px 30px; }
+.welcome h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.welcome p { margin: 10px 0 0; color: #cfe3d8; max-width: 66ch; }
+.w-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.welcome .btn { background: #ffe680; color: #11201a; }
+.welcome .btn:hover { background: #ffd84d; }
+.welcome .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.welcome .btn.ghost:hover { background: rgba(255,255,255,.08); }
+.w-stats { display: grid; gap: 12px; }
+.w-stats div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 12px; align-items: baseline; border-top: 1px solid rgba(255,255,255,.18); padding-top: 10px; }
+.w-stats b { font-size: 26px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+.w-stats span { color: #cfe3d8; font-size: 14.5px; }
+.w-src { color: #ffe680; font-size: 14px; justify-self: start; }
+@media (max-width: 900px) { .welcome { grid-template-columns: 1fr; padding: 22px; } .welcome h1 { font-size: 27px; } }
 .app-form > p { margin: 0 0 16px; color: var(--text-2); }
 .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .samples > span { font-size: 14px; color: var(--muted); margin-right: 4px; }
