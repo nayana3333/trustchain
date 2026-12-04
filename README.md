@@ -4,14 +4,14 @@
   <p><b>Loan decisions that show their evidence, catch forged documents and audit themselves.</b></p>
   <p>
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-    <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20demo-online-0f7a52" alt="live demo"></a>
+    <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20app-online-0f7a52" alt="live app"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
     <img src="https://img.shields.io/badge/tests-110-0f5c40" alt="110 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
   <p>
-    <a href="https://trustchain-nv05.onrender.com"><b>Live demo</b></a> &nbsp;·&nbsp;
+    <a href="https://trustchain-nv05.onrender.com"><b>Live app</b></a> &nbsp;·&nbsp;
     <a href="#see-it-in-two-minutes">2-minute tour</a> &nbsp;·&nbsp;
     <a href="#results-at-a-glance">Results</a> &nbsp;·&nbsp;
     <a href="#how-it-decides">How it decides</a> &nbsp;·&nbsp;
@@ -82,7 +82,7 @@ Full tables, ablations, stress tests and how each number is produced: [docs/EVAL
 
 ## See it in two minutes
 
-Open the [live demo](https://trustchain-nv05.onrender.com) and press **Take the tour**. Eleven steps walk through a
+Open the [live app](https://trustchain-nv05.onrender.com) and press **Take the tour**. Eleven steps walk through a
 forged application, a hidden instruction to the AI, a decision changed by what it learned, the sealed test and the
 tamper-evident ledger.
 <sub>Free hosting: the first visit after a quiet spell can take about a minute to wake up.</sub>

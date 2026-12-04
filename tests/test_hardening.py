@@ -470,6 +470,18 @@ class WebApi(unittest.TestCase):
         self.assertTrue(d["defaulted"])
         self.assertIn("same_approval", self.c.get("/api/summary").json())
 
+    def test_search_engines_and_link_previews_find_the_site(self):
+        robots = self.c.get("/robots.txt")
+        self.assertEqual(robots.status_code, 200)
+        self.assertIn("Sitemap: https://trustchain-nv05.onrender.com/sitemap.xml", robots.text)
+        self.assertIn("Disallow: /api/", robots.text)
+        sm = self.c.get("/sitemap.xml")
+        self.assertIn("<loc>https://trustchain-nv05.onrender.com/</loc>", sm.text)
+        page = self.c.get("/").text
+        for tag in ('property="og:image"', 'name="description"', 'rel="canonical"'):
+            self.assertIn(tag, page)
+        self.assertEqual(self.c.get("/static/og.png").status_code, 200)
+
     def test_first_screen_says_what_it_is_and_where_to_start(self):
         js = self.c.get("/static/ui.js").text
         for needle in ('id="welcome"', "Take the 2-minute tour", 'id="w-forged"', "How this was measured"):

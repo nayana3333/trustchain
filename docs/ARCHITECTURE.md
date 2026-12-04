@@ -21,7 +21,7 @@
 ## Scaling to production
 
 
-The live demo is one small container. A lender would run the same code in this shape:
+The live app is one small container. A lender would run the same code in this shape:
 
 ```mermaid
 flowchart LR

@@ -96,6 +96,20 @@ def _json(name):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+SITE = "https://trustchain-nv05.onrender.com"
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots():
+    return Response(f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {SITE}/sitemap.xml\n", media_type="text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    return Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    f"<url><loc>{SITE}/</loc></url></urlset>\n", media_type="application/xml")
+
+
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html")
