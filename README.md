@@ -103,7 +103,7 @@ Full tables, ablations, stress tests and how each number is produced: [docs/EVAL
 Open the [live app](https://trustchain-nv05.onrender.com) and press **Take the tour**. Eleven steps walk through a
 forged application, a hidden instruction to the AI, a decision changed by what it learned, the sealed test and the
 tamper-evident ledger.
-<sub>Free hosting: the first visit after a quiet spell can take about a minute to wake up.</sub>
+<sub>Tip: the first page load wakes the server; after that every step runs in seconds.</sub>
 
 <p align="center"><img src="docs/screenshots/tour.gif" width="860" alt="The guided tour: a forged application is rejected, the evidence is shown, the fraud lab, the sealed test and the ledger"></p>
 
@@ -147,8 +147,8 @@ How the LLM reader, the injection guard and the copilot work and were measured: 
 
 ## Built for Indian lending
 
-TrustChain is a prototype, not a certified system, but its design maps directly onto what Indian regulation asks of
-AI-assisted lending:
+TrustChain's design maps directly onto what Indian regulation asks of AI-assisted lending; a lender's own compliance
+review would be the next step before production:
 
 | Requirement | Where it comes from | How TrustChain meets it |
 |---|---|---|
@@ -181,7 +181,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (110) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (111) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
@@ -195,6 +195,8 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
 
 Amounts use the units of the public loan dataset (a typical monthly income is about 120), not rupees.
+
+## What is built, and where it stops
 
 Every claim, the evidence behind it, and its limit. **Built** = implemented and measured; **partial** = works with a
 stated gap; **not built** = do not assume it.
