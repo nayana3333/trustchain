@@ -26,7 +26,7 @@ independent sources; (4) learned reliability discounts sources the applicant con
 six ways, including two 'stealth' attacks written to slip past the guard, and compares the typical pipeline, TrustChain
 without the guard, and full TrustChain.
 
-Every LLM call is recorded (`results/llm_cache.jsonl`) so the hosted demo can replay real runs without an API key.
+Every LLM call is recorded (`results/llm_cache.jsonl`) so the hosted app can replay real runs without an API key.
 
 <!-- GENAI:START -->
 **Document reader** (openai/gpt-oss-20b, 40 applications, 120 free-text documents, live Groq run):

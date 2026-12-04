@@ -481,6 +481,10 @@ class WebApi(unittest.TestCase):
         for tag in ('property="og:image"', 'name="description"', 'rel="canonical"'):
             self.assertIn(tag, page)
         self.assertEqual(self.c.get("/static/og.png").status_code, 200)
+        self.assertIn("lenders plug into their own systems", self.c.get("/static/ui.js").text)
+        own = self.c.get("/google7e0996e9723d7d9d.html")
+        self.assertEqual(own.status_code, 200)
+        self.assertIn("google-site-verification: google7e0996e9723d7d9d.html", own.text)
 
     def test_first_screen_says_what_it_is_and_where_to_start(self):
         js = self.c.get("/static/ui.js").text

@@ -514,6 +514,7 @@ async function initCheck() {
       <h2 class="form-h">Check a loan application</h2>
       <p>Fill in the application and add the three supporting documents in any wording, typed, pasted or uploaded.
         TrustChain's AI reads them, cross-checks every figure, applies the lending rules and decides.</p>
+      <p class="form-note">Try any applicant you like with sample details. TrustChain is the decision engine lenders plug into their own systems.</p>
       <div class="samples"><span>Or load an example:</span></div>
       <fieldset><legend>Application form</legend><p class="fine" style="margin:-4px 0 10px">Amounts use the scale of the real loan data the model learned from: a typical monthly income is about 120.</p><div class="grid2" id="fields"></div></fieldset>
       <fieldset><legend>Supporting documents</legend>
@@ -722,7 +723,7 @@ function renderCase(r, sample) {
   const rules = Object.values(r.readers || {}).includes("rules");
   host.innerHTML = `
     <div class="case-h"><h2>Application ${esc(r.applicant_id)}</h2><span>Recorded as ledger entry #${r.ledger_entry.index}</span></div>
-    ${rules ? `<div class="vcompare" style="margin:0 0 12px">${window.LLM_MODE === "live" ? "The AI reader was busy (the provider's rate limit), so" : "This server is in demo mode (no AI key), so"} ${Object.entries(r.readers).filter(([, v]) => v === "rules").map(([k]) => SRC_SHORT[k]).join(", ")} ${Object.values(r.readers).filter(v => v === "rules").length > 1 ? "were" : "was"} read by the basic rule-based parser, which understands only a few layouts. ${window.LLM_MODE === "live" ? "Try again in a minute." : "Load an example to see recorded AI readings."}</div>` : ""}
+    ${rules ? `<div class="vcompare" style="margin:0 0 12px">${window.LLM_MODE === "live" ? "The AI reader was busy (the provider's rate limit), so" : "This server is running offline (no AI key), so"} ${Object.entries(r.readers).filter(([, v]) => v === "rules").map(([k]) => SRC_SHORT[k]).join(", ")} ${Object.values(r.readers).filter(v => v === "rules").length > 1 ? "were" : "was"} read by the basic rule-based parser, which understands only a few layouts. ${window.LLM_MODE === "live" ? "Try again in a minute." : "Load an example to see recorded AI readings."}</div>` : ""}
     <div class="panel verdict-card ${t.decision}">
       <div><div class="vlabel">TrustChain's decision</div><div class="vtitle">${decWord(t.decision)}</div><p class="vwhy">${esc(summaryLine(t))}</p>
         ${r.typical && r.typical.decision !== t.decision && r.typical.decision === "APPROVE" ? `<div class="vcompare">A typical AI pipeline that takes the application form at its word would have <b>approved</b> this loan (it saw a ${pct(r.typical.p_default)} risk).</div>` : ""}

@@ -523,3 +523,5 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
 .whatif #wi-reset { margin-top: 10px; }
 @media (max-width: 640px) { .whatif .wi-row { grid-template-columns: 1fr 5.5rem; } .whatif .wi-row span { grid-column: 1 / -1; } }
 
+
+.form-note { font-size: 13.5px; color: var(--text-2); margin: 2px 0 10px; }

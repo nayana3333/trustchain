@@ -197,7 +197,7 @@ stated gap; **not built** = do not assume it.
 | 12 | Tells a rejected applicant what would change the answer | built | `trustchain/recourse.py`; test `Recourse` | Each option is a real re-run of the engine, not advice on whether the borrower can afford it |
 | 13 | Does not use marital status | built | `trustchain/model.py`; tests `Fairness` | Age is still a model input; gaps are measured, not removed |
 | 14 | Answers audit questions from the ledger | built | `results/copilot_eval.json` (10 questions) | Small question set |
-| 15 | Safe to put on a public link | built | per-visitor sessions, rate limits, size limits, security headers, a queue for heavy requests; [`results/live_burst.json`](results/live_burst.json): 12 full checks and 12 page loads at once on the free 512 MB server, all answered, no crash; tests `WebApi`, `Sessions` | Demo scale: one small server and no logins, since visitors' documents are not stored; bank scale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#scaling-to-production) |
+| 15 | Safe to put on a public link | built | per-visitor sessions, rate limits, size limits, security headers, a queue for heavy requests; [`results/live_burst.json`](results/live_burst.json): 12 full checks and 12 page loads at once on the free 512 MB server, all answered, no crash; tests `WebApi`, `Sessions` | Runs on one small server without logins today, since visitors' documents are not stored; bank scale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#scaling-to-production) |
 
 **Not built:** real bank documents (the documents are simulated from real loans; real PDFs can be uploaded in the app
 but were not part of the evaluation), a shared session store for several servers, and user

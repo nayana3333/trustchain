@@ -104,6 +104,11 @@ def robots():
     return Response(f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {SITE}/sitemap.xml\n", media_type="text/plain")
 
 
+@app.get("/google7e0996e9723d7d9d.html", include_in_schema=False)
+def site_owner():
+    return FileResponse(STATIC / "google7e0996e9723d7d9d.html", media_type="text/html")
+
+
 @app.get("/sitemap.xml", include_in_schema=False)
 def sitemap():
     return Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
