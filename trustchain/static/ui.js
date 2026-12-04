@@ -1018,7 +1018,7 @@ async function initResults() {
       ${row("marital", "approval_rate", "Marital status: approval rate")}${row("marital", "default_rate_approved", "Marital status: defaults among approved")}${row("marital", "good_applicants_rejected", "Marital status: good applicants turned away")}</tbody></table></div>
       <p class="muted small" style="margin:8px 0 0">Smaller gaps on ${better} of ${all.length} measures${better < all.length ? " (bold marks the smaller gap)" : ""}. Marital status is not used by the risk model;
       it is kept only so this gap can be measured. TrustChain is more cautious overall, so it turns away more applicants who would have repaid. These gaps should keep being monitored.</p></section>`; })() : ""}
-    <section class="panel rbox"><h2>Regulatory fit (India)</h2><p class="muted small" style="margin:2px 0 10px">A prototype, not a certified system, but designed around what Indian regulation asks of AI in lending.</p>
+    <section class="panel rbox"><h2>Regulatory fit (India)</h2><p class="muted small" style="margin:2px 0 10px">Designed around what Indian regulation asks of AI in lending; a lender's own compliance review would be the next step before production.</p>
       <div class="tablewrap"><table class="rt hl"><thead><tr><th>Requirement</th><th>Source</th><th>How TrustChain meets it</th></tr></thead><tbody>
       <tr><td>Fairness and equity</td><td>RBI FREE-AI framework (2025)</td><td>Marital status kept out of the model; gaps by age and marital status measured</td></tr>
       <tr><td>Accountability</td><td>RBI FREE-AI framework</td><td>Hash-chained ledger of every decision, review and outcome; people decide referred cases</td></tr>
