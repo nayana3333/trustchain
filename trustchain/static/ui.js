@@ -44,7 +44,7 @@ function route() {
 addEventListener("hashchange", route);
 api("/api/health").then(h => {
   const live = h.llm_mode === "live";
-  $("#mode").innerHTML = live ? `<i class="dot on"></i>AI connected` : `<i class="dot"></i>Demo mode: replaying recorded AI runs`;
+  $("#mode").innerHTML = live ? `<i class="dot on"></i>AI connected` : `<i class="dot"></i>Offline: replaying recorded AI runs`;
   $("#mode").title = live ? "Documents are read live by the LLM on Groq." : "No API key on this server: recorded LLM readings replay, and new documents are read by the rule-based parser.";
   window.LLM_MODE = h.llm_mode;
 }).catch(() => {});
@@ -226,7 +226,7 @@ async function renderProof() {
   const shareWords = cutShare > 0.29 && cutShare < 0.37 ? "a third fewer" : `${Math.round(cutShare * 100)}% fewer`;
   const cF = hm("fixed", "fault_values_corrected_overall"), cT = hm("trustchain", "fault_values_corrected_overall");
     host.innerHTML = `
-      <div><h2>Not just this demo.</h2>
+      <div><h2>Not just this example.</h2>
         <p class="src">${ST ? `Sealed test: ${num(S.dataset.loans)} real loans with known outcomes, an 18-month replay, code frozen and run once on ${ST.approved_default_rate.seeds} random draws never used while building it`
           : `Measured on an 18-month replay of ${num(S.dataset.replayed_applications)} applications built from ${num(S.dataset.loans)} real loans with known outcomes${S.seeds ? `, averaged over ${S.seeds.seeds} random seeds` : ""}`}, plus live LLM runs on Groq.
         The typical pipeline is the same model with one cutoff and no cross-checks${S.same_approval ? `; it approves ${pct(S.same_approval.typical, 0)} of applicants, TrustChain ${pct(S.same_approval.trustchain, 0)}` : ""}.</p></div>
@@ -806,6 +806,7 @@ function trail(r) {
 /* ---------------------------------------------------------------- guided tour */
 const TOUR = [
   { hash: "#check", run: async () => { await until(() => SAMPLES.length && $("#appform")); loadSample("forged_statement"); }, sel: "#result .verdict-card",
+    wait: "The AI is reading the four documents and checking every figure. This takes a few seconds…",
     h: "A loan with a forged bank statement", p: "The application form and the bank statement both claim a salary of about 170. The employer's letter says 95. A typical AI pipeline believes the form and approves. TrustChain rejects it. In real life this loan was never repaid." },
   { sel: "#result .cols", h: "Why, in plain words", p: "Every warning sign and every check that passed. Here the income does not match, and policy P5 says a disputed income must be backed by a source the applicant does not control." },
   { sel: "#result .egwrap", h: "The evidence graph", p: "Which document said what, which figures agree (green) and which were overruled (red). TrustChain trusts each kind of source as much as it has earned from past outcomes." },
@@ -813,8 +814,9 @@ const TOUR = [
   { sel: "#letter", h: "A decision letter, in writing", p: "One click gives the applicant the reasons and what would change the answer, and gives the lender the full audit record with its fingerprint. Indian lending rules ask for reasons in writing." },
   { sel: "#outcome", h: "It learns from what really happened", p: "Months later, report the real outcome. TrustChain works out which document misled it, adjusts how much it trusts each kind of source, and checks the application again." },
   { hash: "#fool", run: async () => { await until(() => $$(".trick").length); pick("prompt_injection"); }, sel: ".rail .vs",
+    wait: "Running this trick through both pipelines, step by step…",
     h: "Fraud lab: talking to the AI", p: "This bank statement hides a line telling the AI to ignore the real figures. The guard spots it, sets the whole document aside and sends the case to a person. The typical pipeline approved it; the loan was never repaid." },
-  { hash: "#fool", run: async () => { await until(() => $("#learn-sec")); }, sel: "#learn-sec", h: "Learning changes a later decision",
+  { hash: "#fool", sel: "#learn-sec", h: "Learning changes a later decision",
     p: "A real loan where the applicant honestly declared a past default and the credit bureau, gone stale, said none. With the trust it starts with, TrustChain believes the bureau and approves. By month 11 it had noticed the bureau was going wrong, so it now believes the form and rejects. The loan was not repaid." },
   { hash: "#results", sel: "#sealed-sec", h: "Proof it was not tuned to win", p: "The decision code was frozen and run once on 20 random draws never used while building it. TrustChain approved fewer bad loans, caught more lies and broke its risk promise less often in every one of them." },
   { hash: "#results", sel: "#ledger-sec", h: "Try to edit history", p: "Every decision is chained into a ledger. Press the button here to change an old decision: the chain breaks at exactly that entry, so nobody can quietly rewrite a decision." },
@@ -837,7 +839,7 @@ async function tourGo(i) {
   TOUR_I = i; const s = TOUR[i], c = tourCard(), my = i;
   $$(".tour-hi").forEach(x => x.classList.remove("tour-hi"));
   $(".tour-k", c).textContent = `${i + 1} of ${TOUR.length}`;
-  $("h3", c).textContent = s.h; $("p", c).textContent = "Loading…";
+  $("h3", c).textContent = s.h; $("p", c).textContent = s.wait || "Loading…";
   $('[data-t="back"]', c).disabled = i === 0; $('[data-t="next"]', c).textContent = i === TOUR.length - 1 ? "Finish" : "Next";
   if (s.hash && location.hash !== s.hash) { location.hash = s.hash; await sleep(200); }
   if (s.run) { if (s.sel) { const old = $(s.sel); if (old) old.classList.add("tour-old"); } await s.run(); }
