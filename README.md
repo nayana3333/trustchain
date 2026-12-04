@@ -6,13 +6,14 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20app-online-0f7a52" alt="live app"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-114-0f5c40" alt="114 tests">
+    <img src="https://img.shields.io/badge/tests-116-0f5c40" alt="116 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
   <p>
     <a href="https://trustchain-nv05.onrender.com"><b>Live app</b></a> &nbsp;·&nbsp;
     <a href="#see-it-in-two-minutes">2-minute tour</a> &nbsp;·&nbsp;
+    <a href="docs/JUDGES.md">For judges</a> &nbsp;·&nbsp;
     <a href="#results-at-a-glance">Results</a> &nbsp;·&nbsp;
     <a href="#how-it-decides">How it decides</a> &nbsp;·&nbsp;
     <a href="docs/EVALUATION.md">Evaluation</a> &nbsp;·&nbsp;
@@ -84,7 +85,7 @@ who check them; and applicants, who deserve clear reasons.
 
 | Also measured | Result |
 |---|---|
-| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (70% vs 57%) and breaks its risk promise far less often. With the same 12% promise it approves only 2%, because this data cannot support that promise; with an 18% promise it approves 17% and has fewer defaults than the typical pipeline (20.6% vs 25.5%) with far smaller losses ([full results](docs/EVALUATION.md#checked-on-a-second-real-dataset)) |
+| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (69% vs 57%) and breaks its risk promise far less often. With the same 12% promise it approves only 2%, because this data cannot support that promise; with an 18% promise it approves 17% and has fewer defaults than the typical pipeline (20.6% vs 25.5%) with far smaller losses ([full results](docs/EVALUATION.md#checked-on-a-second-real-dataset)) |
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
@@ -182,7 +183,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (114) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (116) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
@@ -251,6 +252,7 @@ accounts.
 
 | Document | What is in it |
 |---|---|
+| [For judges](docs/JUDGES.md) | A 90-second path through the live app, how to check each claim yourself, and short answers to likely questions |
 | [Evaluation](docs/EVALUATION.md) | Sealed test, development results and ablations, the second dataset, stress tests, fairness, method, speed |
 | [The AI layer](docs/GENAI.md) | The verified LLM reader, the prompt-injection guard and its attacks, the audit copilot, with tokens, latency and cost |
 | [Architecture](docs/ARCHITECTURE.md) | The challenge mapped to the code, scaling to production, the API, the project layout |
