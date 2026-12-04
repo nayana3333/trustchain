@@ -86,6 +86,29 @@ In the main evaluation the human reviewer sees the true values. Here a share of 
 Typical pipeline on the same draws: 13.0% defaults, profit 47,984. The result barely depends on the reviewer, even when half the reviews go wrong: only about 6% of applications are reviewed and 5% audited, and the learned trust in each source comes from many cases. Profit stays above the typical pipeline's until a review costs more than twice the assumed amount.
 <!-- REVIEWER:END -->
 
+## Grey zone: send the uncertain band to a person?
+
+The frozen engine approves below its approval line and rejects above it; it sends a case to a person only when a
+policy rule, a security flag or the value of a review calls for it. A lender might instead send every case in a
+"grey zone" just above the approval line to a reviewer. This was tested as an option, outside the sealed engine
+(`python scripts/run_grey_zone.py`, 20 sealed draws, frozen engine; a reject with a hard reason is never re-routed;
+the reviewer decides as for every other referral and each review costs 25). The unchanged run reproduces the sealed
+result exactly.
+
+| Mean of 20 sealed draws | Engine as sealed | Grey zone up to the 20% break-even | Grey zone up to the rejection boundary |
+|---|---:|---:|---:|
+| Approved | 37.5% | 39.0% | 40.3% |
+| Defaults among approved loans | **8.3%** | 8.5% | 8.9% |
+| Reviews per 1,000 applicants | **61** | 77 | 267 |
+| Profit | 60,444 | **60,879** (better in 5 of 20, not significant) | 49,287 (worse in 20 of 20, p < 0.001) |
+| Months the risk promise broke (of 18) | **2.9** | 3.0 | 3.2 |
+| Same approvals and reviews as the typical pipeline: defaults per 1,000 | 31.1 vs 32.5 (13 of 20, p = 0.12) | 33.2 vs 35.0 (14 of 20, p = 0.08) | 35.9 vs 35.0 (6 of 20) |
+
+**What this means.** Sending the whole band up to the rejection boundary to people costs far more in reviews than
+it recovers: profit falls in every draw. A narrow band up to the break-even risk changes little (it is empty in 13 of
+the 20 draws, where the approval line already is the break-even risk). The engine's own rule, which asks a person
+only when the review is worth more than it costs, is the better design, so the sealed engine keeps it.
+
 ## Development results and ablations
 
 

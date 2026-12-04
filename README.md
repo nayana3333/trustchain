@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20app-online-0f7a52" alt="live app"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-111-0f5c40" alt="111 tests">
+    <img src="https://img.shields.io/badge/tests-114-0f5c40" alt="114 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -94,6 +94,7 @@ who check them; and applicants, who deserve clear reasons.
 | The 12% approval promise, 20 sealed draws | Kept over all 18 months in 20 of 20 draws (typical pipeline: 11 of 20); after the downturn in 19 of 20 (typical: 0 of 20) |
 | Audit of 1,013 bad loans | When wrong evidence caused the loan, found it in 193 of 194; never blamed a document that held no planted lie |
 | Fairness | Gaps between age and marital-status groups smaller on 5 of 6 measures; marital status is not a model input |
+| Grey zone sent to a person instead of rejected | Tested as an option on the 20 sealed draws. Sending the whole uncertain band to reviewers quadruples reviews (61 to 267 per 1,000 applicants) and lowers profit in 20 of 20 draws; a narrow band up to the 20% break-even adds 1.5 points of approvals with no clear change in profit. So the engine keeps sending a case to a person only when the review is worth its cost ([details](docs/EVALUATION.md#grey-zone-send-the-uncertain-band-to-a-person)) |
 | Speed | 414 decisions per second per CPU core; about 4 s per application for the LLM reading (in parallel) |
 
 Full tables, ablations, stress tests and how each number is produced: [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -181,7 +182,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 
 | To reproduce | Command | Time |
 |---|---|---|
-| All tests (111) | `python -m unittest discover -s tests -t .` | seconds |
+| All tests (114) | `python -m unittest discover -s tests -t .` | seconds |
 | 18-month replay | `python scripts/run_eval.py` | about 1 min |
 | Development seeds | `python scripts/run_seeds.py 5` | about 6 min |
 | Sealed test | `python scripts/run_sealed.py --force` | about 25 min |
@@ -190,6 +191,7 @@ reads new documents with the rule-based parser. Or with Docker: `docker build -t
 | Reviewer who is sometimes fooled | `python scripts/run_reviewer_errors.py` | about 5 min |
 | The learning case in the Fraud lab | `python scripts/build_learning_demo.py` | about 1 min |
 | Smallest set of corrections for "several errors together" | `python scripts/run_combined_errors.py` | about 3 min |
+| Grey zone sent to a person instead of rejected | `python scripts/run_grey_zone.py` | about 5 min |
 | Second real dataset | `python scripts/run_external.py 5` | about 12 min |
 | Stress tests, fairness | `python scripts/run_stress.py 3`, `python scripts/run_fairness.py` | about 10 min |
 | LLM evaluations (need `GROQ_API_KEY`; replay offline once recorded) | `python scripts/eval_reader.py 20`, `scripts/eval_injection.py`, `scripts/eval_copilot.py` | minutes |
@@ -231,12 +233,15 @@ accounts.
 * The risk-control module also computes a rejection boundary (a cap on good applicants turned away). The frozen
   engine does not use it: below the approval line it approves, above it rejects, and it refers a case to a person only
   when a policy rule, a security flag or the value of a review calls for it. Routing the band between the two
-  boundaries to people was not evaluated, so it was left out of the sealed engine.
+  boundaries to people was tested separately on the sealed draws: it quadruples reviews and lowers profit in 20 of
+  20 draws, so the sealed engine keeps its rule
+  ([details](docs/EVALUATION.md#grey-zone-send-the-uncertain-band-to-a-person)).
 * When no single corrected document flips a bad approval, the live audit reports "several errors together" (31 of
   194 cases). A separate analysis finds the smallest set of corrections for each: all 31 flip with two or three, and
   in 27 of them the errors are ordinary small inaccuracies rather than planted lies
   ([details](docs/EVALUATION.md#sealed-draws-does-the-promise-hold-and-does-the-audit-blame-the-right-thing)). The
-  live audit does not run this search yet.
+  live **Months later: report what happened** audit runs the same search over the figures the user marks, and names
+  the smallest set that changes the decision.
 * The outside copy of the ledger hash lives in the public Git history. Anyone who cloned the repository earlier, or
   received the hash another way, can detect a later rewrite; a lender would also send it to an independent party.
 * Label-shift estimation assumes a downturn changes how many risky applicants arrive, not what a risky applicant looks

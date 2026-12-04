@@ -1184,6 +1184,8 @@ async function reportOutcome(r) {
     rejected_a_good_customer: ["warn", "Turned away a good customer"], referred_default: ["ok", "Right to ask a person"], referred_repaid: ["ok", "Asked a person; the loan was fine"] }[o.verdict] || ["info", o.verdict];
   const causes = o.causes.map(c => c.cause === "evidence_error"
     ? `The ${esc(SRC_SHORT[c.source])} said <b>${fmt(c.reported)}</b>; the truth was <b>${fmt(c.true)}</b>. With that figure corrected, the decision would ${c.flips_decision ? `have been <b>${decWord(c.counterfactual_decision).toLowerCase()}</b>, so this false figure changed the outcome` : `still be <b>${decWord(c.counterfactual_decision).toLowerCase()}</b>`}.`
+    : c.cause === "combined_errors"
+    ? `No single figure changed the decision on its own. Corrected <b>together</b>, the ${c.fields.map(f => esc(FIELD[f] || f)).join(" and ")} figures would have made it <b>${decWord(c.counterfactual_decision).toLowerCase()}</b>, so these errors combined changed the outcome. The wrong figures came from the ${c.sources.map(s => esc(SRC_SHORT[s] || s)).join(" and the ")}.`
     : esc(c.detail || c.cause));
   const b = o.before, a = o.after, fld = Object.keys(a.confidence)[0];
   res.innerHTML = `<div class="oc-out">

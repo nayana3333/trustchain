@@ -16,11 +16,16 @@ use the source trust as it was when the application was decided, and each applic
 once: reporting it again returns the first result and changes nothing.
 """
 
+from itertools import combinations
+
 from . import store
 from .attribution import fact_correct
 from .engine import decide
 from .evidence import Fact, directions
 from .review import _lock, _s, decision_state, live_input, live_trace, session_state
+
+
+MAX_SET = 4   # largest set of figures tried together, as in scripts/run_combined_errors.py
 
 
 def _summary(t):
@@ -76,16 +81,33 @@ def report(applicant_id, outcome, right=None):
     replayed_with = "the source trust used when the application was decided"
     if state is None:
         state, replayed_with = session_state(), "the current source trust (the decision-time copy is no longer kept)"
+    def redecide(fields):
+        """Decide again with every wrong figure of these fields replaced by its true value."""
+        fix = {f: (truths[f][0], truths[f][2]) for f in fields}
+        facts = [Fact(f.field, f.source, fix[f.field][0] if (f.field in fix and f.source in fix[f.field][1]) else f.value,
+                      f.line, f.quote) for f in app["facts"]]
+        return decide({**app, "facts": facts}, state, month=month, explain=False)["decision"]
+
     causes = []
-    for fld, (true_val, vals, wrong_srcs) in truths.items():
-        if not wrong_srcs:
-            continue
-        facts = [Fact(f.field, f.source, true_val if (f.field == fld and f.source in wrong_srcs) else f.value, f.line, f.quote)
-                 for f in app["facts"]]
-        cf = decide({**app, "facts": facts}, state, month=month, explain=False)
+    wrong_fields = [fld for fld, (_v, _vals, wrong_srcs) in truths.items() if wrong_srcs]
+    for fld in wrong_fields:
+        true_val, vals, wrong_srcs = truths[fld]
+        cf = redecide([fld])
         for src in wrong_srcs:
             causes.append({"cause": "evidence_error", "source": src, "field": fld, "reported": vals[src], "true": true_val,
-                           "counterfactual_decision": cf["decision"], "flips_decision": cf["decision"] != t["decision"]})
+                           "counterfactual_decision": cf, "flips_decision": cf != t["decision"]})
+    # 2b. no single corrected figure changes the decision: find the smallest set of figures that does together
+    if len(wrong_fields) >= 2 and not any(c["flips_decision"] for c in causes):
+        for k in range(2, min(MAX_SET, len(wrong_fields)) + 1):
+            hit = next(((combo, cf) for combo in combinations(wrong_fields, k)
+                        if (cf := redecide(combo)) != t["decision"]), None)
+            if hit:
+                combo, cf = hit
+                causes.append({"cause": "combined_errors", "fields": list(combo),
+                               "sources": sorted({s_ for f in combo for s_ in truths[f][2]}),
+                               "counterfactual_decision": cf, "flips_decision": True,
+                               "detail": f"No single figure changed the decision; correcting these {k} together does."})
+                break
     if not causes:
         line = t["confidence"]["approve_below"]
         if verdict == "wrong_approval":

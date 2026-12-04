@@ -321,6 +321,17 @@ class Sealed(unittest.TestCase):
             self.assertEqual(r["at_trustchain_rate"]["typical"]["approved"], r["trustchain_as_run"]["approved"])
             self.assertEqual(r["at_typical_rate"]["trustchain"]["approved"], r["typical_as_run"]["approved"])
 
+    def test_grey_zone_experiment_used_the_frozen_engine(self):
+        p = ROOT / "results" / "grey_zone.json"
+        if not p.exists():
+            self.skipTest("grey-zone experiment not recorded")
+        a = json.loads(p.read_text())
+        sealed = json.loads((ROOT / "results" / "sealed.json").read_text())
+        self.assertEqual(a["engine_fingerprint_sha256"], sealed["engine_fingerprint_sha256"])
+        self.assertTrue(a["summary"]["as_run_reproduces_sealed"])   # the unchanged run matches the sealed result
+        for r in a["per_seed"]:   # sending more cases to a person never lowers the review count
+            self.assertGreaterEqual(r["grey_to_reject_line"]["refer_rate"], r["as_run"]["refer_rate"])
+
     def test_audit_checks_used_the_frozen_engine_and_add_up(self):
         p, q = ROOT / "results" / "audit_checks.json", ROOT / "results" / "sealed.json"
         if not p.exists():
@@ -614,6 +625,36 @@ class OutcomeReports(unittest.TestCase):
         self.assertEqual(again["ledger_entries"], first["ledger_entries"])
         self.assertEqual(len(_s()["ledger"].entries), entries)
         self.assertEqual(_s()["reliability"].mean("employer", "income"), trust)
+
+    def test_errors_that_only_matter_together_are_named_as_a_set(self):
+        from unittest import mock
+        from trustchain import outcome
+        aid = self._checked()
+        real = outcome.decide
+
+        def decide_stub(app, state, month=None, explain=True):
+            # stand-in engine: only an application whose income AND expenses are both corrected is approved
+            uniform = lambda fld: len({f.value for f in app["facts"] if f.field == fld}) == 1
+            if uniform("income") and uniform("expenses"):
+                return {**real(app, state, month=month, explain=False), "decision": "APPROVE"}
+            return real(app, state, month=month, explain=explain)
+
+        exact = lambda v, truth, spec: v == truth   # count the small expenses gap as an error too
+        with mock.patch.object(outcome, "decide", side_effect=decide_stub), mock.patch.object(outcome, "fact_correct", exact):
+            r = outcome.report(aid, "default", {"income": "employer", "expenses": "bank_statement"})
+        singles = [c for c in r["causes"] if c["cause"] == "evidence_error"]
+        combined = [c for c in r["causes"] if c["cause"] == "combined_errors"]
+        self.assertTrue(singles and not any(c["flips_decision"] for c in singles))
+        self.assertEqual(len(combined), 1)
+        self.assertEqual(sorted(combined[0]["fields"]), ["expenses", "income"])
+        self.assertEqual(combined[0]["counterfactual_decision"], "APPROVE")
+        self.assertIn("application_form", combined[0]["sources"])
+
+    def test_a_single_figure_that_flips_needs_no_set_search(self):
+        from trustchain.outcome import report
+        r = report(self._checked(), "default", {"income": "employer", "expenses": "bank_statement"})
+        if any(c["flips_decision"] for c in r["causes"] if c["cause"] == "evidence_error"):
+            self.assertFalse([c for c in r["causes"] if c["cause"] == "combined_errors"])
 
     def test_counterfactuals_use_the_trust_from_decision_time(self):
         from trustchain.engine import decide

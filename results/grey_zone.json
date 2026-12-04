@@ -1,0 +1,1743 @@
+{
+  "what": "Grey zone sent to a person instead of rejected (frozen engine, sealed draws; an option, not the sealed engine)",
+  "engine_fingerprint_sha256": "26b136d99888830e2a4b7905d1431c7b6ca949f6a2a089ee2c8576d48b9c4095",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
+  ],
+  "summary": {
+    "as_run_reproduces_sealed": true,
+    "as_run": {
+      "approval_rate": 0.375,
+      "approved_default_rate": 0.0828,
+      "profit": 60443.67,
+      "refer_rate": 0.0611,
+      "months_over_target": 2.9,
+      "auto_approved_default_rate_after_shock": 0.0961,
+      "fault_values_corrected_overall": 0.7009,
+      "per_1000": {
+        "approved": 375.0,
+        "defaults": 31.1,
+        "repayers_turned_away": 335.2,
+        "reviews": 61.1
+      },
+      "typical_same_approvals_and_reviews_per_1000": {
+        "approved": 375.0,
+        "defaults": 32.5,
+        "repayers_turned_away": 336.5,
+        "reviews": 61.1
+      },
+      "defaults_vs_typical_same_approvals_and_reviews": {
+        "typical_mean": 32.455,
+        "trustchain_mean": 31.12,
+        "mean_difference": -1.335,
+        "ci95": [
+          -2.815,
+          0.085
+        ],
+        "trustchain_better": 13,
+        "draws": 20,
+        "wilcoxon_p": 0.11650501053370277
+      }
+    },
+    "grey_to_break_even": {
+      "approval_rate": 0.3896,
+      "approved_default_rate": 0.0853,
+      "profit": 60879.04,
+      "refer_rate": 0.077,
+      "months_over_target": 3,
+      "auto_approved_default_rate_after_shock": 0.0965,
+      "fault_values_corrected_overall": 0.7013,
+      "per_1000": {
+        "approved": 389.6,
+        "defaults": 33.2,
+        "repayers_turned_away": 322.7,
+        "reviews": 77.0
+      },
+      "typical_same_approvals_and_reviews_per_1000": {
+        "approved": 389.6,
+        "defaults": 35.0,
+        "repayers_turned_away": 324.5,
+        "reviews": 77.0
+      },
+      "defaults_vs_typical_same_approvals_and_reviews": {
+        "typical_mean": 35.02,
+        "trustchain_mean": 33.225,
+        "mean_difference": -1.795,
+        "ci95": [
+          -3.465,
+          -0.22
+        ],
+        "trustchain_better": 14,
+        "draws": 20,
+        "wilcoxon_p": 0.07605080209926975
+      },
+      "profit_vs_as_run": {
+        "typical_mean": 60443.67,
+        "trustchain_mean": 60879.04,
+        "mean_difference": 435.37,
+        "ci95": [
+          -297.69,
+          1296.82
+        ],
+        "trustchain_better": 5,
+        "draws": 20,
+        "wilcoxon_p": 0.39802471950693785
+      },
+      "defaults_vs_as_run": {
+        "typical_mean": 0.0828,
+        "trustchain_mean": 0.0853,
+        "mean_difference": 0.0026,
+        "ci95": [
+          0.0005,
+          0.0051
+        ],
+        "trustchain_better": 1,
+        "draws": 20,
+        "wilcoxon_p": 0.027991815485665747
+      }
+    },
+    "grey_to_reject_line": {
+      "approval_rate": 0.4026,
+      "approved_default_rate": 0.0892,
+      "profit": 49286.84,
+      "refer_rate": 0.2667,
+      "months_over_target": 3.2,
+      "auto_approved_default_rate_after_shock": 0.0983,
+      "fault_values_corrected_overall": 0.7094,
+      "per_1000": {
+        "approved": 402.6,
+        "defaults": 35.9,
+        "repayers_turned_away": 312.4,
+        "reviews": 266.8
+      },
+      "typical_same_approvals_and_reviews_per_1000": {
+        "approved": 402.6,
+        "defaults": 35.0,
+        "repayers_turned_away": 311.4,
+        "reviews": 266.8
+      },
+      "defaults_vs_typical_same_approvals_and_reviews": {
+        "typical_mean": 34.95,
+        "trustchain_mean": 35.92,
+        "mean_difference": 0.97,
+        "ci95": [
+          -0.68,
+          2.465
+        ],
+        "trustchain_better": 6,
+        "draws": 20,
+        "wilcoxon_p": 0.10030984263941543
+      },
+      "profit_vs_as_run": {
+        "typical_mean": 60443.67,
+        "trustchain_mean": 49286.84,
+        "mean_difference": -11156.83,
+        "ci95": [
+          -13274.57,
+          -9180.185
+        ],
+        "trustchain_better": 0,
+        "draws": 20,
+        "wilcoxon_p": 1.9073486328125e-06
+      },
+      "defaults_vs_as_run": {
+        "typical_mean": 0.0828,
+        "trustchain_mean": 0.0892,
+        "mean_difference": 0.0064,
+        "ci95": [
+          0.0041,
+          0.009
+        ],
+        "trustchain_better": 1,
+        "draws": 20,
+        "wilcoxon_p": 0.00015461901506827138
+      }
+    },
+    "typical_as_run": {
+      "approval_rate": 0.5079,
+      "default_rate": 0.122,
+      "profit": 53773.14
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "typical_as_run": {
+        "approved": 1305,
+        "approval_rate": 0.5179,
+        "default_rate": 0.1149,
+        "profit": 60260.1
+      },
+      "as_run": {
+        "approval_rate": 0.4508,
+        "approved_default_rate": 0.0739,
+        "profit": 75309.8,
+        "refer_rate": 0.052,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.1018,
+        "fault_values_corrected_overall": 0.711,
+        "per_1000": {
+          "approved": 450.8,
+          "defaults": 33.3,
+          "repayers_turned_away": 261.9,
+          "reviews": 52.0,
+          "default_rate": 0.0739
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 450.8,
+          "defaults": 42.5,
+          "repayers_turned_away": 271.0,
+          "reviews": 52.0,
+          "default_rate": 0.0942
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.4508,
+        "approved_default_rate": 0.0739,
+        "profit": 75309.8,
+        "refer_rate": 0.052,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.1018,
+        "fault_values_corrected_overall": 0.711,
+        "per_1000": {
+          "approved": 450.8,
+          "defaults": 33.3,
+          "repayers_turned_away": 261.9,
+          "reviews": 52.0,
+          "default_rate": 0.0739
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 450.8,
+          "defaults": 42.5,
+          "repayers_turned_away": 271.0,
+          "reviews": 52.0,
+          "default_rate": 0.0942
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4603,
+        "approved_default_rate": 0.0784,
+        "profit": 67317.9,
+        "refer_rate": 0.1861,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0998,
+        "fault_values_corrected_overall": 0.7201,
+        "per_1000": {
+          "approved": 460.3,
+          "defaults": 36.1,
+          "repayers_turned_away": 255.2,
+          "reviews": 186.1,
+          "default_rate": 0.0784
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 460.3,
+          "defaults": 42.5,
+          "repayers_turned_away": 261.5,
+          "reviews": 186.1,
+          "default_rate": 0.0922
+        }
+      }
+    },
+    {
+      "seed": 1002,
+      "typical_as_run": {
+        "approved": 1331,
+        "approval_rate": 0.5282,
+        "default_rate": 0.1322,
+        "profit": 57737.2
+      },
+      "as_run": {
+        "approval_rate": 0.3921,
+        "approved_default_rate": 0.0891,
+        "profit": 73024.6,
+        "refer_rate": 0.0417,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.0892,
+        "fault_values_corrected_overall": 0.6772,
+        "per_1000": {
+          "approved": 392.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 323.8,
+          "reviews": 41.7,
+          "default_rate": 0.0891
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 392.1,
+          "defaults": 33.7,
+          "repayers_turned_away": 322.6,
+          "reviews": 41.7,
+          "default_rate": 0.086
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3921,
+        "approved_default_rate": 0.0891,
+        "profit": 73024.6,
+        "refer_rate": 0.0417,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.0892,
+        "fault_values_corrected_overall": 0.6772,
+        "per_1000": {
+          "approved": 392.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 323.8,
+          "reviews": 41.7,
+          "default_rate": 0.0891
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 392.1,
+          "defaults": 33.7,
+          "repayers_turned_away": 322.6,
+          "reviews": 41.7,
+          "default_rate": 0.086
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4028,
+        "approved_default_rate": 0.0936,
+        "profit": 63565.6,
+        "refer_rate": 0.1956,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.0909,
+        "fault_values_corrected_overall": 0.6946,
+        "per_1000": {
+          "approved": 402.8,
+          "defaults": 37.7,
+          "repayers_turned_away": 315.9,
+          "reviews": 195.6,
+          "default_rate": 0.0936
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 402.8,
+          "defaults": 36.9,
+          "repayers_turned_away": 315.1,
+          "reviews": 195.6,
+          "default_rate": 0.0916
+        }
+      }
+    },
+    {
+      "seed": 1003,
+      "typical_as_run": {
+        "approved": 1391,
+        "approval_rate": 0.552,
+        "default_rate": 0.1265,
+        "profit": 56462.2
+      },
+      "as_run": {
+        "approval_rate": 0.444,
+        "approved_default_rate": 0.0992,
+        "profit": 56293.2,
+        "refer_rate": 0.0897,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1109,
+        "fault_values_corrected_overall": 0.7056,
+        "per_1000": {
+          "approved": 444.0,
+          "defaults": 44.0,
+          "repayers_turned_away": 284.5,
+          "reviews": 89.7,
+          "default_rate": 0.0992
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 444.0,
+          "defaults": 44.8,
+          "repayers_turned_away": 285.3,
+          "reviews": 89.7,
+          "default_rate": 0.101
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.444,
+        "approved_default_rate": 0.0992,
+        "profit": 56293.2,
+        "refer_rate": 0.0897,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1109,
+        "fault_values_corrected_overall": 0.7056,
+        "per_1000": {
+          "approved": 444.0,
+          "defaults": 44.0,
+          "repayers_turned_away": 284.5,
+          "reviews": 89.7,
+          "default_rate": 0.0992
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 444.0,
+          "defaults": 44.8,
+          "repayers_turned_away": 285.3,
+          "reviews": 89.7,
+          "default_rate": 0.101
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.444,
+        "approved_default_rate": 0.1055,
+        "profit": 45084.1,
+        "refer_rate": 0.2024,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1131,
+        "fault_values_corrected_overall": 0.6916,
+        "per_1000": {
+          "approved": 444.0,
+          "defaults": 46.8,
+          "repayers_turned_away": 287.3,
+          "reviews": 202.4,
+          "default_rate": 0.1055
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 444.0,
+          "defaults": 41.7,
+          "repayers_turned_away": 282.1,
+          "reviews": 202.4,
+          "default_rate": 0.0938
+        }
+      }
+    },
+    {
+      "seed": 1004,
+      "typical_as_run": {
+        "approved": 1318,
+        "approval_rate": 0.523,
+        "default_rate": 0.1419,
+        "profit": 45392.4
+      },
+      "as_run": {
+        "approval_rate": 0.381,
+        "approved_default_rate": 0.0948,
+        "profit": 56727.7,
+        "refer_rate": 0.0389,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1332,
+        "fault_values_corrected_overall": 0.6635,
+        "per_1000": {
+          "approved": 381.0,
+          "defaults": 36.1,
+          "repayers_turned_away": 334.9,
+          "reviews": 38.9,
+          "default_rate": 0.0948
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 381.0,
+          "defaults": 40.5,
+          "repayers_turned_away": 339.3,
+          "reviews": 38.9,
+          "default_rate": 0.1062
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.4202,
+        "approved_default_rate": 0.101,
+        "profit": 59523.8,
+        "refer_rate": 0.0802,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1325,
+        "fault_values_corrected_overall": 0.6635,
+        "per_1000": {
+          "approved": 420.2,
+          "defaults": 42.5,
+          "repayers_turned_away": 302.0,
+          "reviews": 80.2,
+          "default_rate": 0.101
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 420.2,
+          "defaults": 50.8,
+          "repayers_turned_away": 310.3,
+          "reviews": 80.2,
+          "default_rate": 0.1209
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4325,
+        "approved_default_rate": 0.1009,
+        "profit": 54952.5,
+        "refer_rate": 0.1929,
+        "months_over_target": 6,
+        "auto_approved_default_rate_after_shock": 0.139,
+        "fault_values_corrected_overall": 0.6717,
+        "per_1000": {
+          "approved": 432.5,
+          "defaults": 43.7,
+          "repayers_turned_away": 290.9,
+          "reviews": 192.9,
+          "default_rate": 0.1009
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 432.5,
+          "defaults": 51.6,
+          "repayers_turned_away": 298.8,
+          "reviews": 192.9,
+          "default_rate": 0.1193
+        }
+      }
+    },
+    {
+      "seed": 1005,
+      "typical_as_run": {
+        "approved": 1382,
+        "approval_rate": 0.5484,
+        "default_rate": 0.1187,
+        "profit": 54774.9
+      },
+      "as_run": {
+        "approval_rate": 0.3278,
+        "approved_default_rate": 0.0654,
+        "profit": 61143.0,
+        "refer_rate": 0.0496,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0868,
+        "fault_values_corrected_overall": 0.7086,
+        "per_1000": {
+          "approved": 327.8,
+          "defaults": 21.4,
+          "repayers_turned_away": 391.3,
+          "reviews": 49.6,
+          "default_rate": 0.0654
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 327.8,
+          "defaults": 19.0,
+          "repayers_turned_away": 388.9,
+          "reviews": 49.6,
+          "default_rate": 0.0581
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3742,
+        "approved_default_rate": 0.0721,
+        "profit": 61663.3,
+        "refer_rate": 0.1119,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0876,
+        "fault_values_corrected_overall": 0.7019,
+        "per_1000": {
+          "approved": 374.2,
+          "defaults": 27.0,
+          "repayers_turned_away": 350.4,
+          "reviews": 111.9,
+          "default_rate": 0.0721
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 374.2,
+          "defaults": 25.4,
+          "repayers_turned_away": 348.8,
+          "reviews": 111.9,
+          "default_rate": 0.0679
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3921,
+        "approved_default_rate": 0.0789,
+        "profit": 45567.6,
+        "refer_rate": 0.3385,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0873,
+        "fault_values_corrected_overall": 0.7207,
+        "per_1000": {
+          "approved": 392.1,
+          "defaults": 31.0,
+          "repayers_turned_away": 336.5,
+          "reviews": 338.5,
+          "default_rate": 0.0789
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 392.1,
+          "defaults": 27.4,
+          "repayers_turned_away": 332.9,
+          "reviews": 338.5,
+          "default_rate": 0.0698
+        }
+      }
+    },
+    {
+      "seed": 1006,
+      "typical_as_run": {
+        "approved": 1535,
+        "approval_rate": 0.6091,
+        "default_rate": 0.1726,
+        "profit": 23609.7
+      },
+      "as_run": {
+        "approval_rate": 0.3127,
+        "approved_default_rate": 0.0863,
+        "profit": 52732.6,
+        "refer_rate": 0.0615,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.0868,
+        "fault_values_corrected_overall": 0.6899,
+        "per_1000": {
+          "approved": 312.7,
+          "defaults": 27.0,
+          "repayers_turned_away": 385.3,
+          "reviews": 61.5,
+          "default_rate": 0.0863
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 312.7,
+          "defaults": 24.6,
+          "repayers_turned_away": 382.9,
+          "reviews": 61.5,
+          "default_rate": 0.0787
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3687,
+        "approved_default_rate": 0.1023,
+        "profit": 49240.4,
+        "refer_rate": 0.1317,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.087,
+        "fault_values_corrected_overall": 0.6853,
+        "per_1000": {
+          "approved": 368.7,
+          "defaults": 37.7,
+          "repayers_turned_away": 340.1,
+          "reviews": 131.7,
+          "default_rate": 0.1023
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 368.7,
+          "defaults": 35.3,
+          "repayers_turned_away": 337.7,
+          "reviews": 131.7,
+          "default_rate": 0.0958
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3782,
+        "approved_default_rate": 0.1028,
+        "profit": 42767.9,
+        "refer_rate": 0.2829,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.0852,
+        "fault_values_corrected_overall": 0.6925,
+        "per_1000": {
+          "approved": 378.2,
+          "defaults": 38.9,
+          "repayers_turned_away": 331.7,
+          "reviews": 282.9,
+          "default_rate": 0.1028
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 378.2,
+          "defaults": 36.5,
+          "repayers_turned_away": 329.4,
+          "reviews": 282.9,
+          "default_rate": 0.0965
+        }
+      }
+    },
+    {
+      "seed": 1007,
+      "typical_as_run": {
+        "approved": 1252,
+        "approval_rate": 0.4968,
+        "default_rate": 0.115,
+        "profit": 62611.2
+      },
+      "as_run": {
+        "approval_rate": 0.4254,
+        "approved_default_rate": 0.0886,
+        "profit": 66964.0,
+        "refer_rate": 0.0929,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0854,
+        "fault_values_corrected_overall": 0.694,
+        "per_1000": {
+          "approved": 425.4,
+          "defaults": 37.7,
+          "repayers_turned_away": 292.9,
+          "reviews": 92.9,
+          "default_rate": 0.0886
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 425.4,
+          "defaults": 40.5,
+          "repayers_turned_away": 295.6,
+          "reviews": 92.9,
+          "default_rate": 0.0951
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.4254,
+        "approved_default_rate": 0.0886,
+        "profit": 66964.0,
+        "refer_rate": 0.0929,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0854,
+        "fault_values_corrected_overall": 0.694,
+        "per_1000": {
+          "approved": 425.4,
+          "defaults": 37.7,
+          "repayers_turned_away": 292.9,
+          "reviews": 92.9,
+          "default_rate": 0.0886
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 425.4,
+          "defaults": 40.5,
+          "repayers_turned_away": 295.6,
+          "reviews": 92.9,
+          "default_rate": 0.0951
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4333,
+        "approved_default_rate": 0.0989,
+        "profit": 54395.5,
+        "refer_rate": 0.1972,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0821,
+        "fault_values_corrected_overall": 0.6975,
+        "per_1000": {
+          "approved": 433.3,
+          "defaults": 42.9,
+          "repayers_turned_away": 290.1,
+          "reviews": 197.2,
+          "default_rate": 0.0989
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 433.3,
+          "defaults": 40.1,
+          "repayers_turned_away": 287.3,
+          "reviews": 197.2,
+          "default_rate": 0.0925
+        }
+      }
+    },
+    {
+      "seed": 1008,
+      "typical_as_run": {
+        "approved": 1412,
+        "approval_rate": 0.5603,
+        "default_rate": 0.1381,
+        "profit": 25205.2
+      },
+      "as_run": {
+        "approval_rate": 0.3738,
+        "approved_default_rate": 0.087,
+        "profit": 48434.4,
+        "refer_rate": 0.0671,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.108,
+        "fault_values_corrected_overall": 0.7042,
+        "per_1000": {
+          "approved": 373.8,
+          "defaults": 32.5,
+          "repayers_turned_away": 350.4,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 373.8,
+          "defaults": 29.0,
+          "repayers_turned_away": 346.8,
+          "reviews": 67.1,
+          "default_rate": 0.0775
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3738,
+        "approved_default_rate": 0.087,
+        "profit": 48434.4,
+        "refer_rate": 0.0671,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.108,
+        "fault_values_corrected_overall": 0.7042,
+        "per_1000": {
+          "approved": 373.8,
+          "defaults": 32.5,
+          "repayers_turned_away": 350.4,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 373.8,
+          "defaults": 29.0,
+          "repayers_turned_away": 346.8,
+          "reviews": 67.1,
+          "default_rate": 0.0775
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3857,
+        "approved_default_rate": 0.0926,
+        "profit": 35613.4,
+        "refer_rate": 0.2659,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1111,
+        "fault_values_corrected_overall": 0.7069,
+        "per_1000": {
+          "approved": 385.7,
+          "defaults": 35.7,
+          "repayers_turned_away": 341.7,
+          "reviews": 265.9,
+          "default_rate": 0.0926
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 385.7,
+          "defaults": 27.8,
+          "repayers_turned_away": 333.7,
+          "reviews": 265.9,
+          "default_rate": 0.072
+        }
+      }
+    },
+    {
+      "seed": 1009,
+      "typical_as_run": {
+        "approved": 1282,
+        "approval_rate": 0.5087,
+        "default_rate": 0.1256,
+        "profit": 39463.5
+      },
+      "as_run": {
+        "approval_rate": 0.3901,
+        "approved_default_rate": 0.0885,
+        "profit": 50225.2,
+        "refer_rate": 0.0667,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1108,
+        "fault_values_corrected_overall": 0.7056,
+        "per_1000": {
+          "approved": 390.1,
+          "defaults": 34.5,
+          "repayers_turned_away": 325.0,
+          "reviews": 66.7,
+          "default_rate": 0.0885
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 390.1,
+          "defaults": 35.3,
+          "repayers_turned_away": 325.8,
+          "reviews": 66.7,
+          "default_rate": 0.0905
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3901,
+        "approved_default_rate": 0.0885,
+        "profit": 50225.2,
+        "refer_rate": 0.0667,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1108,
+        "fault_values_corrected_overall": 0.7056,
+        "per_1000": {
+          "approved": 390.1,
+          "defaults": 34.5,
+          "repayers_turned_away": 325.0,
+          "reviews": 66.7,
+          "default_rate": 0.0885
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 390.1,
+          "defaults": 35.3,
+          "repayers_turned_away": 325.8,
+          "reviews": 66.7,
+          "default_rate": 0.0905
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4028,
+        "approved_default_rate": 0.0906,
+        "profit": 40986.0,
+        "refer_rate": 0.225,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.1117,
+        "fault_values_corrected_overall": 0.7056,
+        "per_1000": {
+          "approved": 402.8,
+          "defaults": 36.5,
+          "repayers_turned_away": 314.3,
+          "reviews": 225.0,
+          "default_rate": 0.0906
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 402.8,
+          "defaults": 35.7,
+          "repayers_turned_away": 313.5,
+          "reviews": 225.0,
+          "default_rate": 0.0887
+        }
+      }
+    },
+    {
+      "seed": 1010,
+      "typical_as_run": {
+        "approved": 1275,
+        "approval_rate": 0.506,
+        "default_rate": 0.1169,
+        "profit": 54319.2
+      },
+      "as_run": {
+        "approval_rate": 0.3516,
+        "approved_default_rate": 0.0779,
+        "profit": 48426.8,
+        "refer_rate": 0.0679,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.0704,
+        "fault_values_corrected_overall": 0.7162,
+        "per_1000": {
+          "approved": 351.6,
+          "defaults": 27.4,
+          "repayers_turned_away": 371.0,
+          "reviews": 67.9,
+          "default_rate": 0.0779
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 351.6,
+          "defaults": 27.0,
+          "repayers_turned_away": 370.6,
+          "reviews": 67.9,
+          "default_rate": 0.0767
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3639,
+        "approved_default_rate": 0.0818,
+        "profit": 47259.8,
+        "refer_rate": 0.0869,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.0686,
+        "fault_values_corrected_overall": 0.7169,
+        "per_1000": {
+          "approved": 363.9,
+          "defaults": 29.8,
+          "repayers_turned_away": 361.1,
+          "reviews": 86.9,
+          "default_rate": 0.0818
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 363.9,
+          "defaults": 30.2,
+          "repayers_turned_away": 361.5,
+          "reviews": 86.9,
+          "default_rate": 0.0829
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3825,
+        "approved_default_rate": 0.084,
+        "profit": 39009.2,
+        "refer_rate": 0.2742,
+        "months_over_target": 1,
+        "auto_approved_default_rate_after_shock": 0.07,
+        "fault_values_corrected_overall": 0.7008,
+        "per_1000": {
+          "approved": 382.5,
+          "defaults": 32.1,
+          "repayers_turned_away": 344.8,
+          "reviews": 274.2,
+          "default_rate": 0.084
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 382.5,
+          "defaults": 29.8,
+          "repayers_turned_away": 342.5,
+          "reviews": 274.2,
+          "default_rate": 0.0778
+        }
+      }
+    },
+    {
+      "seed": 1011,
+      "typical_as_run": {
+        "approved": 1269,
+        "approval_rate": 0.5036,
+        "default_rate": 0.1158,
+        "profit": 66150.9
+      },
+      "as_run": {
+        "approval_rate": 0.3948,
+        "approved_default_rate": 0.0814,
+        "profit": 67472.1,
+        "refer_rate": 0.0683,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.093,
+        "fault_values_corrected_overall": 0.7198,
+        "per_1000": {
+          "approved": 394.8,
+          "defaults": 32.1,
+          "repayers_turned_away": 318.3,
+          "reviews": 68.3,
+          "default_rate": 0.0814
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 394.8,
+          "defaults": 38.5,
+          "repayers_turned_away": 324.6,
+          "reviews": 68.3,
+          "default_rate": 0.0975
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.4056,
+        "approved_default_rate": 0.0793,
+        "profit": 70425.6,
+        "refer_rate": 0.0877,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0933,
+        "fault_values_corrected_overall": 0.7192,
+        "per_1000": {
+          "approved": 405.6,
+          "defaults": 32.1,
+          "repayers_turned_away": 307.5,
+          "reviews": 87.7,
+          "default_rate": 0.0793
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 405.6,
+          "defaults": 40.5,
+          "repayers_turned_away": 315.9,
+          "reviews": 87.7,
+          "default_rate": 0.0998
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4163,
+        "approved_default_rate": 0.081,
+        "profit": 51107.1,
+        "refer_rate": 0.4262,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0907,
+        "fault_values_corrected_overall": 0.7251,
+        "per_1000": {
+          "approved": 416.3,
+          "defaults": 33.7,
+          "repayers_turned_away": 298.4,
+          "reviews": 426.2,
+          "default_rate": 0.081
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 416.3,
+          "defaults": 34.5,
+          "repayers_turned_away": 299.2,
+          "reviews": 426.2,
+          "default_rate": 0.0829
+        }
+      }
+    },
+    {
+      "seed": 1012,
+      "typical_as_run": {
+        "approved": 1102,
+        "approval_rate": 0.4373,
+        "default_rate": 0.1007,
+        "profit": 60461.2
+      },
+      "as_run": {
+        "approval_rate": 0.3774,
+        "approved_default_rate": 0.0683,
+        "profit": 70631.0,
+        "refer_rate": 0.0833,
+        "months_over_target": 0,
+        "auto_approved_default_rate_after_shock": 0.0779,
+        "fault_values_corrected_overall": 0.6853,
+        "per_1000": {
+          "approved": 377.4,
+          "defaults": 25.8,
+          "repayers_turned_away": 316.7,
+          "reviews": 83.3,
+          "default_rate": 0.0683
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 377.4,
+          "defaults": 31.0,
+          "repayers_turned_away": 321.8,
+          "reviews": 83.3,
+          "default_rate": 0.082
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3774,
+        "approved_default_rate": 0.0683,
+        "profit": 70631.0,
+        "refer_rate": 0.0833,
+        "months_over_target": 0,
+        "auto_approved_default_rate_after_shock": 0.0779,
+        "fault_values_corrected_overall": 0.6853,
+        "per_1000": {
+          "approved": 377.4,
+          "defaults": 25.8,
+          "repayers_turned_away": 316.7,
+          "reviews": 83.3,
+          "default_rate": 0.0683
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 377.4,
+          "defaults": 31.0,
+          "repayers_turned_away": 321.8,
+          "reviews": 83.3,
+          "default_rate": 0.082
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3806,
+        "approved_default_rate": 0.0688,
+        "profit": 58531.0,
+        "refer_rate": 0.2802,
+        "months_over_target": 0,
+        "auto_approved_default_rate_after_shock": 0.0773,
+        "fault_values_corrected_overall": 0.6978,
+        "per_1000": {
+          "approved": 380.6,
+          "defaults": 26.2,
+          "repayers_turned_away": 313.9,
+          "reviews": 280.2,
+          "default_rate": 0.0688
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 380.6,
+          "defaults": 29.4,
+          "repayers_turned_away": 317.1,
+          "reviews": 280.2,
+          "default_rate": 0.0772
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "typical_as_run": {
+        "approved": 1219,
+        "approval_rate": 0.4837,
+        "default_rate": 0.1263,
+        "profit": 44332.1
+      },
+      "as_run": {
+        "approval_rate": 0.321,
+        "approved_default_rate": 0.0779,
+        "profit": 50449.8,
+        "refer_rate": 0.0433,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0809,
+        "fault_values_corrected_overall": 0.7159,
+        "per_1000": {
+          "approved": 321.0,
+          "defaults": 25.0,
+          "repayers_turned_away": 377.8,
+          "reviews": 43.3,
+          "default_rate": 0.0779
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 321.0,
+          "defaults": 26.2,
+          "repayers_turned_away": 379.0,
+          "reviews": 43.3,
+          "default_rate": 0.0816
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.321,
+        "approved_default_rate": 0.0779,
+        "profit": 50449.8,
+        "refer_rate": 0.0433,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0809,
+        "fault_values_corrected_overall": 0.7159,
+        "per_1000": {
+          "approved": 321.0,
+          "defaults": 25.0,
+          "repayers_turned_away": 377.8,
+          "reviews": 43.3,
+          "default_rate": 0.0779
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 321.0,
+          "defaults": 26.2,
+          "repayers_turned_away": 379.0,
+          "reviews": 43.3,
+          "default_rate": 0.0816
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3365,
+        "approved_default_rate": 0.0884,
+        "profit": 36814.8,
+        "refer_rate": 0.1893,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0896,
+        "fault_values_corrected_overall": 0.7005,
+        "per_1000": {
+          "approved": 336.5,
+          "defaults": 29.8,
+          "repayers_turned_away": 367.1,
+          "reviews": 189.3,
+          "default_rate": 0.0884
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 336.5,
+          "defaults": 27.8,
+          "repayers_turned_away": 365.1,
+          "reviews": 189.3,
+          "default_rate": 0.0825
+        }
+      }
+    },
+    {
+      "seed": 1014,
+      "typical_as_run": {
+        "approved": 1219,
+        "approval_rate": 0.4837,
+        "default_rate": 0.0943,
+        "profit": 82333.8
+      },
+      "as_run": {
+        "approval_rate": 0.4075,
+        "approved_default_rate": 0.0721,
+        "profit": 84345.0,
+        "refer_rate": 0.0444,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.097,
+        "fault_values_corrected_overall": 0.7178,
+        "per_1000": {
+          "approved": 407.5,
+          "defaults": 29.4,
+          "repayers_turned_away": 290.5,
+          "reviews": 44.4,
+          "default_rate": 0.0721
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 407.5,
+          "defaults": 32.9,
+          "repayers_turned_away": 294.0,
+          "reviews": 44.4,
+          "default_rate": 0.0808
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.4075,
+        "approved_default_rate": 0.0721,
+        "profit": 84345.0,
+        "refer_rate": 0.0444,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.097,
+        "fault_values_corrected_overall": 0.7178,
+        "per_1000": {
+          "approved": 407.5,
+          "defaults": 29.4,
+          "repayers_turned_away": 290.5,
+          "reviews": 44.4,
+          "default_rate": 0.0721
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 407.5,
+          "defaults": 32.9,
+          "repayers_turned_away": 294.0,
+          "reviews": 44.4,
+          "default_rate": 0.0808
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4171,
+        "approved_default_rate": 0.0733,
+        "profit": 73858.0,
+        "refer_rate": 0.2345,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.0934,
+        "fault_values_corrected_overall": 0.7178,
+        "per_1000": {
+          "approved": 417.1,
+          "defaults": 30.6,
+          "repayers_turned_away": 282.1,
+          "reviews": 234.5,
+          "default_rate": 0.0733
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 417.1,
+          "defaults": 28.6,
+          "repayers_turned_away": 280.2,
+          "reviews": 234.5,
+          "default_rate": 0.0685
+        }
+      }
+    },
+    {
+      "seed": 1015,
+      "typical_as_run": {
+        "approved": 1042,
+        "approval_rate": 0.4135,
+        "default_rate": 0.1084,
+        "profit": 55764.0
+      },
+      "as_run": {
+        "approval_rate": 0.2532,
+        "approved_default_rate": 0.0737,
+        "profit": 41702.4,
+        "refer_rate": 0.0567,
+        "months_over_target": 0,
+        "auto_approved_default_rate_after_shock": 0.0655,
+        "fault_values_corrected_overall": 0.718,
+        "per_1000": {
+          "approved": 253.2,
+          "defaults": 18.7,
+          "repayers_turned_away": 442.5,
+          "reviews": 56.7,
+          "default_rate": 0.0737
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 253.2,
+          "defaults": 21.8,
+          "repayers_turned_away": 445.6,
+          "reviews": 56.7,
+          "default_rate": 0.0862
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3722,
+        "approved_default_rate": 0.0917,
+        "profit": 48162.4,
+        "refer_rate": 0.1536,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0784,
+        "fault_values_corrected_overall": 0.7385,
+        "per_1000": {
+          "approved": 372.2,
+          "defaults": 34.1,
+          "repayers_turned_away": 338.9,
+          "reviews": 153.6,
+          "default_rate": 0.0917
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 372.2,
+          "defaults": 37.7,
+          "repayers_turned_away": 342.5,
+          "reviews": 153.6,
+          "default_rate": 0.1013
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3833,
+        "approved_default_rate": 0.0952,
+        "profit": 37110.1,
+        "refer_rate": 0.3119,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0777,
+        "fault_values_corrected_overall": 0.7447,
+        "per_1000": {
+          "approved": 383.3,
+          "defaults": 36.5,
+          "repayers_turned_away": 330.2,
+          "reviews": 311.9,
+          "default_rate": 0.0952
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 383.3,
+          "defaults": 38.1,
+          "repayers_turned_away": 331.7,
+          "reviews": 311.9,
+          "default_rate": 0.0994
+        }
+      }
+    },
+    {
+      "seed": 1016,
+      "typical_as_run": {
+        "approved": 1246,
+        "approval_rate": 0.4944,
+        "default_rate": 0.1156,
+        "profit": 63821.4
+      },
+      "as_run": {
+        "approval_rate": 0.3944,
+        "approved_default_rate": 0.0845,
+        "profit": 66714.1,
+        "refer_rate": 0.0671,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.1,
+        "fault_values_corrected_overall": 0.729,
+        "per_1000": {
+          "approved": 394.4,
+          "defaults": 33.3,
+          "repayers_turned_away": 311.1,
+          "reviews": 67.1,
+          "default_rate": 0.0845
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 394.4,
+          "defaults": 34.1,
+          "repayers_turned_away": 311.9,
+          "reviews": 67.1,
+          "default_rate": 0.0865
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3944,
+        "approved_default_rate": 0.0845,
+        "profit": 66714.1,
+        "refer_rate": 0.0671,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.1,
+        "fault_values_corrected_overall": 0.729,
+        "per_1000": {
+          "approved": 394.4,
+          "defaults": 33.3,
+          "repayers_turned_away": 311.1,
+          "reviews": 67.1,
+          "default_rate": 0.0845
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 394.4,
+          "defaults": 34.1,
+          "repayers_turned_away": 311.9,
+          "reviews": 67.1,
+          "default_rate": 0.0865
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4278,
+        "approved_default_rate": 0.0891,
+        "profit": 60169.1,
+        "refer_rate": 0.2417,
+        "months_over_target": 4,
+        "auto_approved_default_rate_after_shock": 0.1122,
+        "fault_values_corrected_overall": 0.7524,
+        "per_1000": {
+          "approved": 427.8,
+          "defaults": 38.1,
+          "repayers_turned_away": 282.5,
+          "reviews": 241.7,
+          "default_rate": 0.0891
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 427.8,
+          "defaults": 35.7,
+          "repayers_turned_away": 280.2,
+          "reviews": 241.7,
+          "default_rate": 0.0835
+        }
+      }
+    },
+    {
+      "seed": 1017,
+      "typical_as_run": {
+        "approved": 1190,
+        "approval_rate": 0.4722,
+        "default_rate": 0.1034,
+        "profit": 74617.8
+      },
+      "as_run": {
+        "approval_rate": 0.3937,
+        "approved_default_rate": 0.0736,
+        "profit": 76079.4,
+        "refer_rate": 0.0393,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0935,
+        "fault_values_corrected_overall": 0.6971,
+        "per_1000": {
+          "approved": 393.7,
+          "defaults": 29.0,
+          "repayers_turned_away": 306.0,
+          "reviews": 39.3,
+          "default_rate": 0.0736
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 393.7,
+          "defaults": 31.3,
+          "repayers_turned_away": 308.3,
+          "reviews": 39.3,
+          "default_rate": 0.0796
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3937,
+        "approved_default_rate": 0.0736,
+        "profit": 76079.4,
+        "refer_rate": 0.0393,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0935,
+        "fault_values_corrected_overall": 0.6971,
+        "per_1000": {
+          "approved": 393.7,
+          "defaults": 29.0,
+          "repayers_turned_away": 306.0,
+          "reviews": 39.3,
+          "default_rate": 0.0736
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 393.7,
+          "defaults": 31.3,
+          "repayers_turned_away": 308.3,
+          "reviews": 39.3,
+          "default_rate": 0.0796
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3996,
+        "approved_default_rate": 0.0755,
+        "profit": 59862.3,
+        "refer_rate": 0.3242,
+        "months_over_target": 2,
+        "auto_approved_default_rate_after_shock": 0.0862,
+        "fault_values_corrected_overall": 0.7304,
+        "per_1000": {
+          "approved": 399.6,
+          "defaults": 30.2,
+          "repayers_turned_away": 301.2,
+          "reviews": 324.2,
+          "default_rate": 0.0755
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 399.6,
+          "defaults": 31.0,
+          "repayers_turned_away": 302.0,
+          "reviews": 324.2,
+          "default_rate": 0.0775
+        }
+      }
+    },
+    {
+      "seed": 1018,
+      "typical_as_run": {
+        "approved": 1252,
+        "approval_rate": 0.4968,
+        "default_rate": 0.1214,
+        "profit": 53281.1
+      },
+      "as_run": {
+        "approval_rate": 0.3901,
+        "approved_default_rate": 0.0875,
+        "profit": 63766.6,
+        "refer_rate": 0.0687,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1143,
+        "fault_values_corrected_overall": 0.7107,
+        "per_1000": {
+          "approved": 390.1,
+          "defaults": 34.1,
+          "repayers_turned_away": 331.3,
+          "reviews": 68.7,
+          "default_rate": 0.0875
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 390.1,
+          "defaults": 34.9,
+          "repayers_turned_away": 332.1,
+          "reviews": 68.7,
+          "default_rate": 0.0895
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3976,
+        "approved_default_rate": 0.0898,
+        "profit": 64403.3,
+        "refer_rate": 0.077,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1117,
+        "fault_values_corrected_overall": 0.708,
+        "per_1000": {
+          "approved": 397.6,
+          "defaults": 35.7,
+          "repayers_turned_away": 325.4,
+          "reviews": 77.0,
+          "default_rate": 0.0898
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 397.6,
+          "defaults": 37.7,
+          "repayers_turned_away": 327.4,
+          "reviews": 77.0,
+          "default_rate": 0.0948
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4119,
+        "approved_default_rate": 0.0973,
+        "profit": 39403.8,
+        "refer_rate": 0.4409,
+        "months_over_target": 6,
+        "auto_approved_default_rate_after_shock": 0.1253,
+        "fault_values_corrected_overall": 0.7273,
+        "per_1000": {
+          "approved": 411.9,
+          "defaults": 40.1,
+          "repayers_turned_away": 315.5,
+          "reviews": 440.9,
+          "default_rate": 0.0973
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 411.9,
+          "defaults": 37.3,
+          "repayers_turned_away": 312.7,
+          "reviews": 440.9,
+          "default_rate": 0.0906
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "typical_as_run": {
+        "approved": 1272,
+        "approval_rate": 0.5048,
+        "default_rate": 0.1313,
+        "profit": 36287.8
+      },
+      "as_run": {
+        "approval_rate": 0.3218,
+        "approved_default_rate": 0.0986,
+        "profit": 33567.3,
+        "refer_rate": 0.0556,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1126,
+        "fault_values_corrected_overall": 0.659,
+        "per_1000": {
+          "approved": 321.8,
+          "defaults": 31.7,
+          "repayers_turned_away": 379.4,
+          "reviews": 55.6,
+          "default_rate": 0.0986
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 321.8,
+          "defaults": 27.8,
+          "repayers_turned_away": 375.4,
+          "reviews": 55.6,
+          "default_rate": 0.0863
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3218,
+        "approved_default_rate": 0.0986,
+        "profit": 33567.3,
+        "refer_rate": 0.0556,
+        "months_over_target": 5,
+        "auto_approved_default_rate_after_shock": 0.1126,
+        "fault_values_corrected_overall": 0.659,
+        "per_1000": {
+          "approved": 321.8,
+          "defaults": 31.7,
+          "repayers_turned_away": 379.4,
+          "reviews": 55.6,
+          "default_rate": 0.0986
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 321.8,
+          "defaults": 27.8,
+          "repayers_turned_away": 375.4,
+          "reviews": 55.6,
+          "default_rate": 0.0863
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.3635,
+        "approved_default_rate": 0.1015,
+        "profit": 24516.5,
+        "refer_rate": 0.2627,
+        "months_over_target": 6,
+        "auto_approved_default_rate_after_shock": 0.1219,
+        "fault_values_corrected_overall": 0.6807,
+        "per_1000": {
+          "approved": 363.5,
+          "defaults": 36.9,
+          "repayers_turned_away": 342.9,
+          "reviews": 262.7,
+          "default_rate": 0.1015
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 363.5,
+          "defaults": 33.3,
+          "repayers_turned_away": 339.3,
+          "reviews": 262.7,
+          "default_rate": 0.0917
+        }
+      }
+    },
+    {
+      "seed": 1020,
+      "typical_as_run": {
+        "approved": 1305,
+        "approval_rate": 0.5179,
+        "default_rate": 0.1195,
+        "profit": 58577.1
+      },
+      "as_run": {
+        "approval_rate": 0.3968,
+        "approved_default_rate": 0.087,
+        "profit": 64864.4,
+        "refer_rate": 0.0671,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.1033,
+        "fault_values_corrected_overall": 0.6903,
+        "per_1000": {
+          "approved": 396.8,
+          "defaults": 34.5,
+          "repayers_turned_away": 309.1,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 396.8,
+          "defaults": 33.7,
+          "repayers_turned_away": 308.3,
+          "reviews": 67.1,
+          "default_rate": 0.085
+        }
+      },
+      "grey_to_break_even": {
+        "approval_rate": 0.3968,
+        "approved_default_rate": 0.087,
+        "profit": 64864.4,
+        "refer_rate": 0.0671,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.1033,
+        "fault_values_corrected_overall": 0.6903,
+        "per_1000": {
+          "approved": 396.8,
+          "defaults": 34.5,
+          "repayers_turned_away": 309.1,
+          "reviews": 67.1,
+          "default_rate": 0.087
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 396.8,
+          "defaults": 33.7,
+          "repayers_turned_away": 308.3,
+          "reviews": 67.1,
+          "default_rate": 0.085
+        }
+      },
+      "grey_to_reject_line": {
+        "approval_rate": 0.4016,
+        "approved_default_rate": 0.087,
+        "profit": 55104.4,
+        "refer_rate": 0.2627,
+        "months_over_target": 3,
+        "auto_approved_default_rate_after_shock": 0.1008,
+        "fault_values_corrected_overall": 0.7085,
+        "per_1000": {
+          "approved": 401.6,
+          "defaults": 34.9,
+          "repayers_turned_away": 304.8,
+          "reviews": 262.7,
+          "default_rate": 0.087
+        },
+        "typical_same_approvals_and_reviews_per_1000": {
+          "approved": 401.6,
+          "defaults": 33.3,
+          "repayers_turned_away": 303.2,
+          "reviews": 262.7,
+          "default_rate": 0.083
+        }
+      }
+    }
+  ]
+}
