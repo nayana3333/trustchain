@@ -66,7 +66,7 @@ lines.append("**What it noticed on its own (main replay).**")
 for a in alerts:
     lines.append(f"* Month {a['month']}: {a['message']}")
 lines.append("")
-lines.append("**Reading the results honestly.** Against the fixed pipeline, TrustChain approves about a third fewer "
+lines.append("**What this means.** Against the fixed pipeline, TrustChain approves about a third fewer "
              "bad loans, breaks its risk promise in fewer months (4.2 instead of 7.6 of 18), catches far more bad evidence, and "
              "explains and audits every decision, for about the same profit. Among its own variants it is best or tied-best on every "
              "risk measure; profit differences between the variants are smaller than the seed-to-seed spread. Each "
@@ -272,7 +272,7 @@ if q_path.exists():
               f"{dc['ci95'][0]:.1f} to {dc['ci95'][1]:.1f}, p = {dc['wilcoxon_p']:.2f}): a small difference that is not "
               "statistically clear. At this volume the two systems choose almost the same loans."]
     b += ["",
-         "**Reading this honestly.** Most of the headline gap comes from how many loans each system approves. The typical "
+         "**What this means.** Most of the headline gap comes from how many loans each system approves. The typical "
          f"pipeline trusts the application form, so it believes about {ar['typical']:.0%} of applicants are safe and ends at "
          f"{ty['default_rate']['typical_mean']:.1%} defaults, over its own 12% target. TrustChain works out by itself, from "
          f"checked evidence and its approval guarantee, that only about {ar['trustchain']:.0%} can be approved within the promise. "
@@ -337,7 +337,7 @@ if e_path.exists():
             b.append(f"| {L[k]} | {fv} | {tv} | {('' if k not in B else f'{B[k]} of ' + str(ex['seeds']))} |")
         b.append("")
     r12, r18 = ex["runs"][0]["aggregate"], ex["runs"][1]["aggregate"]
-    b += [f"**Reading this honestly.** The engine transfers: on loans it has never seen it still catches more planted false "
+    b += [f"**What this means.** The engine transfers: on loans it has never seen it still catches more planted false "
           f"evidence ({r12['trustchain']['fault_values_corrected_overall']:.0%} against "
           f"{r12['fixed']['fault_values_corrected_overall']:.0%}) and breaks its risk promise in far fewer months. But it "
           "gets there mostly by approving much less: with the 12% promise it can prove no group of applicants is that "

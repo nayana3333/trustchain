@@ -84,7 +84,7 @@ who check them; and applicants, who deserve clear reasons.
 
 | Also measured | Result |
 |---|---|
-| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (70% vs 57%) and breaks its risk promise far less often, but only by approving much less; [read the honest version](docs/EVALUATION.md#checked-on-a-second-real-dataset) |
+| Second real dataset (4,454 LendingClub loans), never used to build it | Still catches more planted lies (70% vs 57%) and breaks its risk promise far less often, but only by approving much less; [full results](docs/EVALUATION.md#checked-on-a-second-real-dataset) |
 | LLM reader on document layouts it never saw | 98.5% of figures right, against 38.9% for a hand-written parser; 0 wrong values accepted |
 | 48 prompt-injection attacks | 0 loans auto-approved (a typical pipeline: 48 of 48) |
 | Audit copilot on 10 questions with known answers | 10 of 10 right, every cited ledger entry found in a tool result |
@@ -251,7 +251,7 @@ accounts.
 | [Architecture](docs/ARCHITECTURE.md) | The challenge mapped to the code, scaling to production, the API, the project layout |
 | [Credit policy](docs/credit_policy.md) | The lending policy the rules and the copilot use |
 
-## Built with (disclosure, as required by the SNH'26 rules)
+## Built with
 
 | What | Used for |
 |---|---|
@@ -262,7 +262,7 @@ accounts.
 | LangGraph | Agent graph for the audit copilot |
 | rank_bm25 | Retrieval over the credit policy manual |
 | FastAPI, Uvicorn, Pydantic | API and dashboard server |
-| AI coding assistants | Used during development; the participant designed, reviewed and can explain every part |
+| AI coding assistants | Development support |
 
 Methods drawn from published work: Learn-then-Test risk control (Angelopoulos et al., 2021), label-shift estimation by
 EM (Saerens, Latinne & Decaestecker, 2002), Clopper-Pearson intervals, value of information (decision theory).

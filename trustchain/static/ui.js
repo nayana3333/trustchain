@@ -971,7 +971,7 @@ async function initResults() {
       ${keys.map(k => `<tr><td>${esc(L[k])}</td><td>${A.fixed[k] == null ? "n/a" : fmt(k, A.fixed[k])}</td><td>${(() => { const got = r.per_seed.filter(x => x.trustchain[k] != null).length; const v = fmt(k, A.trustchain[k]);
           const hi = k === "profit" || k === "fault_values_corrected_overall", better = A.fixed[k] != null && A.trustchain[k] != null && (hi ? A.trustchain[k] > A.fixed[k] : A.trustchain[k] < A.fixed[k]);
           return got < r.per_seed.length ? `${v} <span class="muted small">(${got} of ${r.per_seed.length} runs approved any)</span>` : better && k in B ? `<b>${v}</b>` : v; })()}</td><td>${k in B ? `${B[k]} of ${S.external.seeds}` : ""}</td></tr>`).join("")}</tbody></table></div>`; }).join("")}
-      <p class="muted small" style="margin:10px 0 0">Honest reading: it still catches more planted lies and breaks its promise far less often, but mostly by approving much less.
+      <p class="muted small" style="margin:10px 0 0">In short: it still catches more planted lies and breaks its promise far less often, but mostly by approving much less.
       With the 12% promise it can prove no group of these applicants is that safe, so it approves almost nothing; the typical pipeline approves about half and loses money.
       Its calibration error is not better here. This data needs a stronger risk model first.</p></section>`; })() : ""}
     ${S.stress ? `<section class="panel rbox"><div class="rbox-h"><h2>Tested beyond what it was tuned for</h2>
