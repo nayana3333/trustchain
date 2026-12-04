@@ -1,6 +1,6 @@
-# For judges: a 90-second path and short answers
+# Quick start and FAQ
 
-## The 90-second path through the live app
+## See it in 90 seconds
 
 Open the [live app](https://trustchain-nv05.onrender.com). The first page load wakes the server; after that every step
 runs in seconds. Or press **Take the tour** for the same path in 11 guided steps.
@@ -27,7 +27,7 @@ runs in seconds. Or press **Take the tour** for the same path in 11 guided steps
 | The ledger has not been edited | **Verify it in your browser** on the Results page, or `python scripts/verify_ledger.py` (standard library only) |
 | Each result can be reproduced | the "To reproduce" table in the [README](../README.md#run-it) lists the script and run time for each |
 
-## Questions you may have
+## Frequently asked questions
 
 **Is most of the gain just from approving fewer loans?**
 Partly, and it is measured. TrustChain approves 37.5% of applicants, the typical pipeline 50.8%. Made to approve as

@@ -13,7 +13,7 @@
   <p>
     <a href="https://trustchain-nv05.onrender.com"><b>Live app</b></a> &nbsp;·&nbsp;
     <a href="#see-it-in-two-minutes">2-minute tour</a> &nbsp;·&nbsp;
-    <a href="docs/JUDGES.md">For judges</a> &nbsp;·&nbsp;
+    <a href="docs/QUICKSTART.md">Quick start and FAQ</a> &nbsp;·&nbsp;
     <a href="#results-at-a-glance">Results</a> &nbsp;·&nbsp;
     <a href="#how-it-decides">How it decides</a> &nbsp;·&nbsp;
     <a href="docs/EVALUATION.md">Evaluation</a> &nbsp;·&nbsp;
@@ -252,7 +252,7 @@ accounts.
 
 | Document | What is in it |
 |---|---|
-| [For judges](docs/JUDGES.md) | A 90-second path through the live app, how to check each claim yourself, and short answers to likely questions |
+| [Quick start and FAQ](docs/QUICKSTART.md) | A 90-second path through the live app, how to check each claim yourself, and answers to common questions |
 | [Evaluation](docs/EVALUATION.md) | Sealed test, development results and ablations, the second dataset, stress tests, fairness, method, speed |
 | [The AI layer](docs/GENAI.md) | The verified LLM reader, the prompt-injection guard and its attacks, the audit copilot, with tokens, latency and cost |
 | [Architecture](docs/ARCHITECTURE.md) | The challenge mapped to the code, scaling to production, the API, the project layout |
