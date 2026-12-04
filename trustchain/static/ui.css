@@ -490,6 +490,10 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
   .layer { border-right: 0; border-bottom: 1px solid var(--line); }
   .trust { grid-template-columns: 1fr; gap: 4px; }
   .sheet { min-height: 0; }
+  .bar { position: static; }
+  .bar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bar nav::-webkit-scrollbar { display: none; }
+  .desk, .rail, .hdetail { position: static; }
 }
 /* ---------- guided tour ---------- */
 .bar nav a { white-space: nowrap; }

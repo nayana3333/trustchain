@@ -748,6 +748,7 @@ function renderCase(r, sample) {
         : `<p class="small" style="margin:0">${esc(r.recourse.note || "")}</p>`}</div>` : ""}
     ${whatIfPanel(r)}
     <div class="next"><button type="button" class="btn" id="letter">Download the decision letter</button>
+      <button type="button" class="btn ghost" id="tracejson" title="The full machine-readable decision trace: evidence and its source lines, conflicts, missing information, rules, risk, confidence, prediction and the ledger fingerprint">Download the decision trace (JSON)</button>
       ${t.decision === "REFER" ? `<a class="btn ghost" href="#review">Review this case in the queue</a>` : ""}
       ${window.LLM_MODE === "live" ? `<button type="button" class="btn ghost" id="askthis">Ask the auditor about ${esc(r.applicant_id)}</button>` : ""}</div>
     <div class="panel box outcome" id="outcome">
@@ -768,6 +769,7 @@ function renderCase(r, sample) {
   $("#oc-go", host).addEventListener("click", () => reportOutcome(r));
   bindWhatIf(r, host);
   $("#letter", host).addEventListener("click", () => downloadLetter(r));
+  $("#tracejson", host).addEventListener("click", () => downloadTrace(r));
   const at = $("#askthis", host);
   if (at) at.addEventListener("click", () => { window.PENDING_Q = `Why did applicant ${r.applicant_id} get the decision it got?`; location.hash = "#ask"; });
   const show = s => {
@@ -893,6 +895,13 @@ ${(t.policy || []).map(p => row([`${p.id} ${p.name}`, p.status.replace("_", " ")
 <p class="meta">Prototype built for SNH'26 (SNH-AI-05). Amounts use the units of the public loan dataset the model learned from, not rupees.</p>
 </body></html>`;
 }
+function downloadTrace(r) {
+  const body = { applicant_id: r.applicant_id, ledger_entry: r.ledger_entry, ledger_valid: r.ledger_valid, trace: r.trace };
+  const blob = new Blob([JSON.stringify(body, null, 2)], { type: "application/json" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `trustchain-trace-${r.applicant_id}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 function downloadLetter(r) {
   const blob = new Blob([letterHTML(r)], { type: "text/html" }), a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = `trustchain-decision-${r.applicant_id}.html`;

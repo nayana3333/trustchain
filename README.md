@@ -6,7 +6,7 @@
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20app-online-0f7a52" alt="live app"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
-    <img src="https://img.shields.io/badge/tests-110-0f5c40" alt="110 tests">
+    <img src="https://img.shields.io/badge/tests-111-0f5c40" alt="111 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
     <img src="https://img.shields.io/badge/SNH'26-AI%20track%20%C2%B7%20SNH--AI--05-555" alt="SNH'26 AI track">
   </p>
@@ -34,6 +34,9 @@ Take one real loan from the dataset. The application form and the bank statement
 repaid. Afterwards nobody can say which document caused the mistake, whether the AI misread anything, or whether the
 decision record was changed later.
 
+**Who it's for:** credit and risk teams at banks, NBFCs and lending apps, who must explain every decision; the auditors
+who check them; and applicants, who deserve clear reasons.
+
 ## What TrustChain does
 
 * **Reads documents in any wording.** An LLM pulls out every figure and must quote the exact line it came from. Code
@@ -51,6 +54,21 @@ decision record was changed later.
   re-verify it in their own browser (or with `scripts/verify_ledger.py`) against the fingerprint published in this
   repository, without trusting the server. When the real outcome arrives months later, it works out which document
   misled it and adjusts how much it trusts each source.
+
+### Every SNH-AI-05 requirement, and where to see it
+
+| The challenge asks the system to… | See it in the live app | Code | Checked by tests |
+|---|---|---|---|
+| Identify evidence used | Check an application → **Documents**: every line the AI used is highlighted | `reader.py`, `check.py` | `Reader`, `LLMLayer`, `Evidence` |
+| Track source provenance | Each figure carries its document, line and exact quote; the **evidence graph** links them to the decision | `evidence.py`, `reader.py` | `Evidence.every_fact_has_a_line_and_quote` |
+| Detect conflicting evidence | **Documents disagree** in the evidence graph; conflicting figures marked in red | `evidence.py` | `Evidence.inflated_income_is_overruled`, `forged_statement_is_doubted` |
+| Estimate confidence | Risk gauge, probability for each version of a disputed figure, the stated 12% guarantee | `model.py`, `riskcontrol.py`, `engine.py` | `Guarantee`, `RiskControl`, `Model` |
+| Identify missing information | "… is missing" signals and **Not found in any document** in the graph; a person is asked when that is worth it | `engine.py`, `evidence.py` | `Engine.missing_employer_is_reported`, `Policy.missing_input_is_reported` |
+| Generate a machine-readable decision trace | **Download the decision trace (JSON)** under every decision; `/api/decisions/{id}`; the ledger export | `engine.py`, `ledger.py` | `Engine.trace_has_required_parts`, `LedgerIntegrity` |
+| Compare predicted with actual outcome | **Months later: report what happened** under every decision; Results → 18-month replay | `outcome.py`, `metrics.py` | `Outcome`, `OutcomeReports` |
+| Update future decision confidence | Fraud lab → **Learning changes a later decision**; trust per source and situation | `reliability.py`, `attribution.py` | `Evidence.learning_flips_which_source_wins`, `Review` |
+| Error attribution (expected output) | The outcome report names the document that misled it; Results → 193 of 194 found | `attribution.py` | `Attribution.blames_the_planted_source` |
+| Audit trail (expected output) | **Audit trail, fingerprint and AI cost** under every decision; Results → **Verify it in your browser** | `ledger.py`, `anchor.py` | `LedgerIntegrity`, `WebApi` |
 
 ## Results at a glance
 
