@@ -397,6 +397,13 @@ async function submitReview(c, dec) {
   const btn = $(`.qitem[data-id="${c.applicant_id}"]`); if (btn) btn.style.opacity = .4;
 }
 
+function argText(args) {
+  // A model sometimes passes its tool arguments as a JSON string instead of an object; show them the same way.
+  if (typeof args === "string") { try { args = JSON.parse(args); } catch (e) { return args; } }
+  if (!args || typeof args !== "object") return args == null ? "" : String(args);
+  return Object.entries(args).map(([k, v]) => `${k}=${typeof v === "string" ? v : JSON.stringify(v)}`).join(", ");
+}
+
 /* ---------------------------------------------------------------- ask the auditor */
 let EXAMPLES = [], EXAMPLES_READY = false;
 async function initAsk() {
@@ -428,7 +435,7 @@ async function ask(q) {
     if (!r) { box.classList.remove("typing"); box.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   }
   box.classList.remove("typing");
-  box.innerHTML = `<div class="tools">${(r.steps || []).map(s => `<div class="tool"><details><summary>Called <b>${esc(s.tool)}</b>(${esc(Object.entries(s.args || {}).map(([k, v]) => `${k}=${typeof v === "string" ? v : JSON.stringify(v)}`).join(", "))})</summary><pre>${esc(prettyJSON(s.result || s.result_preview))}</pre></details></div>`).join("")}</div>
+  box.innerHTML = `<div class="tools">${(r.steps || []).map(s => `<div class="tool"><details><summary>Called <b>${esc(s.tool)}</b>(${esc(argText(s.args))})</summary><pre>${esc(prettyJSON(s.result || s.result_preview))}</pre></details></div>`).join("")}</div>
     <div>${esc(r.answer).replace(/\n/g, "<br>")}</div>
     <div class="meta">${r.usage && r.usage.total_tokens ? `${num(r.usage.total_tokens)} tokens, ` : ""}${r.llm_calls || "?"} model calls, ${((r.end_to_end_ms || 0) / 1000).toFixed(1)} s${recorded ? ", answer recorded from the live evaluation run" : ""}</div>`;
   box.scrollIntoView({ block: "nearest" });
