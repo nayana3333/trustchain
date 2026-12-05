@@ -126,8 +126,20 @@ def health():
             "llm_mode": llm_mode()}
 
 
+_summary_bytes = None
+
+
 @app.get("/api/summary")
 def summary():
+    # The results files do not change while the server runs, so the page data is built and encoded once and then
+    # served as stored bytes: on the free server's small CPU this keeps a burst of visitors fast.
+    global _summary_bytes
+    if _summary_bytes is None:
+        _summary_bytes = json.dumps(_build_summary(), separators=(",", ":")).encode()
+    return Response(_summary_bytes, media_type="application/json")
+
+
+def _build_summary():
     s = dict(store.summary())   # only top-level keys are added below; the stored summary is never changed
     d = _json("seeds.json")
     if d:

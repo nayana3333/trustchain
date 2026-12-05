@@ -5,6 +5,8 @@
   <p>
     <a href="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml"><img src="https://github.com/nayana3333/trustchain/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
     <a href="https://trustchain-nv05.onrender.com"><img src="https://img.shields.io/badge/live%20app-online-0f7a52" alt="live app"></a>
+    <a href="https://youtu.be/aLlD0aMle3c"><img src="https://img.shields.io/badge/demo%20video-4%3A22-c4302b?logo=youtube&logoColor=white" alt="demo video"></a>
+    <a href="docs/TrustChain_AI_slides.pdf"><img src="https://img.shields.io/badge/slides-PDF-1d6b50" alt="slides"></a>
     <img src="https://img.shields.io/badge/python-3.12-0f5c40" alt="python 3.12">
     <img src="https://img.shields.io/badge/tests-116-0f5c40" alt="116 tests">
     <img src="https://img.shields.io/badge/real%20loans-4%2C454%20%2B%204%2C454-0f5c40" alt="real loans">
@@ -12,6 +14,8 @@
   </p>
   <p>
     <a href="https://trustchain-nv05.onrender.com"><b>Live app</b></a> &nbsp;·&nbsp;
+    <a href="https://youtu.be/aLlD0aMle3c"><b>Demo video</b></a> &nbsp;·&nbsp;
+    <a href="docs/TrustChain_AI_slides.pdf"><b>Slides</b></a> &nbsp;·&nbsp;
     <a href="#see-it-in-two-minutes">2-minute tour</a> &nbsp;·&nbsp;
     <a href="docs/QUICKSTART.md">Quick start and FAQ</a> &nbsp;·&nbsp;
     <a href="#results-at-a-glance">Results</a> &nbsp;·&nbsp;
@@ -24,7 +28,11 @@
 
 <br>
 
-![TrustChain rejecting a loan whose bank statement was forged, with the reasons and the risk](docs/screenshots/hero.png)
+<p align="center">
+  <a href="https://youtu.be/aLlD0aMle3c"><img src="docs/assets/video-thumb.jpg" width="860" alt="Watch the TrustChain AI walkthrough on YouTube (4:22)"></a>
+  <br>
+  <sub>Click to watch the 4-minute walkthrough on YouTube, or <a href="https://trustchain-nv05.onrender.com">open the live app</a> and try it yourself.</sub>
+</p>
 
 ## The problem
 
