@@ -148,6 +148,9 @@ def summary():
     d = _json("same_approval.json")
     if d:
         s["same_approval"] = d["summary"]["as_run_approval_rate"]
+    d = _json("audit_checks.json")
+    if d and "attribution" in d:
+        s["audit_attribution"] = d["attribution"]
     for name in ("stress", "benchmark", "fairness", "loadtest"):
         d = _json(f"{name}.json")
         if d:

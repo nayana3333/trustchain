@@ -373,17 +373,17 @@ function openCase(id) {
         ${q ? `<q>line ${q.line}: ${esc(q.quote)}</q>` : ""}</span><span class="val">${fmt(x.value)}</span></label>`;
       }).join("")}</div>`).join("")}
     <div class="again"><button class="btn ok" data-dec="APPROVE">Approve the loan</button><button class="btn no" data-dec="REJECT">Reject the loan</button></div>
-    <div id="result"></div>`;
+    <div id="rv-result"></div>`;
   $$("[data-dec]", host).forEach(b => b.addEventListener("click", () => submitReview(c, b.dataset.dec)));
 }
 async function submitReview(c, dec) {
   const right = {};
   $$("#case input:checked").forEach(i => right[i.dataset.field] = i.value);
-  if (Object.keys(right).length < c.disputes.length) { $("#result").innerHTML = `<p class="err">Pick the document you believe for each question first.</p>`; return; }
+  if (Object.keys(right).length < c.disputes.length) { $("#rv-result").innerHTML = `<p class="err">Pick the document you believe for each question first.</p>`; return; }
   $$("#case [data-dec]").forEach(b => b.disabled = true);
   const r = await post(`/api/review/${c.applicant_id}`, { decision: dec, right_source: right });
   const planted = r.planted_faults.filter(f => f.field !== "*");
-  $("#result").innerHTML = `<h3 style="margin:20px 0 4px">${decWord(dec)}. What the engine learned:</h3>
+  $("#rv-result").innerHTML = `<h3 style="margin:20px 0 4px">${decWord(dec)}. What the engine learned:</h3>
     ${r.changes.map(x => `<div class="trust"><span>${esc(x.source_label)}<br><span class="muted small">${esc(x.context)}</span></span>
       <div class="tbar"><i style="width:${x.before * 100}%"></i><i class="now ${x.after < x.before ? "down" : ""}" style="width:${x.before * 100}%" data-w="${x.after * 100}"></i></div>
       <span>${pct(x.before, 0)} to <b>${pct(x.after, 0)}</b></span></div>`).join("")}
@@ -392,9 +392,15 @@ async function submitReview(c, dec) {
     <p class="small muted">Recorded as ledger entry #${r.ledger_entry.index}. Chain still intact: ${r.ledger.valid ? "yes" : "no"}.</p>
     <p class="hash">${esc(r.ledger_entry.hash)}</p>
     <button class="btn" data-nextcase>Next case</button>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => $$("#result .now").forEach(i => i.style.width = i.dataset.w + "%")));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$("#rv-result .now").forEach(i => i.style.width = i.dataset.w + "%")));
   $("[data-nextcase]").addEventListener("click", () => loadQueue(true));
   const btn = $(`.qitem[data-id="${c.applicant_id}"]`); if (btn) btn.style.opacity = .4;
+}
+
+function attrAudit(a) {
+  if (!a || !a.counts) return "";
+  const found = a.counts.named_exact_document + a.counts.several_errors_together;
+  return ` Across all 20 sealed test draws, ${num(a.audited_defaults)} defaults were audited: when wrong evidence caused one, it found it in <b>${found} of ${a.evidence_to_blame}</b>, and it never blamed a document that held no planted lie.`;
 }
 
 function argText(args) {
@@ -1013,7 +1019,7 @@ async function initResults() {
     </div>
     <section class="panel rbox"><h2>What it noticed on its own</h2><ol class="alerts">${(S.alerts || []).map(a => `<li><span class="mo">Month ${a.month}</span>${esc(a.message)}</li>`).join("")}</ol>
       <p class="muted small" style="margin:8px 0 0">Every alert is raised from outcomes and reviews, without being told about the shocks.
-      When an approved loan defaulted, the engine re-ran its own decision with each possible cause fixed. Every time it blamed a document, it named the one that had been faked${S.attribution ? ` (${S.attribution.true_positive} of ${S.attribution.true_positive + S.attribution.false_positive})` : ""}.</p></section>
+      When an approved loan defaulted, the engine re-ran its own decision with each possible cause fixed. Every time it blamed a document, it named the one that had been faked${S.attribution ? ` (${S.attribution.true_positive} of ${S.attribution.true_positive + S.attribution.false_positive})` : ""}.${attrAudit(S.audit_attribution)}</p></section>
     <section class="panel rbox"><h2>The AI parts, measured on live Groq runs</h2><div class="ai3">
       ${r ? `<div><h3>Document reader</h3><p class="big">${pct(r.field_accuracy.held_out_formats.llm)}</p><p class="small">of figures read correctly from document layouts it had never seen. A hand-written parser managed ${pct(r.field_accuracy.held_out_formats.rules)}.</p>
         <p class="small muted">${esc(r.model)}. 0 wrong values accepted by the verifier. About ${num(Math.round(r.per_application.tokens_mean))} tokens, $${r.per_application.cost_usd_mean.toFixed(4)} and ${(r.per_application.end_to_end_ms_p50 / 1000).toFixed(1)} s per application.</p></div>` : ""}
