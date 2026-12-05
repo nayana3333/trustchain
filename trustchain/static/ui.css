@@ -278,7 +278,8 @@ textarea { width: 100%; min-height: 160px; resize: vertical; padding: 10px 12px;
 .stamp { position: absolute; right: 16px; bottom: 14px; transform: rotate(-8deg); border: 3px solid var(--bad); color: var(--bad);
   font: 700 16px/1 var(--ui); padding: 6px 10px; border-radius: 6px; background: rgba(255, 255, 255, .92); animation: stamp .35s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.8); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
-.rail { position: sticky; top: 76px; padding: 18px 18px 20px; }
+.rail { position: sticky; top: 76px; padding: 18px 18px 20px; scroll-margin-top: 88px; }
+.stage { scroll-margin-top: 88px; }
 .rail h2 { margin: 0 0 2px; font-size: 19px; }
 .rail .who { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
@@ -474,6 +475,7 @@ select { background: var(--surface); border: 1px solid var(--line-2); border-rad
   .hdetail { position: static; }
   .app-form, .rail, .desk { position: static; max-height: none; }
   .tricks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage .rail { order: -1; }
   .layers { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {

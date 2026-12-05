@@ -69,9 +69,16 @@ async function initFool() {
   $(".tricks", el).innerHTML = tricks.map(t => `
     <button class="trick ${t.id === "honest" ? "honest" : ""}" role="radio" aria-checked="false" data-id="${t.id}">
       ${svg(t.icon)}<b>${esc(t.title)}</b><span>${esc(t.story)}</span></button>`).join("");
-  $$(".trick", el).forEach(b => b.addEventListener("click", () => pick(b.dataset.id)));
+  $$(".trick", el).forEach(b => b.addEventListener("click", () => { pick(b.dataset.id); showRun(); }));
   renderProof();
   pick("prompt_injection");
+}
+
+function showRun() {
+  // On narrow screens the run sits below all six cards; bring it into view so the click visibly does something.
+  const target = window.innerWidth <= 1180 ? $(".rail") : $(".stage");
+  if (target && target.getBoundingClientRect().top > window.innerHeight * 0.55)
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 async function pick(id) {
