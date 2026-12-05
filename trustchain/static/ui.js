@@ -558,7 +558,8 @@ async function initCheck() {
   $("#docfile").addEventListener("change", uploadDoc);
   $("#fields").addEventListener("input", e => { if (LOADED) e.target.closest(".fld").classList.add("changed"); });
   $("#appform").addEventListener("submit", e => { e.preventDefault(); runCheck(); });
-  loadSample("honest", false);
+  // Open on a finished example (a recorded AI reading, so no new AI call): the page shows a full decision at once.
+  loadSample("forged_statement", true, true);
   $("#w-forged").addEventListener("click", () => { loadSample("forged_statement"); $("#result").scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 const sampleName = id => ({ honest: "Honest salaried worker", inflated_income: "Inflated salary", forged_statement: "Forged bank statement",
@@ -585,14 +586,14 @@ function docMeta() {
   $("#doccount").textContent = t.trim() ? `${t.split("\n").length} lines` : "Empty: the engine will treat this document as missing";
   $$("#appform .doctabs button").forEach(b => b.classList.toggle("has", !!(DOCS_TEXT[b.dataset.doc] || "").trim()));
 }
-function loadSample(id, run = true) {
+function loadSample(id, run = true, quiet = false) {
   const s = SAMPLES.find(x => x.id === id); if (!s) return;
   LOADED = s;
   $$(".samples .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === id ? "true" : "false"));
   FORM_SPEC.forEach(f => { const i = $("#f-" + f.key); const v = s.form[f.key]; i.value = v == null ? "" : (typeof v === "number" ? +v.toFixed(2) : v); i.closest(".fld").classList.remove("changed"); });
   DOCS_TEXT = { ...s.documents };
   switchDoc(CUR_DOC);
-  if (run) runCheck();
+  if (run) runCheck(quiet);
 }
 async function uploadDoc(e) {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -605,7 +606,9 @@ async function uploadDoc(e) {
     DOCS_TEXT[CUR_DOC] = text; $("#doctext").value = text; docMeta();
   } catch (err) { $("#doccount").innerHTML = `<span class="err">${esc(err.message)}</span>`; }
 }
-async function runCheck() {
+let CHECK_TOKEN = 0;
+async function runCheck(quiet = false) {
+  const tok = ++CHECK_TOKEN;
   const form = {}; FORM_SPEC.forEach(f => form[f.key] = $("#f-" + f.key).value);
   const untouched = LOADED && !$$("#fields .changed").length && DOC_TABS.every(([k]) => (DOCS_TEXT[k] || "") === (LOADED.documents[k] || ""));
   const host = $("#result"), go = $("#go");
@@ -625,11 +628,13 @@ async function runCheck() {
   }, 400);
   let r;
   try { r = await post("/api/check", { form, documents: DOCS_TEXT, applicant_id: untouched ? LOADED.applicant_id : null }); }
-  catch (err) { clearInterval(tick); host.innerHTML = `<div class="panel empty"><h2>Could not check this application</h2><p class="err">${esc(err.message)}</p></div>`; go.disabled = false; return; }
+  catch (err) { clearInterval(tick); if (tok !== CHECK_TOKEN) return; host.innerHTML = `<div class="panel empty"><h2>Could not check this application</h2><p class="err">${esc(err.message)}</p></div>`; go.disabled = false; return; }
   clearInterval(tick);
+  if (tok !== CHECK_TOKEN) return;   // a newer check was started meanwhile; it will draw the result
   for (let i = step; i < lis.length; i++) { lis[i].className = "done"; if (lis[i + 1]) lis[i + 1].className = "now"; await sleep(140); }
   go.disabled = false;
-  renderCase(r, untouched ? LOADED : null);
+  if (tok !== CHECK_TOKEN) return;
+  renderCase(r, untouched ? LOADED : null, quiet);
 }
 
 function signals(r) {
@@ -732,7 +737,7 @@ function bindWhatIf(r, host) {
   });
   run();
 }
-function renderCase(r, sample) {
+function renderCase(r, sample, quiet = false) {
   const t = r.trace, S = signals(r), host = $("#result");
   const rules = Object.values(r.readers || {}).includes("rules");
   host.innerHTML = `
@@ -799,7 +804,7 @@ function renderCase(r, sample) {
   $$(".docs-view .doctabs button", host).forEach(b => b.addEventListener("click", () => show(b.dataset.d)));
   const firstFlag = (t.security.flags || [])[0];
   show(firstFlag ? firstFlag.source : (t.conflicts[0] ? t.conflicts[0].trusted.concat(t.conflicts[0].overruled).find(s => r.documents[s]) || "application_form" : "bank_statement" in r.documents ? "bank_statement" : "application_form"));
-  host.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (!quiet) host.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 const sig = s => `<div class="sig ${s.k}">${SVG_SIG[s.k]}<div><b>${s.h}</b>${s.p ? `<p>${s.p}</p>` : ""}</div></div>`;
 function trail(r) {
