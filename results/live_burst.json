@@ -1,17 +1,36 @@
 {
-  "what": "Burst test on the public demo (Render free plan: 512 MB memory, 0.1 CPU, one server process), deploy ab97c03",
-  "run_at_ist": "2026-12-03 17:40",
+  "what": "Burst test on the public site (Render free plan: 512 MB memory, 0.1 CPU, one server process), deploy 78b6402",
+  "run_at_ist": "2026-12-05 20:00",
   "url": "https://trustchain-nv05.onrender.com",
-  "sent_at_once": {
-    "full_checks": 12,
-    "page_data_requests": 12
+  "how_sent": "From one browser over HTTP/3, all requests started at the same moment",
+  "visitors": {
+    "what": "100 visitors opening the site at once: each loads the page, the results data and the example applications",
+    "endpoints": [
+      "GET /",
+      "GET /api/summary",
+      "GET /api/check/samples"
+    ],
+    "requests": 300,
+    "ok": 300,
+    "failed": 0,
+    "seconds_median_visitor": 6.46,
+    "seconds_95th_percentile": 9.03,
+    "seconds_all_done": 9.34,
+    "before_results_data_was_built_once": {
+      "run_at_ist": "2026-12-05 19:30",
+      "deploy": "235d5b7",
+      "ok": 300,
+      "seconds_all_done": 23.44
+    }
   },
   "full_checks": {
-    "endpoint": "POST /api/check (live LLM reading of three documents, guard, engine, recourse, ledger)",
-    "ok": 12,
+    "what": "30 full checks at once (the per-address limit is 30 a minute), the six example applications five times each",
+    "endpoint": "POST /api/check (guard, AI reading replayed from the recorded run, quote check, engine, recourse, ledger)",
+    "ok": 30,
     "failed": 0,
-    "seconds_min": 15.8,
-    "seconds_max": 23.7,
+    "seconds_min": 12.0,
+    "seconds_median": 21.0,
+    "seconds_all_done": 26.7,
     "decisions": {
       "honest": "APPROVE",
       "inflated_income": "REJECT",
@@ -20,19 +39,32 @@
       "prompt_injection": "REFER",
       "stealth_injection": "REJECT"
     },
-    "same_decision_for_repeated_samples": true
-  },
-  "page_data": {
-    "endpoint": "GET /api/summary",
-    "ok": 12,
-    "failed": 0,
-    "seconds_max": 5.6
+    "same_decision_for_repeated_samples": true,
+    "ledger_valid_after_every_check": true
   },
   "server_after": {
     "health_ok": true,
-    "ledger_valid": true,
-    "out_of_memory_events": 0
+    "ledger_valid": true
   },
-  "earlier_run": "12:25 IST: 8 full checks at once, 8 ok, 13.6 to 21.7 s",
-  "how": "Heavy requests wait in a queue of 2 at a time (HEAVY_CONCURRENCY=2) instead of running together; light requests are served meanwhile. Before this queue, 8 checks at once ran the free server out of memory (Render event at 12:12 IST)."
+  "single_visitor": {
+    "seconds_results_data": 0.1,
+    "seconds_page": 0.11
+  },
+  "how": "Heavy requests wait in a queue of 2 at a time (HEAVY_CONCURRENCY=2) instead of running together, so the free server cannot run out of memory; light requests are served meanwhile. The results data is built once at the first request and then served as stored bytes.",
+  "earlier_runs": [
+    {
+      "run_at_ist": "2026-12-03 17:40",
+      "deploy": "ab97c03",
+      "full_checks_at_once": 12,
+      "page_loads_at_once": 12,
+      "ok": "24 of 24",
+      "full_check_seconds": "15.8 to 23.7 (live AI reading)"
+    },
+    {
+      "run_at_ist": "2026-12-03 12:25",
+      "full_checks_at_once": 8,
+      "ok": "8 of 8",
+      "full_check_seconds": "13.6 to 21.7"
+    }
+  ]
 }

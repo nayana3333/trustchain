@@ -39,7 +39,7 @@ flowchart LR
 
 | Concern | In this prototype | At bank scale |
 |---|---|---|
-| Throughput | 414 decisions per second per core; 18.4 full checks per second on 2 cores | API containers share nothing per request: add containers behind a load balancer |
+| Throughput | 414 decisions per second per core; 18.4 full checks per second on 2 cores; the live free server (0.1 CPU) answered 100 visitors at once in 9.3 s and 30 full checks at once, none failed ([`live_burst.json`](../results/live_burst.json)) | API containers share nothing per request: add containers behind a load balancer |
 | Slowest step | LLM reading, about 4 s per application, network-bound | A queue of reader workers; cache readings by document fingerprint; the rule parser and the human queue cover an LLM outage |
 | Cost | About $0.0002 of LLM tokens per application | About $220 of LLM tokens per million applications |
 | Visitor state | Per-visitor sessions in one process's memory | Move sessions and the review queue to Redis so any container can serve any visitor |
