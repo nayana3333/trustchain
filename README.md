@@ -16,6 +16,7 @@
     <a href="https://trustchain-nv05.onrender.com"><b>Live app</b></a> &nbsp;·&nbsp;
     <a href="https://youtu.be/aLlD0aMle3c"><b>Demo video</b></a> &nbsp;·&nbsp;
     <a href="docs/TrustChain_AI_slides.pdf"><b>Slides</b></a> &nbsp;·&nbsp;
+    <a href="https://trustchain-nv05.onrender.com/docs"><b>API docs</b></a> &nbsp;·&nbsp;
     <a href="#see-it-in-two-minutes">2-minute tour</a> &nbsp;·&nbsp;
     <a href="docs/QUICKSTART.md">Quick start and FAQ</a> &nbsp;·&nbsp;
     <a href="#results-at-a-glance">Results</a> &nbsp;·&nbsp;
@@ -154,6 +155,34 @@ flowchart LR
 
 How each part maps to the challenge, the production architecture and the API: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 How the LLM reader, the injection guard and the copilot work and were measured: [docs/GENAI.md](docs/GENAI.md).
+
+## For banks and developers: plug it in
+
+Everything the dashboard does is also a REST API, so a lender can call TrustChain from its own loan system instead of
+using the web page.
+
+**Interactive API docs:** [Swagger UI](https://trustchain-nv05.onrender.com/docs) &nbsp;·&nbsp;
+[ReDoc](https://trustchain-nv05.onrender.com/redoc) &nbsp;·&nbsp;
+[OpenAPI spec](https://trustchain-nv05.onrender.com/openapi.json). Every endpoint can be tried from the browser.
+
+| A lender wants to… | Endpoint |
+|---|---|
+| Check a new application: documents in, decision and evidence out | `POST /api/check` |
+| Read the machine-readable trace of any decision | `GET /api/decisions/{id}` |
+| See what would change a decision | `POST /api/whatif/{applicant_id}` |
+| Report what really happened months later, so the engine learns | `POST /api/outcome/{id}` |
+| Verify that no decision record was changed | `GET /api/ledger/verify` |
+| Export the full audit ledger | `GET /api/ledger/export` |
+| Ask the audit agent a question about the records | `POST /api/copilot` |
+
+Try it from any terminal. This re-checks the whole audit chain and compares it with the copy published in this
+repository:
+
+```sh
+curl https://trustchain-nv05.onrender.com/api/ledger/verify
+```
+
+How the API fits a bank's production setup: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#api).
 
 ## Built for Indian lending
 
