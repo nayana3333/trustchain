@@ -1,10 +1,10 @@
 name: keep demo awake
 
 # The live demo runs on a free plan that sleeps after 15 idle minutes. During judging
-# (5 to 14 December 2026) this visits it every 10 minutes so nobody waits for it to wake up.
+# (5 to 20 December 2026) this visits it every 10 minutes so nobody waits for it to wake up.
 on:
   schedule:
-    - cron: "*/10 * 5-14 12 *"
+    - cron: "*/10 * 5-20 12 *"
   workflow_dispatch:
 
 jobs:
